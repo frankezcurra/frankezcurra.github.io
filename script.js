@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  
+
   const preloader = document.getElementById("preloader");
 
   if (preloader) {
@@ -8,20 +8,26 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         preloader.style.display = "none";
       }, 600);
-    }, 1500);
+    }, 1000); 
   }
 
+  // =========================================
+  // 2. CURSOR PERSONALIZADO
+  // =========================================
   const cursorCirculo = document.querySelector(".cursor-personalizado");
   const cursorPunto = document.querySelector(".cursor-punto");
 
   if (cursorCirculo && cursorPunto) {
     document.addEventListener("mousemove", (e) => {
-      cursorCirculo.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-      cursorPunto.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      // Movemos con left y top (el CSS ya tiene translate(-50%, -50%))
+      cursorCirculo.style.left = e.clientX + "px";
+      cursorCirculo.style.top = e.clientY + "px";
+      cursorPunto.style.left = e.clientX + "px";
+      cursorPunto.style.top = e.clientY + "px";
     });
 
     const elementosInteractivos = document.querySelectorAll(
-      "a, button, .tech-chip, .tarjeta, .formacion-card"
+      "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card"
     );
     elementosInteractivos.forEach((el) => {
       el.addEventListener("mouseenter", () =>
@@ -33,12 +39,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // =========================================
+  // 3. EFECTO MÁQUINA DE ESCRIBIR
+  // =========================================
   const texto = "Frank Ezcurra Bendezu";
   const elemento = document.getElementById("texto-escribir");
   let i = 0;
 
   function escribir() {
-    if (i < texto.length) {
+    if (elemento && i < texto.length) {
       elemento.innerHTML += texto.charAt(i);
       i++;
       setTimeout(escribir, 200);
@@ -46,6 +55,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   setTimeout(escribir, 500);
 
+  // =========================================
+  // 4. SCROLL REVEAL (Intersection Observer)
+  // =========================================
   const elementosAnimar = document.querySelectorAll(".aparecer");
 
   const observador = new IntersectionObserver(
@@ -66,6 +78,9 @@ document.addEventListener("DOMContentLoaded", () => {
     observador.observe(elemento);
   });
 
+  // =========================================
+  // 5. FORMULARIO DE SUSCRIPCIÓN
+  // =========================================
   const formulario = document.getElementById("formulario-suscripcion");
   const inputNombre = document.getElementById("input-nombre");
   const mensajeGracias = document.getElementById("mensaje-gracias");
@@ -88,21 +103,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // =========================================
+  // 6. BOTÓN DE TEMA (CLARO / OSCURO)
+  // =========================================
   const botonTema = document.getElementById("boton-tema");
-  const iconoBoton = botonTema.querySelector("i");
 
-  botonTema.addEventListener("click", () => {
-    document.body.classList.toggle("light-mode");
+  if (botonTema) {
+    const iconoBoton = botonTema.querySelector("i");
+    
+    botonTema.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
 
-    if (document.body.classList.contains("light-mode")) {
-      iconoBoton.classList.remove("fa-moon");
-      iconoBoton.classList.add("fa-sun");
-    } else {
-      iconoBoton.classList.remove("fa-sun");
-      iconoBoton.classList.add("fa-moon");
-    }
-  });
+      if (document.body.classList.contains("light-mode")) {
+        iconoBoton.classList.remove("fa-moon");
+        iconoBoton.classList.add("fa-sun");
+      } else {
+        iconoBoton.classList.remove("fa-sun");
+        iconoBoton.classList.add("fa-moon");
+      }
+    });
+  }
 
+  // =========================================
+  // 7. RELOJ DE AYACUCHO
+  // =========================================
   const reloj = document.getElementById("reloj-ayacucho");
 
   function actualizarReloj() {
@@ -124,6 +148,9 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(actualizarReloj, 1000);
   actualizarReloj();
 
+  // =========================================
+  // 8. SISTEMA DE SONIDOS
+  // =========================================
   const sonidoHover = new Audio("hover.mp3");
   const sonidoClick = new Audio("click.mp3");
 
@@ -131,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sonidoClick.volume = 0.15;
 
   const elementosConSonido = document.querySelectorAll(
-    "a, button, .tech-chip, .tarjeta, .formacion-card"
+    "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card"
   );
 
   let usuarioInteractuo = false;
@@ -157,41 +184,47 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // =========================================
+  // 9. BOTÓN DE SONIDO (ON / OFF)
+  // =========================================
   const botonSonido = document.getElementById("boton-sonido");
-  const iconoSonido = botonSonido.querySelector("i");
 
-  const sonidoOn = new Audio("sonido-on.mp3");
-  const sonidoOff = new Audio("sonido-off.mp3");
-  sonidoOn.volume = 0.3;
-  sonidoOff.volume = 0.3;
+  if (botonSonido) {
+    const iconoSonido = botonSonido.querySelector("i");
 
-  let sonidoActivado = localStorage.getItem("sonido") !== "off";
+    const sonidoOn = new Audio("sonido-on.mp3");
+    const sonidoOff = new Audio("sonido-off.mp3");
+    sonidoOn.volume = 0.3;
+    sonidoOff.volume = 0.3;
 
-  function actualizarIconoSonido() {
-    if (sonidoActivado) {
-      iconoSonido.classList.remove("fa-volume-xmark");
-      iconoSonido.classList.add("fa-volume-high");
-    } else {
-      iconoSonido.classList.remove("fa-volume-high");
-      iconoSonido.classList.add("fa-volume-xmark");
+    let sonidoActivado = localStorage.getItem("sonido") !== "off";
+
+    function actualizarIconoSonido() {
+      if (sonidoActivado) {
+        iconoSonido.classList.remove("fa-volume-xmark");
+        iconoSonido.classList.add("fa-volume-high");
+      } else {
+        iconoSonido.classList.remove("fa-volume-high");
+        iconoSonido.classList.add("fa-volume-xmark");
+      }
     }
-  }
-  actualizarIconoSonido();
-
-  botonSonido.addEventListener("click", () => {
-    sonidoActivado = !sonidoActivado;
-
-    if (sonidoActivado) {
-      sonidoOn.currentTime = 0;
-      sonidoOn.play().catch(() => {});
-    } else {
-      sonidoOff.currentTime = 0;
-      sonidoOff.play().catch(() => {});
-    }
-
-    localStorage.setItem("sonido", sonidoActivado ? "on" : "off");
-
     actualizarIconoSonido();
-  });
+
+    botonSonido.addEventListener("click", () => {
+      sonidoActivado = !sonidoActivado;
+
+      if (sonidoActivado) {
+        sonidoOn.currentTime = 0;
+        sonidoOn.play().catch(() => {});
+      } else {
+        sonidoOff.currentTime = 0;
+        sonidoOff.play().catch(() => {});
+      }
+
+      localStorage.setItem("sonido", sonidoActivado ? "on" : "off");
+
+      actualizarIconoSonido();
+    });
+  }
 
 });
