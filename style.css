@@ -134,235 +134,115 @@ body.light-mode .boton-tema {
 /* =========================================
    HERO
    ========================================= */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
-  padding: 150px 50px 60px 50px; /* Ajustado para el navbar fijo y el badge */
-}
-
-.hero-container {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 80px;
-  align-items: center;
-  max-width: 1400px;
+/* =========================================
+   NAVBAR
+   ========================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
-}
-
-.hero-texto {
-  max-width: 600px;
-}
-
-.hero-etiqueta {
-  display: inline-block;
-  font-size: 0.9rem;
-  color: var(--color-principal);
-  font-weight: 600;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-  font-family: "Courier New", monospace;
-}
-
-.hero-nombre {
-  font-size: 4.5rem;
-  font-weight: 800;
-  color: var(--color-texto);
-  letter-spacing: -3px;
-  line-height: 1;
-  margin-bottom: 25px;
-}
-
-.cursor {
-  color: var(--color-principal);
-  font-weight: 100;
-  animation: parpadear 0.8s infinite;
-}
-
-@keyframes parpadear {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.hero-rol {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
-  background-color: var(--color-fondo-alt);
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  color: #ccc;
-  font-weight: 500;
-  margin-bottom: 30px;
-}
-
-.hero-rol i {
-  color: var(--color-principal);
-}
-
-.hero-descripcion {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #aaa;
-  margin-bottom: 40px;
-  max-width: 550px;
-}
-
-.hero-descripcion strong {
-  color: var(--color-texto);
-  font-weight: 600;
-}
-
-.hero-botones {
   display: flex;
-  gap: 15px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-}
-
-.boton-primario {
-  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  background-color: var(--color-texto);
-  color: var(--color-fondo);
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
-  border: 2px solid var(--color-texto);
+  justify-content: space-between; /* Esto separa el logo de los enlaces */
+  padding: 20px 50px;
+  background: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.boton-primario:hover {
-  background-color: transparent;
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
   color: var(--color-texto);
-}
-
-.boton-primario i {
+  letter-spacing: 1px;
   transition: transform 0.3s ease;
-}
-
-.boton-primario:hover i {
-  transform: translateX(5px);
-}
-
-.boton-secundario {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  background-color: transparent;
-  color: var(--color-texto);
   text-decoration: none;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
-  border: 2px solid #333;
 }
 
-.boton-secundario:hover {
-  border-color: var(--color-principal);
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo span {
   color: var(--color-principal);
 }
 
-.boton-secundario i {
-  font-size: 0.8rem;
-}
-
-.hero-socials {
+/* El nuevo contenedor de los enlaces */
+.nav-menu {
   display: flex;
-  gap: 15px;
-}
-
-.hero-socials a {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  justify-content: center;
   align-items: center;
-  background-color: var(--color-fondo-alt);
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
-  color: var(--color-texto);
-  text-decoration: none;
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
+  gap: 40px; /* Espacio entre el menú y los botones */
 }
 
-.hero-socials a:hover {
-  border-color: var(--color-principal);
-  color: var(--color-principal);
-  transform: translateY(-3px);
-}
-
-.hero-foto {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.hero-foto-wrapper {
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 1 / 1;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 2px solid #2a2a2a;
-  transition: all 0.5s ease;
-}
-
-.hero-foto-wrapper:hover {
-  border-color: var(--color-principal);
-  transform: scale(1.02);
-}
-
-.hero-foto-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-foto-info {
+.nav-links {
+  list-style: none;
   display: flex;
   gap: 30px;
-  font-size: 0.85rem;
-  color: #888;
 }
 
-.hero-ubicacion,
-.hero-disponible {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.nav-links a {
+  position: relative;
+  color: var(--color-texto);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
 }
 
-.hero-ubicacion i {
+.nav-links a:hover {
   color: var(--color-principal);
 }
 
-.punto-verde {
-  width: 8px;
-  height: 8px;
-  background-color: #22c55e;
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-principal);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-botones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boton-tema {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-texto);
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  box-shadow: 0 0 10px #22c55e;
-  animation: pulsoVerde 2s ease-in-out infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  /* Quitamos el margin-left: 20px; que lo descuadraba */
 }
 
-@keyframes pulsoVerde {
-  0%, 100% { box-shadow: 0 0 5px #22c55e; }
-  50% { box-shadow: 0 0 15px #22c55e, 0 0 25px #22c55e; }
+.boton-tema:hover {
+  border-color: var(--color-principal);
+  color: var(--color-principal);
+  transform: rotate(30deg);
 }
 
+body.light-mode .boton-tema {
+  border-color: rgba(0, 0, 0, 0.2);
+}
 /* =========================================
    BADGE UBICACIÓN
    ========================================= */
