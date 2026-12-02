@@ -52,32 +52,37 @@
       </div>
     </div>
 
-    <!-- 3. BARRA DE NAVEGACIÓN -->
     <nav class="navbar">
-      <div class="logo">frankezcurra<span>.dev</span></div>
-
-      <ul class="nav-links nav-menu-derecha">
-        <li><a href="#">Inicio</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#tecnologias">Tecnologías</a></li>
-        <li><a href="#experiencia">Experiencia</a></li>
-        <li><a href="#formacion">Formación</a></li>
-        <li><a href="#cursos">Cursos</a></li>
-      </ul>
-
-      <div class="nav-botones">
-        <button
-          id="boton-sonido"
-          class="boton-tema"
-          title="Activar/Desactivar sonido"
-        >
-          <i class="fa-solid fa-volume-high"></i>
+        <div class="logo">frankezcurra<span>.dev</span></div>
+        
+        <!-- Botón Hamburguesa (Solo visible en celular) -->
+        <button class="menu-hamburguesa" id="menu-hamburguesa" aria-label="Abrir menú">
+            <span class="linea"></span>
+            <span class="linea"></span>
+            <span class="linea"></span>
         </button>
-        <button id="boton-tema" class="boton-tema" title="Cambiar tema">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-      </div>
+
+        <!-- Contenedor de los enlaces -->
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-menu-derecha">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#tecnologias">Tecnologías</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#formacion">Formación</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+            </ul>
+
+            <div class="nav-botones">
+                <button id="boton-sonido" class="boton-tema" title="Activar/Desactivar sonido">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button id="boton-tema" class="boton-tema" title="Cambiar tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
     </nav>
 
     <!-- 4. HERO / HEADER -->

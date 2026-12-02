@@ -321,3 +321,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     animar();
   }
+    // =========================================
+  // 11. MENÚ HAMBURGUESA (MÓVIL)
+  // =========================================
+  const botonHamburguesa = document.getElementById("menu-hamburguesa");
+  const menuNav = document.getElementById("nav-menu");
+  const enlacesMenu = document.querySelectorAll(".nav-links a");
+
+  if (botonHamburguesa && menuNav) {
+    // Abrir/Cerrar al hacer clic en el botón
+    botonHamburguesa.addEventListener("click", () => {
+      botonHamburguesa.classList.toggle("activo");
+      menuNav.classList.toggle("activo");
+    });
+
+    // Cerrar el menú automáticamente al hacer clic en un enlace
+    enlacesMenu.forEach((enlace) => {
+      enlace.addEventListener("click", () => {
+        botonHamburguesa.classList.remove("activo");
+        menuNav.classList.remove("activo");
+      });
+    });
+  }
