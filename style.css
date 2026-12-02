@@ -1862,3 +1862,26 @@ body.light-mode .curso-tags span {
 #cursos {
   scroll-margin-top: 100px;
 }
+/* =========================================
+   EFECTO CONSTELACIÓN (PARTÍCULAS)
+   ========================================= */
+.hero {
+  position: relative; /* Necesario para que el canvas quede dentro */
+  overflow: hidden;   /* Evita que las partículas se salgan */
+}
+
+#canvas-particulas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Se pone detrás del contenido */
+  pointer-events: none; /* Permite hacer clic en los botones sin que el canvas moleste */
+}
+
+/* Asegura que tu texto, foto y botones queden POR ENCIMA del canvas */
+.hero-container {
+  position: relative;
+  z-index: 1; 
+}

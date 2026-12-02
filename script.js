@@ -228,3 +228,96 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+
+  // =========================================
+  // 10. EFECTO CONSTELACIÓN (PARTÍCULAS)
+  // =========================================
+  const canvas = document.getElementById("canvas-particulas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let width, height;
+    let particulas = [];
+    
+    // Configuración
+    const cantidadParticulas = 60; // Ajusta cuántas partículas quieres
+    const distanciaConexion = 120; // Distancia máxima para conectar con una línea
+    const velocidad = 0.5; // Qué tan rápido se mueven
+
+    // Ajustar el tamaño del canvas al tamaño de la ventana
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Clase para cada partícula
+    class Particula {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        // Velocidad aleatoria (positiva o negativa)
+        this.vx = (Math.random() - 0.5) * velocidad;
+        this.vy = (Math.random() - 0.5) * velocidad;
+        this.radio = Math.random() * 2 + 1; // Tamaño entre 1 y 3
+      }
+
+      dibujar() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
+        // Color de la partícula (puedes usar var(--color-principal) o blanco)
+        ctx.fillStyle = "rgba(255, 255, 255, 0.7)"; 
+        ctx.fill();
+      }
+
+      actualizar() {
+        // Mover
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Rebote en los bordes
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+
+        this.dibujar();
+      }
+    }
+
+    // Crear las partículas
+    for (let i = 0; i < cantidadParticulas; i++) {
+      particulas.push(new Particula());
+    }
+
+    // Función de animación
+    function animar() {
+      ctx.clearRect(0, 0, width, height); // Limpiar pantalla
+
+      // Actualizar y dibujar cada partícula
+      particulas.forEach((p) => p.actualizar());
+
+      // Dibujar líneas entre partículas cercanas
+      for (let i = 0; i < particulas.length; i++) {
+        for (let j = i + 1; j < particulas.length; j++) {
+          const dx = particulas[i].x - particulas[j].x;
+          const dy = particulas[i].y - particulas[j].y;
+          const distancia = Math.sqrt(dx * dx + dy * dy);
+
+          if (distancia < distanciaConexion) {
+            // La opacidad depende de la distancia (más cerca = más visible)
+            const opacidad = 1 - distancia / distanciaConexion;
+            ctx.beginPath();
+            ctx.moveTo(particulas[i].x, particulas[i].y);
+            ctx.lineTo(particulas[j].x, particulas[j].y);
+            // Líneas de color cian o blanco
+            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.4})`; // Usando el cian de tu diseño
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+  }
