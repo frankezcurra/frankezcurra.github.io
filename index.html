@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
 
-  <body>
+ <body>
     <!-- 1. PRELOADER (Va dentro del body, al principio) -->
     <div id="preloader" class="preloader">
       <div class="preloader-contenido">
@@ -32,26 +32,7 @@
       </div>
     </div>
 
-    <!-- 2. BADGE DE UBICACIÓN -->
-    <div class="badge-ubicacion">
-      <span class="badge-texto">Ubicado en<br />Ayacucho - Perú</span>
-      <div class="badge-icono">
-        <svg
-          viewBox="0 0 100 100"
-          class="globo-lineas"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="4"
-          stroke-linecap="round"
-        >
-          <circle cx="50" cy="50" r="45" />
-          <line x1="5" y1="50" x2="95" y2="50" />
-          <ellipse cx="50" cy="50" rx="22" ry="45" />
-          <ellipse cx="50" cy="50" rx="45" ry="22" />
-        </svg>
-      </div>
-    </div>
-
+    <!-- 2. BARRA DE NAVEGACIÓN -->
     <nav class="navbar">
         <div class="logo">frankezcurra<span>.dev</span></div>
         
@@ -84,6 +65,19 @@
             </div>
         </div>
     </nav>
+
+    <!-- 3. BADGE DE UBICACIÓN (Movido aquí, fuera del navbar) -->
+    <div class="badge-ubicacion">
+        <span class="badge-texto">Ubicado en<br>Ayacucho - Perú</span>
+        <div class="badge-icono">
+            <svg viewBox="0 0 100 100" class="globo-lineas" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                <circle cx="50" cy="50" r="45"/>
+                <line x1="5" y1="50" x2="95" y2="50"/>
+                <ellipse cx="50" cy="50" rx="22" ry="45"/>
+                <ellipse cx="50" cy="50" rx="45" ry="22"/>
+            </svg>
+        </div>
+    </div>
 
     <!-- 4. HERO / HEADER -->
     <header class="hero aparecer">
@@ -127,39 +121,12 @@
           </div>
 
           <div class="hero-socials">
-            <a
-              href="https://github.com/frankezcurra"
-              target="_blank"
-              title="GitHub"
-              ><i class="fa-brands fa-github"></i
-            ></a>
-            <a
-              href="https://www.linkedin.com/in/frank-ezcurra-7544a826b/"
-              target="_blank"
-              title="LinkedIn"
-              ><i class="fa-brands fa-linkedin"></i
-            ></a>
-            <a
-              href="https://instagram.com/zcurra_20/"
-              target="_blank"
-              title="Instagram"
-              ><i class="fa-brands fa-instagram"></i
-            ></a>
-            <a
-              href="https://www.facebook.com/virgo.pe.peru"
-              target="_blank"
-              title="Facebook"
-              ><i class="fa-brands fa-facebook"></i
-            ></a>
-            <a
-              href="https://x.com/frank_ezcurra"
-              target="_blank"
-              title="Twitter"
-              ><i class="fa-brands fa-x-twitter"></i
-            ></a>
-            <a href="https://wa.me/79631397844" target="_blank" title="WhatsApp"
-              ><i class="fa-brands fa-whatsapp"></i
-            ></a>
+            <a href="https://github.com/frankezcurra" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/frank-ezcurra-7544a826b/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://instagram.com/zcurra_20/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/virgo.pe.peru" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://x.com/frank_ezcurra" target="_blank" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://wa.me/79631397844" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>
 
@@ -764,9 +731,14 @@
         </p>
         <p>© 2026 - Frank Ezcurra. Todos los derechos reservados.</p>
       </div>
-    </footer>
+    </footer> 
 
-    <!-- 12. SCRIPTS Y CURSOR -->
+    <!-- Cargar Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Tu script -->
+    <script src="script.js"></script>
+
     <script src="script.js"></script>
 
     <div class="cursor-personalizado"></div>
