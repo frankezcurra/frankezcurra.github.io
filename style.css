@@ -786,9 +786,12 @@ body.light-mode .boton-tema {
 
 /* Footer */
 .footer {
-  background-color: #0f0f0f;
+  background-color: var(--color-fondo); 
   padding: 80px 50px 30px 50px;
   border-top: 1px solid #333;
+  font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
 }
 
 .footer-container {

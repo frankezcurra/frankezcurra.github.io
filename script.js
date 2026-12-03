@@ -265,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dibujar() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.7)"; 
+        ctx.fillStyle = "rgba(255, 255, 255, 0.8)"; 
         ctx.fill();
       }
 
@@ -301,7 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.beginPath();
             ctx.moveTo(particulas[i].x, particulas[i].y);
             ctx.lineTo(particulas[j].x, particulas[j].y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.4})`; 
+            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.8})`; 
             ctx.lineWidth = 1;
             ctx.stroke();
           }
