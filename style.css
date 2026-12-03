@@ -1013,3 +1013,55 @@ body.light-mode .preloader-logo { color: #121212; }
   position: relative;
   z-index: 1;
 }
+/* =========================================
+   FOOTER EN MODO CLARO
+   ========================================= */
+body.light-mode .footer {
+  /* Fondo claro con un degradado muy sutil */
+  background: linear-gradient(135deg, #f5f5f7 0%, #e0e0e0 100%);
+  border-top: 1px solid #ddd;
+}
+
+body.light-mode .footer-col h4 {
+  color: #333; /* Títulos del footer en gris oscuro */
+}
+
+body.light-mode .footer-desc,
+body.light-mode .footer-col p {
+  color: #555; /* Texto descriptivo en gris medio */
+}
+
+body.light-mode .footer-col ul li a {
+  color: #444;
+}
+
+body.light-mode .footer-col ul li a:hover {
+  color: var(--color-principal);
+}
+
+body.light-mode .footer-socials a {
+  color: #121212;
+}
+
+body.light-mode .footer-socials a:hover {
+  color: var(--color-principal);
+}
+
+body.light-mode .footer-form input {
+  background-color: #ffffff;
+  border-color: #ddd;
+  color: #121212;
+}
+
+body.light-mode .reloj-etiqueta {
+  color: #777;
+}
+
+body.light-mode .reloj-hora {
+  color: #121212;
+}
+
+body.light-mode .footer-bottom {
+  border-top: 1px solid #ddd;
+  color: #777;
+}
