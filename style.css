@@ -786,7 +786,7 @@ body.light-mode .boton-tema {
 
 /* Footer */
 .footer {
-  background-color: var(--color-fondo); 
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%); 
   padding: 80px 50px 30px 50px;
   border-top: 1px solid #333;
   font-size: 0.95rem;
