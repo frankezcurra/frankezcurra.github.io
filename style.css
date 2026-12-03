@@ -986,3 +986,27 @@ body.light-mode .preloader-logo { color: #121212; }
 #proyectos, #sobre-mi, #tecnologias, #experiencia, #formacion, #contacto, #cursos {
   scroll-margin-top: 100px;
 }
+
+/* =========================================
+   CANVAS DEL FOOTER
+   ========================================= */
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+#canvas-footer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Detrás del texto */
+  pointer-events: none; /* Permite hacer clic en los inputs */
+}
+
+/* Aseguramos que el contenido del footer esté por encima del canvas */
+.footer-container, .footer-bottom {
+  position: relative;
+  z-index: 1;
+}
