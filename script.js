@@ -327,3 +327,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+// =========================================
+// 13. NAVBAR PREMIUM (EFECTO ISLA AL HACER SCROLL)
+// =========================================
+const navbar = document.querySelector(".navbar");
+
+if (navbar) {
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add("navbar-scrolled");
+    } else {
+      navbar.classList.remove("navbar-scrolled");
+    }
+  });
+}
+
+// =========================================
+// 14. SCROLL SPY (ILUMINAR ENLACE ACTIVO)
+// =========================================
+const secciones = document.querySelectorAll(
+  "section[id], header[id], footer[id]",
+);
+const enlacesNav = document.querySelectorAll(".nav-links a");
+
+if (secciones.length > 0 && enlacesNav.length > 0) {
+  window.addEventListener("scroll", () => {
+    let seccionActual = "";
+
+    secciones.forEach((seccion) => {
+      const seccionTop = seccion.offsetTop;
+      const seccionHeight = seccion.clientHeight;
+
+      // Si el scroll está dentro de la sección (restamos 200px para que active antes)
+      if (window.scrollY >= seccionTop - 200) {
+        seccionActual = seccion.getAttribute("id");
+      }
+    });
+
+    enlacesNav.forEach((enlace) => {
+      enlace.classList.remove("activo");
+      if (enlace.getAttribute("href") === `#${seccionActual}`) {
+        enlace.classList.add("activo");
+      }
+    });
+  });
+}

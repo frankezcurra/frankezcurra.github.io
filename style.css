@@ -1407,3 +1407,42 @@ body.light-mode .footer-bottom {
   position: relative;
   z-index: 1; /* El contenido siempre por encima de la luz */
 }
+/* =========================================
+   NAVBAR PREMIUM (EFECTO ISLA Y ACTIVO)
+   ========================================= */
+
+/* Transición suave para el navbar */
+.navbar {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Efecto Isla cuando bajas (Se encoje y se vuelve flotante) */
+.navbar.navbar-scrolled {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  padding: 12px 30px;
+  border-radius: 100px;
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.light-mode .navbar.navbar-scrolled {
+  background: rgba(245, 245, 247, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Enlace Activo (Scroll Spy) */
+.nav-links a.activo {
+  color: var(--color-principal);
+}
+
+.nav-links a.activo::after {
+  width: 100%;
+  background-color: var(--color-principal);
+}
