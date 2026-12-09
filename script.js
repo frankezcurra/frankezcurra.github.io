@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  
   // =========================================
   // 1. PRELOADER PREMIUM (CONTADOR)
   // =========================================
@@ -8,32 +7,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (preloader && contador) {
     let progreso = 0;
-    
-    // Animación del 0 al 100
     const intervalo = setInterval(() => {
-      // Sumamos un número aleatorio entre 1 y 5 para que no sea tan lineal
       progreso += Math.floor(Math.random() * 5) + 1;
-      
+
       if (progreso >= 100) {
         progreso = 100;
         contador.textContent = progreso;
-        clearInterval(intervalo); // Detenemos el contador
-        
-        // Esperamos 300ms después de llegar a 100 y lo ocultamos
+        clearInterval(intervalo);
+
         setTimeout(() => {
           preloader.classList.add("oculto");
-          
-          // Después de que termine la animación (0.8s), lo quitamos del DOM
           setTimeout(() => {
             preloader.style.display = "none";
           }, 800);
-          
         }, 300);
-
       } else {
         contador.textContent = progreso;
       }
-    }, 30); // Se actualiza cada 30 milisegundos
+    }, 30);
   }
 
   // =========================================
@@ -51,39 +42,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const elementosInteractivos = document.querySelectorAll(
-      "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card"
+      "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card",
     );
     elementosInteractivos.forEach((el) => {
       el.addEventListener("mouseenter", () =>
-        cursorCirculo.classList.add("hover")
+        cursorCirculo.classList.add("hover"),
       );
       el.addEventListener("mouseleave", () =>
-        cursorCirculo.classList.remove("hover")
+        cursorCirculo.classList.remove("hover"),
       );
     });
   }
 
   // =========================================
-  // 3. EFECTO MÁQUINA DE ESCRIBIR
+  // 3. EFECTO MÁQUINA DE ESCRIBIR (ARREGLADO)
   // =========================================
   const texto = "Frank Ezcurra Bendezu";
   const elemento = document.getElementById("texto-escribir");
-  let i = 0;
 
-  function escribir() {
-    if (elemento && i < texto.length) {
-      elemento.innerHTML += texto.charAt(i);
-      i++;
-      setTimeout(escribir, 200);
+  if (elemento) {
+    let i = 0;
+    // Limpiamos el texto por si acaso
+    elemento.innerHTML = "";
+
+    function escribir() {
+      if (i < texto.length) {
+        elemento.innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 150); // Un poco más rápido
+      }
     }
+    setTimeout(escribir, 500);
   }
-  setTimeout(escribir, 500);
 
   // =========================================
-  // 4. SCROLL REVEAL (Intersection Observer)
+  // 4. SCROLL REVEAL
   // =========================================
   const elementosAnimar = document.querySelectorAll(".aparecer");
-
   const observador = new IntersectionObserver(
     (entradas) => {
       entradas.forEach((entrada) => {
@@ -93,14 +88,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    {
-      threshold: 0.15,
-    }
+    { threshold: 0.15 },
   );
-
-  elementosAnimar.forEach((elemento) => {
-    observador.observe(elemento);
-  });
+  elementosAnimar.forEach((elemento) => observador.observe(elemento));
 
   // =========================================
   // 5. FORMULARIO DE SUSCRIPCIÓN
@@ -113,14 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (formulario) {
     formulario.addEventListener("submit", (e) => {
       e.preventDefault();
-
-      const nombre = inputNombre.value;
-
-      nombreUsuario.textContent = nombre;
+      nombreUsuario.textContent = inputNombre.value;
       mensajeGracias.style.display = "block";
-
       formulario.reset();
-
       setTimeout(() => {
         mensajeGracias.style.display = "none";
       }, 5000);
@@ -128,13 +113,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 6. BOTÓN DE TEMA (CLARO / OSCURO)
+  // 6. BOTÓN DE TEMA (CLARO / OSCURO) - ARREGLADO
   // =========================================
   const botonTema = document.getElementById("boton-tema");
-
   if (botonTema) {
     const iconoBoton = botonTema.querySelector("i");
-    
     botonTema.addEventListener("click", () => {
       document.body.classList.toggle("light-mode");
 
@@ -152,22 +135,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. RELOJ DE AYACUCHO
   // =========================================
   const reloj = document.getElementById("reloj-ayacucho");
-
   function actualizarReloj() {
     if (!reloj) return;
-
-    const ahora = new Date();
-
     const opciones = {
       timeZone: "America/Lima",
       hour: "2-digit",
       minute: "2-digit",
       hour12: true,
     };
-
-    const horaFormateada = ahora.toLocaleTimeString("es-PE", opciones);
-
-    reloj.textContent = horaFormateada.toUpperCase();
+    reloj.textContent = new Date()
+      .toLocaleTimeString("es-PE", opciones)
+      .toUpperCase();
   }
   setInterval(actualizarReloj, 1000);
   actualizarReloj();
@@ -177,18 +155,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================
   const sonidoHover = new Audio("hover.mp3");
   const sonidoClick = new Audio("click.mp3");
-
-  sonidoHover.volume = 0.10;
+  sonidoHover.volume = 0.1;
   sonidoClick.volume = 0.15;
 
   const elementosConSonido = document.querySelectorAll(
-    "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card"
+    "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card",
   );
 
   let usuarioInteractuo = false;
-  document.addEventListener("click", () => {
-    usuarioInteractuo = true;
-  }, { once: true });
+  document.addEventListener(
+    "click",
+    () => {
+      usuarioInteractuo = true;
+    },
+    { once: true },
+  );
 
   elementosConSonido.forEach((elemento) => {
     elemento.addEventListener("mouseenter", () => {
@@ -197,7 +178,6 @@ document.addEventListener("DOMContentLoaded", () => {
         sonidoHover.play().catch(() => {});
       }
     });
-
     elemento.addEventListener("click", () => {
       usuarioInteractuo = true;
       if (localStorage.getItem("sonido") !== "off") {
@@ -211,59 +191,44 @@ document.addEventListener("DOMContentLoaded", () => {
   // 9. BOTÓN DE SONIDO (ON / OFF)
   // =========================================
   const botonSonido = document.getElementById("boton-sonido");
-
   if (botonSonido) {
     const iconoSonido = botonSonido.querySelector("i");
-
     const sonidoOn = new Audio("sonido-on.mp3");
     const sonidoOff = new Audio("sonido-off.mp3");
-    sonidoOn.volume = 0.3;
-    sonidoOff.volume = 0.3;
-
     let sonidoActivado = localStorage.getItem("sonido") !== "off";
 
-    function actualizarIconoSonido() {
+    const actualizarIconoSonido = () => {
       if (sonidoActivado) {
-        iconoSonido.classList.remove("fa-volume-xmark");
-        iconoSonido.classList.add("fa-volume-high");
+        iconoSonido.classList.replace("fa-volume-xmark", "fa-volume-high");
       } else {
-        iconoSonido.classList.remove("fa-volume-high");
-        iconoSonido.classList.add("fa-volume-xmark");
+        iconoSonido.classList.replace("fa-volume-high", "fa-volume-xmark");
       }
-    }
+    };
     actualizarIconoSonido();
 
     botonSonido.addEventListener("click", () => {
       sonidoActivado = !sonidoActivado;
-
-      if (sonidoActivado) {
-        sonidoOn.currentTime = 0;
-        sonidoOn.play().catch(() => {});
-      } else {
-        sonidoOff.currentTime = 0;
-        sonidoOff.play().catch(() => {});
-      }
-
+      const audio = sonidoActivado ? sonidoOn : sonidoOff;
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
       localStorage.setItem("sonido", sonidoActivado ? "on" : "off");
-
       actualizarIconoSonido();
     });
   }
 
   // =========================================
-  // 10. EFECTO CONSTELACIÓN (PARTÍCULAS HERO Y FOOTER)
+  // 10. EFECTO CONSTELACIÓN
   // =========================================
   function iniciarParticulas(canvasId) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
-    let width, height;
-    let particulas = [];
-    
-    const cantidadParticulas = 60; 
-    const distanciaConexion = 120; 
-    const velocidad = 0.5; 
+    let width,
+      height,
+      particulas = [];
+    const distanciaConexion = 120,
+      velocidad = 0.5,
+      cantidad = 60;
 
     function resize() {
       width = canvas.width = canvas.parentElement.offsetWidth;
@@ -278,48 +243,39 @@ document.addEventListener("DOMContentLoaded", () => {
         this.y = Math.random() * height;
         this.vx = (Math.random() - 0.5) * velocidad;
         this.vy = (Math.random() - 0.5) * velocidad;
-        this.radio = Math.random() * 2 + 1; 
+        this.radio = Math.random() * 2 + 1;
       }
-
       dibujar() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)"; 
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
         ctx.fill();
       }
-
       actualizar() {
         this.x += this.vx;
         this.y += this.vy;
-
         if (this.x < 0 || this.x > width) this.vx *= -1;
         if (this.y < 0 || this.y > height) this.vy *= -1;
-
         this.dibujar();
       }
     }
 
-    for (let i = 0; i < cantidadParticulas; i++) {
-      particulas.push(new Particula());
-    }
+    for (let i = 0; i < cantidad; i++) particulas.push(new Particula());
 
     function animar() {
-      ctx.clearRect(0, 0, width, height); 
-
+      ctx.clearRect(0, 0, width, height);
       particulas.forEach((p) => p.actualizar());
-
       for (let i = 0; i < particulas.length; i++) {
         for (let j = i + 1; j < particulas.length; j++) {
           const dx = particulas[i].x - particulas[j].x;
           const dy = particulas[i].y - particulas[j].y;
           const distancia = Math.sqrt(dx * dx + dy * dy);
-
           if (distancia < distanciaConexion) {
             const opacidad = 1 - distancia / distanciaConexion;
             ctx.beginPath();
             ctx.moveTo(particulas[i].x, particulas[i].y);
             ctx.lineTo(particulas[j].x, particulas[j].y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`; 
+            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -327,15 +283,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       requestAnimationFrame(animar);
     }
-
     animar();
   }
-
   iniciarParticulas("canvas-particulas");
   iniciarParticulas("canvas-footer");
 
   // =========================================
-  // 11. MENÚ HAMBURGUESA (MÓVIL)
+  // 11. MENÚ HAMBURGUESA
   // =========================================
   const botonHamburguesa = document.getElementById("menu-hamburguesa");
   const menuNav = document.getElementById("nav-menu");
@@ -346,7 +300,6 @@ document.addEventListener("DOMContentLoaded", () => {
       botonHamburguesa.classList.toggle("activo");
       menuNav.classList.toggle("activo");
     });
-
     enlacesMenu.forEach((enlace) => {
       enlace.addEventListener("click", () => {
         botonHamburguesa.classList.remove("activo");
@@ -356,19 +309,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 12. EFECTO MOUSE GLOW (SOMBRA QUE SIGUE AL MOUSE)
+  // 12. EFECTO MOUSE GLOW
   // =========================================
   const punteroGlow = document.getElementById("puntero-glow");
-
   if (punteroGlow) {
     document.addEventListener("mouseenter", () => {
       punteroGlow.style.opacity = "1";
     });
-
     document.addEventListener("mouseleave", () => {
       punteroGlow.style.opacity = "0";
     });
-
     document.addEventListener("mousemove", (e) => {
       window.requestAnimationFrame(() => {
         punteroGlow.style.left = e.clientX + "px";
@@ -376,5 +326,4 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-
 });
