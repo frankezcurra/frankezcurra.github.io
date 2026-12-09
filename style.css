@@ -1472,3 +1472,39 @@ body.light-mode .navbar.navbar-scrolled {
   width: 100%;
   background-color: var(--color-principal);
 }
+
+/* =========================================
+   BADGE DE UBICACIÓN EN MODO CLARO
+   ========================================= */
+body.light-mode .badge-ubicacion {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.7
+  ); /* Fondo blanco semi-transparente */
+  border: 1px solid rgba(0, 0, 0, 0.1); /* Borde sutil oscuro */
+  border-left: none; /* Mantenemos el borde izquierdo pegado */
+}
+
+body.light-mode .badge-ubicacion:hover {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(34, 211, 238, 0.5); /* Brillo cian al pasar el mouse */
+}
+
+body.light-mode .badge-texto {
+  color: #333; /* Letra oscura para que se lea sobre el fondo blanco */
+}
+
+body.light-mode .badge-icono {
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(34, 211, 238, 0.15),
+    transparent
+  );
+  box-shadow: inset 0 0 10px rgba(34, 211, 238, 0.2);
+}
+
+body.light-mode .globo-lineas {
+  color: var(--color-principal); /* El globo se mantiene cian */
+}
