@@ -1508,3 +1508,102 @@ body.light-mode .badge-icono {
 body.light-mode .globo-lineas {
   color: var(--color-principal); /* El globo se mantiene cian */
 }
+
+/* =========================================
+   TECNOLOGÍAS (CHIPS MEJORADOS - AL FINAL)
+   ========================================= */
+.tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+/* Aseguramos que los iconos tengan un tamaño adecuado */
+.tech-chip i {
+  font-size: 1.3rem;
+}
+
+/* --- COLORES OFICIALES DE LAS TECNOLOGÍAS --- */
+.tech-chip .fa-python {
+  color: #3776ab;
+}
+.tech-chip .fa-laravel {
+  color: #ff2d20;
+}
+.tech-chip .fa-php {
+  color: #777bb4;
+}
+.tech-chip .fa-java {
+  color: #f89820;
+}
+.tech-chip .fa-html5 {
+  color: #e34f26;
+}
+.tech-chip .fa-css3-alt {
+  color: #1572b6;
+}
+.tech-chip .fa-js {
+  color: #f7df1e;
+}
+.tech-chip .fa-vuejs {
+  color: #4fc08d;
+}
+.tech-chip .fa-docker {
+  color: #2496ed;
+}
+.tech-chip .fa-git-alt {
+  color: #f05032;
+}
+.tech-chip .fa-github {
+  color: #ffffff;
+}
+
+/* Para los iconos genéricos usamos el cian de tu web */
+.tech-chip .fa-bolt,
+.tech-chip .fa-database,
+.tech-chip .fa-wind,
+.tech-chip .fa-code {
+  color: var(--color-principal);
+}
+
+/* Efecto Hover Premium */
+.tech-chip:hover {
+  background-color: rgba(34, 211, 238, 0.05);
+  border-color: var(--color-principal);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(34, 211, 238, 0.15);
+  color: #ffffff;
+}
+
+/* Modo Claro */
+body.light-mode .tech-chip {
+  background-color: #ffffff;
+  border-color: #e5e5e5;
+  color: #333;
+}
+
+body.light-mode .tech-chip:hover {
+  background-color: #f8f9fa;
+  border-color: var(--color-principal);
+  box-shadow: 0 8px 20px rgba(34, 211, 238, 0.2);
+  color: #000;
+}
+
+body.light-mode .tech-chip .fa-github {
+  color: #121212;
+}
