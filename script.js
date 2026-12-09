@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
   const preloader = document.getElementById("preloader");
 
   if (preloader) {
@@ -8,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         preloader.style.display = "none";
       }, 600);
-    }, 1000); 
+    }, 1000);
   }
 
   // =========================================
@@ -27,14 +26,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const elementosInteractivos = document.querySelectorAll(
-      "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card"
+      "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card",
     );
     elementosInteractivos.forEach((el) => {
       el.addEventListener("mouseenter", () =>
-        cursorCirculo.classList.add("hover")
+        cursorCirculo.classList.add("hover"),
       );
       el.addEventListener("mouseleave", () =>
-        cursorCirculo.classList.remove("hover")
+        cursorCirculo.classList.remove("hover"),
       );
     });
   }
@@ -71,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       threshold: 0.15,
-    }
+    },
   );
 
   elementosAnimar.forEach((elemento) => {
@@ -110,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (botonTema) {
     const iconoBoton = botonTema.querySelector("i");
-    
+
     botonTema.addEventListener("click", () => {
       document.body.classList.toggle("light-mode");
 
@@ -154,20 +153,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const sonidoHover = new Audio("hover.mp3");
   const sonidoClick = new Audio("click.mp3");
 
-  sonidoHover.volume = 0.10;
+  sonidoHover.volume = 0.1;
   sonidoClick.volume = 0.15;
 
   const elementosConSonido = document.querySelectorAll(
-    "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card"
+    "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card",
   );
 
   let usuarioInteractuo = false;
-  document.addEventListener("click", () => {
-    usuarioInteractuo = true;
-  }, { once: true });
+  document.addEventListener(
+    "click",
+    () => {
+      usuarioInteractuo = true;
+    },
+    { once: true },
+  );
 
   elementosConSonido.forEach((elemento) => {
-
     elemento.addEventListener("mouseenter", () => {
       if (usuarioInteractuo && localStorage.getItem("sonido") !== "off") {
         sonidoHover.currentTime = 0;
@@ -226,115 +228,139 @@ document.addEventListener("DOMContentLoaded", () => {
       actualizarIconoSonido();
     });
   }
-
 });
 
-  // =========================================
-  // 10. EFECTO CONSTELACIÓN (PARTÍCULAS HERO Y FOOTER)
-  // =========================================
-  function iniciarParticulas(canvasId) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return; // Si el canvas no existe en esta página, no hace nada
+// =========================================
+// 10. EFECTO CONSTELACIÓN (PARTÍCULAS HERO Y FOOTER)
+// =========================================
+function iniciarParticulas(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return; // Si el canvas no existe en esta página, no hace nada
 
-    const ctx = canvas.getContext("2d");
-    let width, height;
-    let particulas = [];
-    
-    // Configuración (puedes jugar con estos valores)
-    const cantidadParticulas = 60; 
-    const distanciaConexion = 120; 
-    const velocidad = 0.5; 
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let particulas = [];
 
-    // Ajustar el tamaño del canvas a su contenedor (Hero o Footer)
-    function resize() {
-      width = canvas.width = canvas.parentElement.offsetWidth;
-      height = canvas.height = canvas.parentElement.offsetHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
+  // Configuración (puedes jugar con estos valores)
+  const cantidadParticulas = 60;
+  const distanciaConexion = 120;
+  const velocidad = 0.5;
 
-    class Particula {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * velocidad;
-        this.vy = (Math.random() - 0.5) * velocidad;
-        this.radio = Math.random() * 2 + 1; 
-      }
+  // Ajustar el tamaño del canvas a su contenedor (Hero o Footer)
+  function resize() {
+    width = canvas.width = canvas.parentElement.offsetWidth;
+    height = canvas.height = canvas.parentElement.offsetHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
 
-        dibujar() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
-       
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)"; 
-        ctx.fill();
-      }
-
-      actualizar() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        // Rebote en los bordes
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-
-        this.dibujar();
-      }
+  class Particula {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * velocidad;
+      this.vy = (Math.random() - 0.5) * velocidad;
+      this.radio = Math.random() * 2 + 1;
     }
 
-    for (let i = 0; i < cantidadParticulas; i++) {
-      particulas.push(new Particula());
+    dibujar() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.fill();
     }
 
-    function animar() {
-      ctx.clearRect(0, 0, width, height); 
+    actualizar() {
+      this.x += this.vx;
+      this.y += this.vy;
 
-      particulas.forEach((p) => p.actualizar());
+      // Rebote en los bordes
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
 
-      for (let i = 0; i < particulas.length; i++) {
-        for (let j = i + 1; j < particulas.length; j++) {
-          const dx = particulas[i].x - particulas[j].x;
-          const dy = particulas[i].y - particulas[j].y;
-          const distancia = Math.sqrt(dx * dx + dy * dy);
+      this.dibujar();
+    }
+  }
 
-          if (distancia < distanciaConexion) {
-            const opacidad = 1 - distancia / distanciaConexion;
-            ctx.beginPath();
-            ctx.moveTo(particulas[i].x, particulas[i].y);
-            ctx.lineTo(particulas[j].x, particulas[j].y);
-            // Color cian con opacidad aumentada al 0.6
-            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`; 
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
+  for (let i = 0; i < cantidadParticulas; i++) {
+    particulas.push(new Particula());
+  }
+
+  function animar() {
+    ctx.clearRect(0, 0, width, height);
+
+    particulas.forEach((p) => p.actualizar());
+
+    for (let i = 0; i < particulas.length; i++) {
+      for (let j = i + 1; j < particulas.length; j++) {
+        const dx = particulas[i].x - particulas[j].x;
+        const dy = particulas[i].y - particulas[j].y;
+        const distancia = Math.sqrt(dx * dx + dy * dy);
+
+        if (distancia < distanciaConexion) {
+          const opacidad = 1 - distancia / distanciaConexion;
+          ctx.beginPath();
+          ctx.moveTo(particulas[i].x, particulas[i].y);
+          ctx.lineTo(particulas[j].x, particulas[j].y);
+          // Color cian con opacidad aumentada al 0.6
+          ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
         }
       }
-      requestAnimationFrame(animar);
     }
-
-    animar();
+    requestAnimationFrame(animar);
   }
-  iniciarParticulas("canvas-particulas");
-  iniciarParticulas("canvas-footer");
-    // =========================================
-  // 11. MENÚ HAMBURGUESA (MÓVIL)
-  // =========================================
-  const botonHamburguesa = document.getElementById("menu-hamburguesa");
-  const menuNav = document.getElementById("nav-menu");
-  const enlacesMenu = document.querySelectorAll(".nav-links a");
 
-  if (botonHamburguesa && menuNav) {
-    // Abrir/Cerrar al hacer clic en el botón
-    botonHamburguesa.addEventListener("click", () => {
-      botonHamburguesa.classList.toggle("activo");
-      menuNav.classList.toggle("activo");
-    });
+  animar();
+}
+iniciarParticulas("canvas-particulas");
+iniciarParticulas("canvas-footer");
+// =========================================
+// 11. MENÚ HAMBURGUESA (MÓVIL)
+// =========================================
+const botonHamburguesa = document.getElementById("menu-hamburguesa");
+const menuNav = document.getElementById("nav-menu");
+const enlacesMenu = document.querySelectorAll(".nav-links a");
 
-    // Cerrar el menú automáticamente al hacer clic en un enlace
-    enlacesMenu.forEach((enlace) => {
-      enlace.addEventListener("click", () => {
-        botonHamburguesa.classList.remove("activo");
-        menuNav.classList.remove("activo");
-      });
+if (botonHamburguesa && menuNav) {
+  // Abrir/Cerrar al hacer clic en el botón
+  botonHamburguesa.addEventListener("click", () => {
+    botonHamburguesa.classList.toggle("activo");
+    menuNav.classList.toggle("activo");
+  });
+
+  // Cerrar el menú automáticamente al hacer clic en un enlace
+  enlacesMenu.forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+      botonHamburguesa.classList.remove("activo");
+      menuNav.classList.remove("activo");
     });
-  }
+  });
+}
+// =========================================
+// 13. EFECTO MOUSE GLOW (SOMBRA QUE SIGUE AL MOUSE)
+// =========================================
+const punteroGlow = document.getElementById("puntero-glow");
+
+if (punteroGlow) {
+  // Mostrar cuando el mouse entra a la página
+  document.addEventListener("mouseenter", () => {
+    punteroGlow.style.opacity = "1";
+  });
+
+  // Ocultar cuando el mouse sale de la página
+  document.addEventListener("mouseleave", () => {
+    punteroGlow.style.opacity = "0";
+  });
+
+  // Mover el resplandor con el mouse
+  document.addEventListener("mousemove", (e) => {
+    // Usamos requestAnimationFrame para que sea súper fluido (60fps)
+    window.requestAnimationFrame(() => {
+      punteroGlow.style.left = e.clientX + "px";
+      punteroGlow.style.top = e.clientY + "px";
+    });
+  });
+}
