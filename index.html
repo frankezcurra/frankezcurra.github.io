@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
 
- <body>
+  <body>
     <!-- 1. PRELOADER (Va dentro del body, al principio) -->
     <div id="preloader" class="preloader">
       <div class="preloader-contenido">
@@ -34,49 +34,64 @@
 
     <!-- 2. BARRA DE NAVEGACIÓN -->
     <nav class="navbar">
-        <div class="logo">frankezcurra<span>.dev</span></div>
-        
-        <!-- Botón Hamburguesa (Solo visible en celular) -->
-        <button class="menu-hamburguesa" id="menu-hamburguesa" aria-label="Abrir menú">
-            <span class="linea"></span>
-            <span class="linea"></span>
-            <span class="linea"></span>
-        </button>
+      <div class="logo">frankezcurra<span>.dev</span></div>
 
-        <!-- Contenedor de los enlaces -->
-        <div class="nav-menu" id="nav-menu">
-            <ul class="nav-links nav-menu-derecha">
-                <li><a href="#">Inicio</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#sobre-mi">Sobre mí</a></li>
-                <li><a href="#tecnologias">Tecnologías</a></li>
-                <li><a href="#experiencia">Experiencia</a></li>
-                <li><a href="#formacion">Formación</a></li>
-                <li><a href="#cursos">Cursos</a></li>
-            </ul>
+      <!-- Botón Hamburguesa (Solo visible en celular) -->
+      <button
+        class="menu-hamburguesa"
+        id="menu-hamburguesa"
+        aria-label="Abrir menú"
+      >
+        <span class="linea"></span>
+        <span class="linea"></span>
+        <span class="linea"></span>
+      </button>
 
-            <div class="nav-botones">
-                <button id="boton-sonido" class="boton-tema" title="Activar/Desactivar sonido">
-                    <i class="fa-solid fa-volume-high"></i>
-                </button>
-                <button id="boton-tema" class="boton-tema" title="Cambiar tema">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
+      <!-- Contenedor de los enlaces -->
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links nav-menu-derecha">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#tecnologias">Tecnologías</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+        </ul>
+
+        <div class="nav-botones">
+          <button
+            id="boton-sonido"
+            class="boton-tema"
+            title="Activar/Desactivar sonido"
+          >
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <button id="boton-tema" class="boton-tema" title="Cambiar tema">
+            <i class="fa-solid fa-moon"></i>
+          </button>
         </div>
+      </div>
     </nav>
 
     <!-- 3. BADGE DE UBICACIÓN (Movido aquí, fuera del navbar) -->
     <div class="badge-ubicacion">
-        <span class="badge-texto">Ubicado en<br>Ayacucho - Perú</span>
-        <div class="badge-icono">
-            <svg viewBox="0 0 100 100" class="globo-lineas" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
-                <circle cx="50" cy="50" r="45"/>
-                <line x1="5" y1="50" x2="95" y2="50"/>
-                <ellipse cx="50" cy="50" rx="22" ry="45"/>
-                <ellipse cx="50" cy="50" rx="45" ry="22"/>
-            </svg>
-        </div>
+      <span class="badge-texto">Ubicado en<br />Ayacucho - Perú</span>
+      <div class="badge-icono">
+        <svg
+          viewBox="0 0 100 100"
+          class="globo-lineas"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+        >
+          <circle cx="50" cy="50" r="45" />
+          <line x1="5" y1="50" x2="95" y2="50" />
+          <ellipse cx="50" cy="50" rx="22" ry="45" />
+          <ellipse cx="50" cy="50" rx="45" ry="22" />
+        </svg>
+      </div>
     </div>
 
     <!-- 4. HERO / HEADER -->
@@ -121,12 +136,39 @@
           </div>
 
           <div class="hero-socials">
-            <a href="https://github.com/frankezcurra" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/frank-ezcurra-7544a826b/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://instagram.com/zcurra_20/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.facebook.com/virgo.pe.peru" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
-            <a href="https://x.com/frank_ezcurra" target="_blank" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://wa.me/79631397844" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a
+              href="https://github.com/frankezcurra"
+              target="_blank"
+              title="GitHub"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/frank-ezcurra-7544a826b/"
+              target="_blank"
+              title="LinkedIn"
+              ><i class="fa-brands fa-linkedin"></i
+            ></a>
+            <a
+              href="https://instagram.com/zcurra_20/"
+              target="_blank"
+              title="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a
+              href="https://www.facebook.com/virgo.pe.peru"
+              target="_blank"
+              title="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a
+              href="https://x.com/frank_ezcurra"
+              target="_blank"
+              title="Twitter"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a href="https://wa.me/79631397844" target="_blank" title="WhatsApp"
+              ><i class="fa-brands fa-whatsapp"></i
+            ></a>
           </div>
         </div>
 
@@ -213,6 +255,26 @@
         <div class="project-tech">
           <span>En desarrollo</span>
         </div>
+      </article>
+
+      <article class="tarjeta aparecer">
+        <h3 class="project-title">Buscador de Imágenes con API de Pexels</h3>
+        <p class="project-description">
+          Aplicación web que consume la API REST de Pexels para buscar y mostrar
+          imágenes de alta calidad. El proyecto incluye un buscador dinámico,
+          filtros de búsqueda y renderizado en tiempo real de los resultados
+          obtenidos del endpoint de Pexels. Desarrollado para practicar el
+          consumo de APIs de terceros, manejo de asincronía y protección de
+          credenciales.
+        </p>
+        <div class="project-tech">
+          <span>API REST</span>
+          <span>Pexels API</span>
+          <span>JavaScript</span>
+          <span>HTML/CSS</span>
+        </div>
+        <!-- Si tienes el enlace al repositorio, descomenta y pon tu enlace -->
+        <!-- <a href="https://github.com/frankezcurra/tu-repo-pexels" target="_blank" class="boton-proyecto">Ver código →</a> -->
       </article>
     </section>
 
@@ -459,6 +521,50 @@
             </div>
           </div>
 
+          <!-- NUEVO PROYECTO PEXELS -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-puesto">Integración de API de Pexels</h3>
+                  <p class="timeline-empresa">
+                    Proyecto Personal — Consumo de API REST
+                  </p>
+                </div>
+                <div class="timeline-fecha">
+                  <span>2024</span>
+                  <span class="badge-actual">Proyecto</span>
+                </div>
+              </div>
+              <ul class="timeline-tareas">
+                <li>
+                  Desarrollo de un sistema de búsqueda y consumo de imágenes
+                  utilizando la API oficial de Pexels.
+                </li>
+                <li>
+                  Implementación de peticiones HTTP (GET) para filtrar imágenes
+                  por palabras clave, orientación y color.
+                </li>
+                <li>
+                  Manejo de respuestas JSON y renderizado dinámico de las
+                  imágenes en el frontend.
+                </li>
+                <li>
+                  Configuración de variables de entorno para proteger las claves
+                  de API (API Keys).
+                </li>
+              </ul>
+              <div class="timeline-tech">
+                <span>API REST</span>
+                <span>Pexels API</span>
+                <span>JavaScript</span>
+                <span>JSON</span>
+              </div>
+            </div>
+          </div>
+          <!-- FIN NUEVO PROYECTO PEXELS -->
+
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-content">
@@ -620,9 +726,8 @@
 
     <!-- 11. FOOTER / CONTACTO -->
     <footer id="contacto" class="footer aparecer">
-
       <canvas id="canvas-footer"></canvas>
-      
+
       <div class="footer-container">
         <div class="footer-col">
           <h3 class="footer-logo">frankezcurra<span>.dev</span></h3>
@@ -731,11 +836,11 @@
         </p>
         <p>© 2026 - Frank Ezcurra. Todos los derechos reservados.</p>
       </div>
-    </footer> 
+    </footer>
 
     <!-- Cargar Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    
+
     <!-- Tu script -->
     <script src="script.js"></script>
 
