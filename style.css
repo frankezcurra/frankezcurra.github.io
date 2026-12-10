@@ -2243,3 +2243,139 @@ body.light-mode .footer-socials a:hover {
   background-color: #f8f9fa;
   border-color: var(--color-principal);
 }
+/* =========================================
+   HERO PREMIUM (TOQUES FINALES)
+   ========================================= */
+
+/* 1. El botón de Rol (Desarrollador Full Stack) */
+.hero-rol {
+  background: rgba(26, 26, 26, 0.4); /* Fondo cristalino */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.hero-rol:hover {
+  border-color: rgba(34, 211, 238, 0.3);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+  transform: translateY(-2px);
+}
+
+/* 2. Los iconos sociales del Hero (Igual que el footer) */
+.hero-socials a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px; /* Bordes más redondeados */
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-socials a:hover {
+  background: rgba(34, 211, 238, 0.1);
+  color: var(--color-principal);
+  border-color: rgba(34, 211, 238, 0.3);
+  transform: translateY(-5px) scale(1.05); /* Salta y crece */
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.2);
+}
+
+/* 3. Las estadísticas (3+, 4+, etc.) */
+.hero-stat {
+  transition: all 0.3s ease;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.hero-stat:hover {
+  background: rgba(255, 255, 255, 0.02); /* Fondo sutil al pasar el mouse */
+  transform: translateY(-3px);
+}
+
+.stat-numero {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.hero-stat:hover .stat-numero {
+  text-shadow: 0 0 15px currentColor; /* Resplandor del mismo color del número */
+  transform: scale(1.1);
+}
+
+/* 4. Un pequeño resplandor de fondo para tu nombre */
+.hero-nombre {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-nombre::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.08) 0%,
+    transparent 60%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Modo Claro */
+body.light-mode .hero-rol {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .hero-socials a {
+  background: #fff;
+  border-color: #eee;
+}
+body.light-mode .hero-socials a:hover {
+  background: #f8f9fa;
+  border-color: var(--color-principal);
+}
+body.light-mode .hero-stat:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+/* =========================================
+   HERO SOCIALS (IGUALES AL FOOTER)
+   ========================================= */
+.hero-socials a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%; /* Círculo perfecto, igual que el footer */
+  background-color: rgba(255, 255, 255, 0.03); /* Fondo sutil */
+  border: none; /* Quitamos el borde cuadrado */
+  color: #ccc;
+  font-size: 1.2rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-socials a:hover {
+  background-color: rgba(34, 211, 238, 0.1); /* Fondo cian al pasar el mouse */
+  color: var(--color-principal);
+  transform: translateY(-5px) scale(1.1); /* Salta y crece */
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.2); /* Resplandor */
+}
+
+/* Modo Claro */
+body.light-mode .hero-socials a {
+  background-color: #fff;
+  border: 1px solid #eee; /* En modo claro mantenemos un borde muy sutil para que no se pierdan */
+  color: #333;
+}
+
+body.light-mode .hero-socials a:hover {
+  background-color: #f8f9fa;
+  border-color: var(--color-principal);
+  color: var(--color-principal);
+}
