@@ -1854,3 +1854,108 @@ body.light-mode .especialidad-card:hover {
   background-color: rgba(255, 255, 255, 0.02); /* Fondo sutil */
   transform: translateX(10px); /* Se desplaza sutilmente a la derecha */
 }
+
+/* =========================================
+   CURSOS PARA NIÑOS (ESTILO PREMIUM)
+   ========================================= */
+
+/* 1. Mejorar la tarjeta en sí */
+.curso-card {
+  background: rgba(26, 26, 26, 0.4); /* Fondo cristalino */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 35px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 2. Efecto de luz al pasar el mouse */
+.curso-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at top left,
+    rgba(34, 211, 238, 0.1),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.curso-card:hover {
+  transform: translateY(-8px); /* Se eleva */
+  border-color: rgba(34, 211, 238, 0.3); /* Borde cian */
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+.curso-card:hover::before {
+  opacity: 1; /* Enciende la luz de fondo */
+}
+
+/* 3. El icono con resplandor */
+.curso-icono {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.2),
+    rgba(34, 211, 238, 0.05)
+  );
+  color: var(--color-principal);
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  box-shadow: 0 4px 15px rgba(34, 211, 238, 0.15); /* Resplandor */
+  transition: all 0.4s ease;
+}
+
+.curso-card:hover .curso-icono {
+  transform: scale(1.1) rotate(-10deg); /* El icono gira un poco */
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.4); /* Brilla más */
+}
+
+/* 4. Mejorar los "tags" (HTML5, CSS3...) */
+.curso-tags span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #aaa;
+  transition: all 0.3s ease;
+}
+
+.curso-card:hover .curso-tags span {
+  border-color: rgba(34, 211, 238, 0.3);
+  color: #ddd;
+}
+
+/* Modo Claro */
+body.light-mode .curso-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .curso-card:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.05),
+    0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+body.light-mode .curso-tags span {
+  background-color: #f5f5f5;
+  border-color: #ddd;
+  color: #666;
+}
