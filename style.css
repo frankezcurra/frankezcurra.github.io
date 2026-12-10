@@ -1711,3 +1711,92 @@ body.light-mode .tech-chip .fa-github {
     order: -1; /* La imagen va primero en móvil */
   }
 }
+
+/* =========================================
+   SOBRE MÍ (ESTILO PREMIUM)
+   ========================================= */
+
+/* Resaltado de palabras clave en cian */
+.resaltado-texto {
+  color: var(--color-principal);
+  font-weight: 600;
+}
+
+/* Tarjetas de especialidades flotantes */
+.especialidad-card {
+  background: rgba(26, 26, 26, 0.4); /* Fondo más translúcido */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animación elástica */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Un pequeño brillo en la esquina de la tarjeta */
+.especialidad-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(
+    circle at top right,
+    rgba(34, 211, 238, 0.1),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.especialidad-card:hover {
+  border-color: rgba(34, 211, 238, 0.3);
+  transform: translateX(-10px) translateY(-5px); /* Se mueve a la izquierda y arriba */
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+.especialidad-card:hover::before {
+  opacity: 1; /* Enciende el brillo de la esquina */
+}
+
+/* Mejorar el icono para que resalte */
+.especialidad-icono {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.2),
+    rgba(34, 211, 238, 0.05)
+  );
+  color: var(--color-principal);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(34, 211, 238, 0.1);
+  transition: all 0.4s ease;
+}
+
+.especialidad-card:hover .especialidad-icono {
+  transform: scale(1.1) rotate(5deg); /* El icono crece y gira un poco */
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+}
+
+/* Modo claro */
+body.light-mode .especialidad-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .especialidad-card:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.1),
+    0 0 20px rgba(34, 211, 238, 0.1);
+}
