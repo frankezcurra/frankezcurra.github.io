@@ -1959,3 +1959,167 @@ body.light-mode .curso-tags span {
   border-color: #ddd;
   color: #666;
 }
+
+/* =========================================
+   FORMACIÓN (ESTILO PREMIUM)
+   ========================================= */
+
+/* 1. Mejorar la tarjeta y darle efecto de flotado */
+.formacion-card {
+  background: rgba(26, 26, 26, 0.4); /* Fondo cristalino */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Efecto de luz interna al pasar el mouse */
+.formacion-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at top left,
+    rgba(34, 211, 238, 0.08),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.formacion-card:hover {
+  transform: translateY(-5px); /* Se eleva */
+  border-color: rgba(34, 211, 238, 0.3); /* Borde cian */
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+.formacion-card:hover::before {
+  opacity: 1;
+}
+
+/* 2. El icono del birrete */
+.formacion-icono {
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.2),
+    rgba(34, 211, 238, 0.05)
+  );
+  color: var(--color-principal);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 15px rgba(34, 211, 238, 0.1);
+  transition: all 0.4s ease;
+}
+
+.formacion-card:hover .formacion-icono {
+  transform: scale(1.1); /* El icono crece un poquito */
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.3); /* Brilla más */
+}
+
+/* 3. Mejorar los textos */
+.formacion-info h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.formacion-card:hover .formacion-info h3 {
+  color: var(--color-principal); /* El título se ilumina */
+}
+
+.formacion-institucion {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.formacion-fecha {
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* 4. Mejorar los Badges (En curso, Completado, etc.) */
+.formacion-badge {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  padding: 5px 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+/* Brillo para el badge "En curso" */
+.badge-en-curso {
+  background-color: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  color: var(--color-principal);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.1);
+}
+
+/* Brillo para el badge "Completado" */
+.badge-completado {
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.1);
+}
+
+/* Brillo para el badge "No completado" */
+.badge-no-completado {
+  background-color: rgba(234, 179, 8, 0.1);
+  border: 1px solid rgba(234, 179, 8, 0.5);
+  color: #eab308;
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.1);
+}
+
+/* Efecto hover en los badges */
+.formacion-card:hover .formacion-badge {
+  transform: scale(1.05);
+}
+
+/* Modo claro */
+body.light-mode .formacion-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .formacion-card:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.1),
+    0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+body.light-mode .formacion-institucion {
+  color: #666;
+}
+
+body.light-mode .formacion-fecha {
+  color: #999;
+}
