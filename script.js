@@ -372,3 +372,18 @@ if (secciones.length > 0 && enlacesNav.length > 0) {
     });
   });
 }
+// =========================================
+// OCULTAR BADGE AL HACER SCROLL
+// =========================================
+const badgeUbicacion = document.querySelector(".badge-ubicacion");
+
+if (badgeUbicacion) {
+  window.addEventListener("scroll", () => {
+    // Si bajamos más de 50px (saliendo del Hero), lo ocultamos
+    if (window.scrollY > 50) {
+      badgeUbicacion.classList.add("oculto-scroll");
+    } else {
+      badgeUbicacion.classList.remove("oculto-scroll");
+    }
+  });
+}

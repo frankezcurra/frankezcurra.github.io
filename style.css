@@ -1800,3 +1800,57 @@ body.light-mode .especialidad-card:hover {
     0 10px 30px rgba(0, 0, 0, 0.1),
     0 0 20px rgba(34, 211, 238, 0.1);
 }
+/* =========================================
+   BADGE OCULTO AL HACER SCROLL
+   ========================================= */
+.badge-ubicacion {
+  transition: all 0.4s ease-in-out;
+}
+
+.badge-ubicacion.oculto-scroll {
+  transform: translateY(-50%) translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+/* =========================================
+   MEJORAS AL TIMELINE
+   ========================================= */
+
+/* Hacer que el punto central brille con un pulso */
+.timeline-dot {
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por un item del timeline */
+.timeline-item:hover .timeline-dot {
+  background-color: var(--color-principal);
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.8),
+    0 0 30px rgba(34, 211, 238, 0.4);
+  transform: scale(1.2);
+}
+
+.timeline-item:hover .timeline-puesto {
+  color: var(--color-principal); /* Título se ilumina */
+  transition: color 0.3s ease;
+}
+
+.timeline-item:hover .timeline-empresa {
+  color: #fff; /* El nombre de la empresa se vuelve blanco puro */
+  transition: color 0.3s ease;
+}
+
+/* Sutil brillo de fondo al pasar el mouse por el bloque de contenido */
+.timeline-content {
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.timeline-item:hover .timeline-content {
+  background-color: rgba(255, 255, 255, 0.02); /* Fondo sutil */
+  transform: translateX(10px); /* Se desplaza sutilmente a la derecha */
+}
