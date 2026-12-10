@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
   elementosAnimar.forEach((elemento) => observador.observe(elemento));
 
   // =========================================
-  // 5. FORMULARIO DE SUSCRIPCIÓN
+  // 5. FORMULARIO DE SUSCRIPCIÓN (CON FORMSPREE)
   // =========================================
   const formulario = document.getElementById("formulario-suscripcion");
   const inputNombre = document.getElementById("input-nombre");
@@ -101,14 +101,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const nombreUsuario = document.getElementById("nombre-usuario");
 
   if (formulario) {
-    formulario.addEventListener("submit", (e) => {
-      e.preventDefault();
-      nombreUsuario.textContent = inputNombre.value;
-      mensajeGracias.style.display = "block";
-      formulario.reset();
-      setTimeout(() => {
-        mensajeGracias.style.display = "none";
-      }, 5000);
+    formulario.addEventListener("submit", async (e) => {
+      e.preventDefault(); // Evita que la página recargue
+
+      const formData = new FormData(formulario);
+
+      try {
+        // Enviamos los datos a Formspree
+        const respuesta = await fetch(formulario.action, {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "application/json",
+          },
+        });
+
+        if (respuesta.ok) {
+          // Si todo sale bien, mostramos el mensaje de agradecimiento
+          nombreUsuario.textContent = inputNombre.value;
+          mensajeGracias.style.display = "block";
+          formulario.reset();
+
+          setTimeout(() => {
+            mensajeGracias.style.display = "none";
+          }, 5000);
+        } else {
+          alert("Hubo un error al enviar. Inténtalo de nuevo.");
+        }
+      } catch (error) {
+        alert("Hubo un error de red. Inténtalo de nuevo.");
+      }
     });
   }
 

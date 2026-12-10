@@ -876,10 +876,18 @@
         <div class="footer-col">
           <h4>Mantente actualizado</h4>
           <p>Suscríbete para recibir novedades sobre mis proyectos.</p>
-          <form class="footer-form" id="formulario-suscripcion">
+
+          <!-- FORMULARIO CONECTADO A FORMSPREE -->
+          <form
+            class="footer-form"
+            id="formulario-suscripcion"
+            action="https://formspree.io/f/mjyrgdgb"
+            method="POST"
+          >
             <input
               type="text"
               id="input-nombre"
+              name="nombre"
               placeholder="Nombre"
               required
             />
@@ -887,6 +895,7 @@
               <input
                 type="email"
                 id="input-correo"
+                name="email"
                 placeholder="Correo electrónico"
                 required
               />
@@ -895,6 +904,7 @@
               </button>
             </div>
           </form>
+
           <p
             id="mensaje-gracias"
             style="
