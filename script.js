@@ -1,32 +1,58 @@
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================
-  // 1. PRELOADER PREMIUM (CONTADOR)
+  // 1. PRELOADER CINEMATOGRÁFICO
   // =========================================
   const preloader = document.getElementById("preloader");
   const contador = document.getElementById("preloader-contador");
+  const textoPreloader = document.getElementById("preloader-texto");
 
-  if (preloader && contador) {
+  if (preloader && contador && textoPreloader) {
+    // Textos que irán cambiando mientras carga
+    const textosCarga = [
+      "Iniciando sistemas...",
+      "Cargando módulos...",
+      "Preparando la magia...",
+      "Optimizando código...",
+      "Bienvenido a mi mundo.",
+    ];
+
     let progreso = 0;
+    let indiceTexto = 0;
+
+    // Cambiar el texto cada 800ms
+    const intervalTexto = setInterval(() => {
+      indiceTexto++;
+      if (indiceTexto >= textosCarga.length) {
+        clearInterval(intervalTexto);
+      } else {
+        textoPreloader.textContent = textosCarga[indiceTexto];
+      }
+    }, 800);
+
+    // Animación del contador
     const intervalo = setInterval(() => {
-      progreso += Math.floor(Math.random() * 5) + 1;
+      progreso += Math.floor(Math.random() * 8) + 2; // Salta más rápido
 
       if (progreso >= 100) {
         progreso = 100;
         contador.textContent = progreso;
-        clearInterval(intervalo);
+        clearInterval(intervalo); // Detenemos el contador
+        clearInterval(intervalTexto); // Detenemos los textos
 
+        // Pausa dramática antes de revelar la página
         setTimeout(() => {
           preloader.classList.add("oculto");
+
+          // Después de que termine la animación de la cortina (1s), lo quitamos
           setTimeout(() => {
             preloader.style.display = "none";
-          }, 800);
-        }, 300);
+          }, 1000);
+        }, 400);
       } else {
         contador.textContent = progreso;
       }
-    }, 30);
+    }, 40); // Velocidad del contador
   }
-
   // =========================================
   // 2. CURSOR PERSONALIZADO
   // =========================================
