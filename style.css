@@ -2123,3 +2123,123 @@ body.light-mode .formacion-institucion {
 body.light-mode .formacion-fecha {
   color: #999;
 }
+/* =========================================
+   FOOTER PREMIUM (FORMULARIO Y DETALLES)
+   ========================================= */
+
+/* 1. Mejorar los inputs del formulario */
+.footer-form input {
+  background-color: rgba(255, 255, 255, 0.03); /* Fondo cristalino */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 20px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.footer-form input::placeholder {
+  color: #777;
+}
+
+.footer-form input:focus {
+  background-color: rgba(
+    34,
+    211,
+    238,
+    0.05
+  ); /* Fondo cian muy sutil al escribir */
+  border-color: var(--color-principal); /* Borde cian */
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.15); /* Resplandor exterior */
+  outline: none;
+}
+
+/* 2. El botón de la flecha */
+.boton-flecha {
+  background-color: var(--color-principal);
+  color: #121212;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.boton-flecha:hover {
+  transform: translateY(-50%) scale(1.1) translateX(5px); /* Se mueve a la derecha y crece */
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.6); /* Brilla más */
+  background-color: #fff; /* Se vuelve blanco */
+}
+
+/* 3. El reloj digital */
+.reloj-hora {
+  font-family: "Courier New", Courier, monospace; /* Fuente tipo terminal */
+  font-size: 1.2rem;
+  color: var(--color-principal);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.5); /* Efecto de neón */
+  letter-spacing: 2px;
+}
+
+.reloj-etiqueta {
+  font-size: 0.7rem;
+  color: #888;
+  letter-spacing: 2px;
+}
+
+.separador-footer {
+  width: 60px; /* Un poco más ancho */
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-principal),
+    transparent
+  ); /* Degradado cian */
+  margin: 25px auto;
+  opacity: 0.5;
+}
+
+/* 4. Iconos sociales flotantes */
+.footer-socials a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+  background-color: rgba(34, 211, 238, 0.1);
+  color: var(--color-principal);
+  transform: translateY(-5px) scale(1.1); /* Salta y crece */
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.2);
+}
+
+/* Enlaces de contacto con efecto hover */
+.footer-col ul li a {
+  transition: all 0.3s ease;
+}
+.footer-col ul li a:hover {
+  color: var(--color-principal);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+/* Modo Claro */
+body.light-mode .footer-form input {
+  background-color: #fff;
+  border-color: #ddd;
+  color: #121212;
+}
+body.light-mode .footer-form input:focus {
+  background-color: #fff;
+  border-color: var(--color-principal);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+}
+body.light-mode .footer-socials a {
+  background-color: #fff;
+  border: 1px solid #eee;
+}
+body.light-mode .footer-socials a:hover {
+  background-color: #f8f9fa;
+  border-color: var(--color-principal);
+}
