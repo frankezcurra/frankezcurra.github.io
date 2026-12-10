@@ -1422,21 +1422,22 @@ body.light-mode .footer-bottom {
   position: fixed;
   top: 0;
   left: 0;
-  width: 600px; /* Tamaño del resplandor */
-  height: 600px;
-  /* Degradado radial (círculo) que va de cian a transparente */
+  width: 500px; /* Un poco más pequeño */
+  height: 500px;
+  /* Bajamos la opacidad drásticamente para que sea solo un brillo sutil */
   background: radial-gradient(
     circle,
-    rgba(34, 211, 238, 0.15) 0%,
-    /* Color cian con transparencia */ rgba(34, 211, 238, 0) 70%
+    rgba(34, 211, 238, 0.04) 0%,
+    /* Mucho más transparente */ rgba(34, 211, 238, 0) 60%
   );
   border-radius: 50%;
-  pointer-events: none; /* Para que no moleste al hacer clic */
-  transform: translate(-50%, -50%); /* Centrado en el mouse */
-  z-index: 999; /* Por encima del fondo, debajo del texto */
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
   transition: opacity 0.3s ease;
-  opacity: 0; /* Oculto hasta que se mueva el mouse */
-  mix-blend-mode: screen; /* Hace que la luz se fusione con el fondo oscuro */
+  opacity: 0;
+  /* ESTO ES CLAVE: Hace que la luz se mezcle con el fondo en vez de crear un bloque */
+  mix-blend-mode: screen;
 }
 
 /* Ajuste para que el fondo no tape el texto */
@@ -2391,4 +2392,19 @@ body.light-mode .hero-socials a:hover {
   background-color: #f8f9fa;
   border-color: var(--color-principal);
   color: var(--color-principal);
+}
+/* Asegurar que el título no tenga fondos ni sombras fantasmas */
+.hero-nombre {
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  position: relative;
+  z-index: 10; /* Lo pone por encima de cualquier resplandor */
+}
+
+/* Si el contenedor tiene algún estilo de tarjeta, lo quitamos */
+.hero-texto {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
 }
