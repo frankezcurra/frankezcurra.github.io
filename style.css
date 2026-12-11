@@ -1987,3 +1987,39 @@ body {
     display: none !important;
   }
 }
+/* =========================================
+   FIX FINAL: SOLO FLECHA Y RESPLANDOR
+   ========================================= */
+
+/* 1. Devolvemos la flechita clásica del mouse */
+body {
+  cursor: auto !important;
+}
+
+/* 2. Ocultamos el círculo y el punto cian */
+.cursor-personalizado,
+.cursor-punto {
+  display: none !important;
+}
+
+/* 3. Nos aseguramos de que el resplandor (Glow) siga funcionando y tenga su brillo */
+.puntero-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  /* Mantenemos la opacidad del 0.08 que te gustó */
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.08) 0%,
+    rgba(34, 211, 238, 0) 60%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  opacity: 0; /* El JS se encarga de hacerlo visible al entrar */
+  mix-blend-mode: screen;
+}
