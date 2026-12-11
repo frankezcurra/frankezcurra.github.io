@@ -2186,3 +2186,11 @@ body.light-mode .footer {
 body.light-mode #canvas-footer {
   opacity: 1;
 }
+
+/* Toque técnico para etiquetas y números */
+.hero-etiqueta, 
+.seccion-etiqueta, 
+.stat-numero,
+.badge-actual {
+  font-family: 'JetBrains Mono', monospace; /* O 'Courier New' si no quieres cargar otra fuente */
+}
