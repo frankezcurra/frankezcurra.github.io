@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const textoPreloader = document.getElementById("preloader-texto");
 
   if (preloader && contador && textoPreloader) {
-    // Textos que irán cambiando mientras carga
     const textosCarga = [
       "Iniciando sistemas...",
       "Cargando módulos...",
@@ -19,7 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let progreso = 0;
     let indiceTexto = 0;
 
-    // Cambiar el texto cada 800ms
     const intervalTexto = setInterval(() => {
       indiceTexto++;
       if (indiceTexto >= textosCarga.length) {
@@ -29,21 +27,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, 800);
 
-    // Animación del contador
     const intervalo = setInterval(() => {
-      progreso += Math.floor(Math.random() * 8) + 2; // Salta más rápido
+      progreso += Math.floor(Math.random() * 8) + 2;
 
       if (progreso >= 100) {
         progreso = 100;
         contador.textContent = progreso;
-        clearInterval(intervalo); // Detenemos el contador
-        clearInterval(intervalTexto); // Detenemos los textos
+        clearInterval(intervalo);
+        clearInterval(intervalTexto);
 
-        // Pausa dramática antes de revelar la página
         setTimeout(() => {
           preloader.classList.add("oculto");
-
-          // Después de que termine la animación de la cortina (1s), lo quitamos
           setTimeout(() => {
             preloader.style.display = "none";
           }, 1000);
@@ -51,8 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         contador.textContent = progreso;
       }
-    }, 40); // Velocidad del contador
+    }, 40);
   }
+
   // =========================================
   // 2. CURSOR PERSONALIZADO
   // =========================================
@@ -66,11 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
       cursorPunto.style.left = e.clientX + "px";
       cursorPunto.style.top = e.clientY + "px";
     });
-
-    const elementosInteractivos = document.querySelectorAll(
+    const interactivos = document.querySelectorAll(
       "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card",
     );
-    elementosInteractivos.forEach((el) => {
+    interactivos.forEach((el) => {
       el.addEventListener("mouseenter", () =>
         cursorCirculo.classList.add("hover"),
       );
@@ -81,25 +75,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 3. EFECTO MÁQUINA DE ESCRIBIR (ARREGLADO)
+  // 3. EFECTO MÁQUINA DE ESCRIBIR
   // =========================================
   const texto = "Frank Ezcurra Bendezu";
   const elemento = document.getElementById("texto-escribir");
+  let i = 0;
 
-  if (elemento) {
-    let i = 0;
-    // Limpiamos el texto por si acaso
-    elemento.innerHTML = "";
-
-    function escribir() {
-      if (i < texto.length) {
-        elemento.innerHTML += texto.charAt(i);
-        i++;
-        setTimeout(escribir, 150); // Un poco más rápido
-      }
+  function escribir() {
+    if (elemento && i < texto.length) {
+      elemento.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escribir, 150);
     }
-    setTimeout(escribir, 500);
   }
+  setTimeout(escribir, 500);
 
   // =========================================
   // 4. SCROLL REVEAL
@@ -119,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
   elementosAnimar.forEach((elemento) => observador.observe(elemento));
 
   // =========================================
-  // 5. FORMULARIO DE SUSCRIPCIÓN (CON FORMSPREE)
+  // 5. FORMULARIO DE SUSCRIPCIÓN (FORMSPREE)
   // =========================================
   const formulario = document.getElementById("formulario-suscripcion");
   const inputNombre = document.getElementById("input-nombre");
@@ -128,26 +117,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (formulario) {
     formulario.addEventListener("submit", async (e) => {
-      e.preventDefault(); // Evita que la página recargue
-
+      e.preventDefault();
       const formData = new FormData(formulario);
 
       try {
-        // Enviamos los datos a Formspree
         const respuesta = await fetch(formulario.action, {
           method: "POST",
           body: formData,
-          headers: {
-            Accept: "application/json",
-          },
+          headers: { Accept: "application/json" },
         });
 
         if (respuesta.ok) {
-          // Si todo sale bien, mostramos el mensaje de agradecimiento
           nombreUsuario.textContent = inputNombre.value;
           mensajeGracias.style.display = "block";
           formulario.reset();
-
           setTimeout(() => {
             mensajeGracias.style.display = "none";
           }, 5000);
@@ -161,20 +144,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 6. BOTÓN DE TEMA (CLARO / OSCURO) - ARREGLADO
+  // 6. BOTÓN DE TEMA (CLARO / OSCURO)
   // =========================================
   const botonTema = document.getElementById("boton-tema");
   if (botonTema) {
     const iconoBoton = botonTema.querySelector("i");
     botonTema.addEventListener("click", () => {
       document.body.classList.toggle("light-mode");
-
       if (document.body.classList.contains("light-mode")) {
-        iconoBoton.classList.remove("fa-moon");
-        iconoBoton.classList.add("fa-sun");
+        iconoBoton.classList.replace("fa-moon", "fa-sun");
       } else {
-        iconoBoton.classList.remove("fa-sun");
-        iconoBoton.classList.add("fa-moon");
+        iconoBoton.classList.replace("fa-sun", "fa-moon");
       }
     });
   }
@@ -205,11 +185,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const sonidoClick = new Audio("click.mp3");
   sonidoHover.volume = 0.1;
   sonidoClick.volume = 0.15;
-
-  const elementosConSonido = document.querySelectorAll(
-    "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card",
-  );
-
   let usuarioInteractuo = false;
   document.addEventListener(
     "click",
@@ -218,7 +193,9 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { once: true },
   );
-
+  const elementosConSonido = document.querySelectorAll(
+    "a, button, .tech-chip, .tarjeta, .formacion-card, .curso-card",
+  );
   elementosConSonido.forEach((elemento) => {
     elemento.addEventListener("mouseenter", () => {
       if (usuarioInteractuo && localStorage.getItem("sonido") !== "off") {
@@ -244,7 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const sonidoOn = new Audio("sonido-on.mp3");
     const sonidoOff = new Audio("sonido-off.mp3");
     let sonidoActivado = localStorage.getItem("sonido") !== "off";
-
     const actualizarIconoSonido = () => {
       if (sonidoActivado) {
         iconoSonido.classList.replace("fa-volume-xmark", "fa-volume-high");
@@ -253,12 +229,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
     actualizarIconoSonido();
-
     botonSonido.addEventListener("click", () => {
       sonidoActivado = !sonidoActivado;
-      const audio = sonidoActivado ? sonidoOn : sonidoOff;
-      audio.currentTime = 0;
-      audio.play().catch(() => {});
+      (sonidoActivado ? sonidoOn : sonidoOff).play().catch(() => {});
       localStorage.setItem("sonido", sonidoActivado ? "on" : "off");
       actualizarIconoSonido();
     });
@@ -374,64 +347,45 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // =========================================
+  // 13. NAVBAR PREMIUM (ISLA Y SCROLL SPY)
+  // =========================================
+  const navbar = document.querySelector(".navbar");
+  const badgeUbicacion = document.querySelector(".badge-ubicacion");
+
+  if (navbar && badgeUbicacion) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("navbar-scrolled");
+        badgeUbicacion.classList.add("oculto-scroll");
+      } else {
+        navbar.classList.remove("navbar-scrolled");
+        badgeUbicacion.classList.remove("oculto-scroll");
+      }
+    });
+  }
+
+  const secciones = document.querySelectorAll(
+    "section[id], header[id], footer[id]",
+  );
+  const enlacesNav = document.querySelectorAll(".nav-links a");
+
+  if (secciones.length > 0 && enlacesNav.length > 0) {
+    window.addEventListener("scroll", () => {
+      let seccionActual = "";
+      secciones.forEach((seccion) => {
+        const seccionTop = seccion.offsetTop;
+        if (window.scrollY >= seccionTop - 200) {
+          seccionActual = seccion.getAttribute("id");
+        }
+      });
+      enlacesNav.forEach((enlace) => {
+        enlace.classList.remove("activo");
+        if (enlace.getAttribute("href") === `#${seccionActual}`) {
+          enlace.classList.add("activo");
+        }
+      });
+    });
+  }
 });
-// =========================================
-// 13. NAVBAR PREMIUM (EFECTO ISLA AL HACER SCROLL)
-// =========================================
-const navbar = document.querySelector(".navbar");
-
-if (navbar) {
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add("navbar-scrolled");
-    } else {
-      navbar.classList.remove("navbar-scrolled");
-    }
-  });
-}
-
-// =========================================
-// 14. SCROLL SPY (ILUMINAR ENLACE ACTIVO)
-// =========================================
-const secciones = document.querySelectorAll(
-  "section[id], header[id], footer[id]",
-);
-const enlacesNav = document.querySelectorAll(".nav-links a");
-
-if (secciones.length > 0 && enlacesNav.length > 0) {
-  window.addEventListener("scroll", () => {
-    let seccionActual = "";
-
-    secciones.forEach((seccion) => {
-      const seccionTop = seccion.offsetTop;
-      const seccionHeight = seccion.clientHeight;
-
-      // Si el scroll está dentro de la sección (restamos 200px para que active antes)
-      if (window.scrollY >= seccionTop - 200) {
-        seccionActual = seccion.getAttribute("id");
-      }
-    });
-
-    enlacesNav.forEach((enlace) => {
-      enlace.classList.remove("activo");
-      if (enlace.getAttribute("href") === `#${seccionActual}`) {
-        enlace.classList.add("activo");
-      }
-    });
-  });
-}
-// =========================================
-// OCULTAR BADGE AL HACER SCROLL
-// =========================================
-const badgeUbicacion = document.querySelector(".badge-ubicacion");
-
-if (badgeUbicacion) {
-  window.addEventListener("scroll", () => {
-    // Si bajamos más de 50px (saliendo del Hero), lo ocultamos
-    if (window.scrollY > 50) {
-      badgeUbicacion.classList.add("oculto-scroll");
-    } else {
-      badgeUbicacion.classList.remove("oculto-scroll");
-    }
-  });
-}

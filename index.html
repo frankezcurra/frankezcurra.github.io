@@ -22,13 +22,17 @@
   </head>
 
   <body>
-    <!-- 1. PRELOADER -->
+    <!-- 1. PRELOADER CINEMATOGRÁFICO -->
     <div id="preloader" class="preloader">
+      <!-- Luces de fondo (Aurora) -->
+      <div class="luz-fondo luz-cian"></div>
+      <div class="luz-fondo luz-oscura"></div>
+
       <div class="preloader-contenido">
         <h1 class="preloader-logo">frankezcurra<span>.dev</span></h1>
         <div class="preloader-info">
           <div class="preloader-texto-dinamico" id="preloader-texto">
-            Iniciando ...
+            Iniciando sistemas...
           </div>
           <div class="preloader-contador-contenedor">
             <span id="preloader-contador">0</span><span>%</span>
@@ -37,10 +41,10 @@
       </div>
     </div>
 
+    <!-- 2. BARRA DE NAVEGACIÓN -->
     <nav class="navbar">
       <div class="logo">frankezcurra<span>.dev</span></div>
 
-      <!-- Botón Hamburguesa (Solo visible en celular) -->
       <button
         class="menu-hamburguesa"
         id="menu-hamburguesa"
@@ -51,7 +55,6 @@
         <span class="linea"></span>
       </button>
 
-      <!-- Contenedor de los enlaces -->
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-links nav-menu-derecha">
           <li><a href="#inicio">Inicio</a></li>
@@ -98,7 +101,7 @@
       </div>
     </div>
 
-    <!-- 4. HERO / HEADER (Añadido el id="inicio") -->
+    <!-- 4. HERO / HEADER -->
     <header id="inicio" class="hero aparecer">
       <canvas id="canvas-particulas"></canvas>
       <div class="hero-container">
@@ -188,17 +191,17 @@
         </div>
       </div>
     </header>
+
     <!-- 5. PROYECTOS -->
     <section id="proyectos">
       <h2 class="aparecer">Mis Proyectos</h2>
 
-      <!-- Proyecto 1 -->
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
             <h3 class="project-title">
               Sistema de Garaje para el Arzobispado de Ayacucho
-              <span class="bandera-peru">🇵🇪</span>
+              <span class="badge-lugar">Hecho en Perú</span>
             </h3>
             <p class="project-description">
               Sistema de gestión de estacionamiento desarrollado en Python para
@@ -221,7 +224,6 @@
             </div>
           </div>
           <div class="tarjeta-imagen">
-            <!-- Puedes cambiar esta imagen por una captura real de tu sistema -->
             <img
               src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=600&auto=format&fit=crop"
               alt="Código del sistema"
@@ -230,7 +232,6 @@
         </div>
       </article>
 
-      <!-- Proyecto 2 -->
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
@@ -247,7 +248,10 @@
               <span>JavaScript</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/frankezcurra" target="_blank">
+              <a
+                href="https://github.com/frankezcurra/frankezcurra.github.io"
+                target="_blank"
+              >
                 <i class="fa-brands fa-github"></i> Ver Código
               </a>
             </div>
@@ -261,13 +265,12 @@
         </div>
       </article>
 
-      <!-- Proyecto 3 -->
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
             <h3 class="project-title">
               Sistema de Préstamos para la cooperativa Allus Peru
-              <span class="bandera-peru">🇵🇪</span>
+              <span class="badge-lugar">Hecho en Perú</span>
             </h3>
             <p class="project-description">
               Desarrollo de una aplicación web para la administración y control
@@ -300,7 +303,6 @@
         </div>
       </article>
 
-      <!-- Proyecto 4 -->
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
@@ -335,37 +337,14 @@
           </div>
         </div>
       </article>
-
-      <!-- Próximo Proyecto -->
-      <article class="tarjeta aparecer">
-        <div class="tarjeta-contenido">
-          <div class="tarjeta-texto">
-            <h3 class="project-title">Próximo Proyecto</h3>
-            <p class="project-description">
-              Aquí irá mi siguiente proyecto. Estoy aprendiendo nuevas
-              tecnologías y siempre buscando retos interesantes.
-            </p>
-            <div class="project-tech">
-              <span>En desarrollo</span>
-            </div>
-          </div>
-          <div class="tarjeta-imagen">
-            <img
-              src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop"
-              alt="Próximo proyecto"
-              style="filter: grayscale(100%) opacity(0.5)"
-            />
-          </div>
-        </div>
-      </article>
     </section>
+
     <!-- 6. SOBRE MÍ -->
     <section id="sobre-mi" class="sobre-mi aparecer">
       <div class="sobre-mi-container">
         <div class="sobre-mi-texto">
           <span class="seccion-etiqueta">// ACERCA DE</span>
           <h2 class="sobre-mi-titulo">Acerca de mí</h2>
-
           <p>
             Desarrollador de software centrado en
             <span class="resaltado-texto">Python</span>,
@@ -374,7 +353,6 @@
             desarrollando aplicaciones completas, desde el backend hasta la
             interfaz de usuario.
           </p>
-
           <p>
             Cuento con una base sólida en estructuras de datos, algoritmos e
             ingeniería de software, conceptos que aplico diariamente en el
@@ -383,7 +361,6 @@
               >código limpio, mantenible y escalable</span
             >.
           </p>
-
           <p>
             Creo que un buen código es aquel que otro desarrollador puede
             entender, mantener y evolucionar sin sorpresas. Cuando el proyecto
@@ -403,7 +380,6 @@
               autorización y documentación automática.
             </p>
           </div>
-
           <div class="especialidad-card">
             <div class="especialidad-icono">
               <i class="fa-solid fa-database"></i>
@@ -414,7 +390,6 @@
               consultas eficientes y gestión de migraciones.
             </p>
           </div>
-
           <div class="especialidad-card">
             <div class="especialidad-icono">
               <i class="fa-solid fa-laptop-code"></i>
@@ -456,7 +431,6 @@
               >
             </div>
           </div>
-
           <div class="tech-categoria">
             <h4>Frontend</h4>
             <div class="tech-chips">
@@ -477,7 +451,6 @@
               >
             </div>
           </div>
-
           <div class="tech-categoria">
             <h4>Bases de Datos</h4>
             <div class="tech-chips">
@@ -492,7 +465,6 @@
               >
             </div>
           </div>
-
           <div class="tech-categoria">
             <h4>DevOps y Herramientas</h4>
             <div class="tech-chips">
@@ -558,10 +530,8 @@
                 </li>
               </ul>
               <div class="timeline-tech">
-                <span>Python</span>
-                <span>Tkinter</span>
-                <span>SQLite</span>
-                <span>ReportLab</span>
+                <span>Python</span><span>Tkinter</span><span>SQLite</span
+                ><span>ReportLab</span>
               </div>
             </div>
           </div>
@@ -597,16 +567,12 @@
                 </li>
               </ul>
               <div class="timeline-tech">
-                <span>Laravel</span>
-                <span>PHP</span>
-                <span>Tailwind CSS</span>
-                <span>MySQL</span>
-                <span>MVC</span>
+                <span>Laravel</span><span>PHP</span><span>Tailwind CSS</span
+                ><span>MySQL</span><span>MVC</span>
               </div>
             </div>
           </div>
 
-          <!-- NUEVO PROYECTO PEXELS -->
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-content">
@@ -641,14 +607,11 @@
                 </li>
               </ul>
               <div class="timeline-tech">
-                <span>API REST</span>
-                <span>Pexels API</span>
-                <span>JavaScript</span>
-                <span>JSON</span>
+                <span>API REST</span><span>Pexels API</span
+                ><span>JavaScript</span><span>JSON</span>
               </div>
             </div>
           </div>
-          <!-- FIN NUEVO PROYECTO PEXELS -->
 
           <div class="timeline-item">
             <div class="timeline-dot"></div>
@@ -682,9 +645,7 @@
                 </li>
               </ul>
               <div class="timeline-tech">
-                <span>Python</span>
-                <span>Laravel</span>
-                <span>HTML/CSS/JS</span>
+                <span>Python</span><span>Laravel</span><span>HTML/CSS/JS</span>
               </div>
             </div>
           </div>
@@ -700,9 +661,7 @@
 
         <div class="cursos-grid">
           <div class="curso-card">
-            <div class="curso-icono">
-              <i class="fa-solid fa-rocket"></i>
-            </div>
+            <div class="curso-icono"><i class="fa-solid fa-rocket"></i></div>
             <div class="curso-info">
               <h3>Desarrollo Web Creativo</h3>
               <p class="curso-desc">
@@ -711,17 +670,13 @@
                 y CSS.
               </p>
               <div class="curso-tags">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>Creatividad</span>
+                <span>HTML5</span><span>CSS3</span><span>Creatividad</span>
               </div>
             </div>
           </div>
 
           <div class="curso-card">
-            <div class="curso-icono">
-              <i class="fa-solid fa-gamepad"></i>
-            </div>
+            <div class="curso-icono"><i class="fa-solid fa-gamepad"></i></div>
             <div class="curso-info">
               <h3>Lógica y Juegos con JavaScript</h3>
               <p class="curso-desc">
@@ -730,9 +685,7 @@
                 puro.
               </p>
               <div class="curso-tags">
-                <span>JavaScript</span>
-                <span>Lógica</span>
-                <span>Juegos</span>
+                <span>JavaScript</span><span>Lógica</span><span>Juegos</span>
               </div>
             </div>
           </div>
@@ -861,14 +814,15 @@
           <h4>Contacto</h4>
           <ul>
             <li>
-              <a href="mailto:frankezcurra771@gmail.com">
-                <i class="fa-solid fa-envelope"></i> frankezcurra771@gmail.com
-              </a>
+              <a href="mailto:frankezcurra771@gmail.com"
+                ><i class="fa-solid fa-envelope"></i>
+                frankezcurra771@gmail.com</a
+              >
             </li>
             <li>
-              <a href="tel:+51971462235">
-                <i class="fa-solid fa-phone"></i> Lláma a Frank
-              </a>
+              <a href="tel:+51971462235"
+                ><i class="fa-solid fa-phone"></i> Lláma a Frank</a
+              >
             </li>
           </ul>
           <div class="separador-footer"></div>
@@ -881,8 +835,6 @@
         <div class="footer-col">
           <h4>Mantente actualizado</h4>
           <p>Suscríbete para recibir novedades sobre mis proyectos.</p>
-
-          <!-- FORMULARIO CONECTADO A FORMSPREE -->
           <form
             class="footer-form"
             id="formulario-suscripcion"
@@ -909,7 +861,6 @@
               </button>
             </div>
           </form>
-
           <p
             id="mensaje-gracias"
             style="
@@ -926,18 +877,18 @@
 
       <div class="footer-bottom">
         <p class="footer-desarrollado">
-          Desarrollado con <span class="corazon">❤️</span> en Ayacucho,Peru
+          Desarrollado con <span class="corazon">❤️</span> en Ayacucho,Perú
         </p>
         <p>© 2026 - Frank Ezcurra. Todos los derechos reservados.</p>
       </div>
     </footer>
 
-    <!-- Tu script (solo debe ir una vez) -->
+    <!-- SCRIPTS -->
     <script src="script.js"></script>
 
+    <!-- ELEMENTOS DEL CURSOR Y EL GLOW (Al final del body) -->
     <div class="cursor-personalizado"></div>
     <div class="cursor-punto"></div>
-    <!-- EFECTO GLOW -->
     <div class="puntero-glow" id="puntero-glow"></div>
   </body>
 </html>
