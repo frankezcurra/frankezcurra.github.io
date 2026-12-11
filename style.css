@@ -2574,3 +2574,53 @@ body.light-mode .hero-descripcion strong {
 body.light-mode .hero-etiqueta {
   color: var(--color-principal) !important;
 }
+/* =========================================
+   FIX: PROYECTOS EN MODO CLARO (SIN CAJAS BLANCAS)
+   ========================================= */
+
+/* 1. Quitar el fondo blanco y los bordes de las tarjetas de proyectos en modo claro */
+body.light-mode .tarjeta {
+  background: transparent !important; /* ¡Adiós caja blanca! */
+  border: none !important;
+  border-bottom: 1px solid #e0e0e0 !important; /* Solo dejamos la línea divisoria */
+  box-shadow: none !important;
+  padding: 40px 0 !important;
+}
+
+/* 2. Arreglar la alineación de la etiqueta "PE" (Hecho en Perú) */
+body.light-mode .project-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Por si el título es muy largo */
+  gap: 10px; /* Espacio entre el texto y la etiqueta PE */
+  color: #121212 !important; /* Título en negro para modo claro */
+}
+
+/* 3. Asegurarnos de que la descripción se lea bien */
+body.light-mode .project-description {
+  color: #444 !important;
+}
+
+/* 4. Arreglar los chips de tecnologías en modo claro */
+body.light-mode .project-tech span {
+  background-color: #f0f0f0 !important;
+  border: 1px solid #ddd !important;
+  color: #333 !important;
+}
+
+/* 5. El botón de "Ver Código" */
+body.light-mode .project-links a {
+  color: #121212 !important;
+}
+body.light-mode .project-links a:hover {
+  color: var(--color-principal) !important;
+}
+
+/* 6. La imagen del proyecto (Mantener el efecto hover) */
+body.light-mode .tarjeta-imagen {
+  border: 1px solid #e0e0e0 !important;
+}
+body.light-mode .tarjeta:hover .tarjeta-imagen {
+  border-color: var(--color-principal) !important;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.15) !important;
+}
