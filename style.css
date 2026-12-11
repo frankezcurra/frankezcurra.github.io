@@ -2179,3 +2179,10 @@ body.light-mode .hero {
 body.light-mode .footer {
   background-color: #f5f5f7 !important;
 }
+/* Suavizar transición de las partículas en el footer */
+#canvas-footer {
+  opacity: 0.7;
+}
+body.light-mode #canvas-footer {
+  opacity: 1;
+}

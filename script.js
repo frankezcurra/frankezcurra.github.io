@@ -389,3 +389,90 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// =========================================
+// 10. EFECTO CONSTELACIÓN (ADAPTADO A MODO CLARO)
+// =========================================
+function iniciarParticulas(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let width,
+    height,
+    particulas = [];
+  const distanciaConexion = 120,
+    velocidad = 0.5,
+    cantidad = 60;
+
+  function resize() {
+    width = canvas.width = canvas.parentElement.offsetWidth;
+    height = canvas.height = canvas.parentElement.offsetHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  class Particula {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * velocidad;
+      this.vy = (Math.random() - 0.5) * velocidad;
+      this.radio = Math.random() * 2 + 1;
+    }
+    dibujar() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
+
+      // --- NUEVO: Cambiar color de partículas según el modo ---
+      if (document.body.classList.contains("light-mode")) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.6)"; // Puntos gris oscuro en modo claro
+      } else {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)"; // Puntos blancos en modo oscuro
+      }
+      // -----------------------------------------------------
+
+      ctx.fill();
+    }
+    actualizar() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+      this.dibujar();
+    }
+  }
+
+  for (let i = 0; i < cantidad; i++) particulas.push(new Particula());
+
+  function animar() {
+    ctx.clearRect(0, 0, width, height);
+    particulas.forEach((p) => p.actualizar());
+    for (let i = 0; i < particulas.length; i++) {
+      for (let j = i + 1; j < particulas.length; j++) {
+        const dx = particulas[i].x - particulas[j].x;
+        const dy = particulas[i].y - particulas[j].y;
+        const distancia = Math.sqrt(dx * dx + dy * dy);
+
+        if (distancia < distanciaConexion) {
+          const opacidad = 1 - distancia / distanciaConexion;
+          ctx.beginPath();
+          ctx.moveTo(particulas[i].x, particulas[i].y);
+          ctx.lineTo(particulas[j].x, particulas[j].y);
+
+          // --- NUEVO: Cambiar color de líneas según el modo ---
+          if (document.body.classList.contains("light-mode")) {
+            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.8})`; // Cian más fuerte en claro
+          } else {
+            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`; // Cian normal en oscuro
+          }
+          // ----------------------------------------------------
+
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animar);
+  }
+  animar();
+}
