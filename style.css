@@ -19,7 +19,7 @@ html {
 }
 
 body {
-  cursor: none;
+  cursor: auto;
   background-color: var(--color-fondo);
   color: var(--color-texto);
   line-height: 1.6;
@@ -1955,5 +1955,35 @@ body.light-mode .footer-bottom {
   }
   .hero-nombre {
     font-size: 2.5rem;
+  }
+}
+/* =========================================
+   FIX: FLECHA DEL MOUSE Y CÍRCULO
+   ========================================= */
+
+/* 1. Devolver la flechita normal del mouse */
+body {
+  cursor: auto !important;
+}
+
+/* 2. Hacer el círculo cian un poco transparente para que no tape la flecha */
+.cursor-personalizado {
+  border: 2px solid rgba(34, 211, 238, 0.6) !important; /* Cian al 60% de opacidad */
+}
+
+/* 3. Hacer el puntito cian un poco transparente también */
+.cursor-punto {
+  background-color: rgba(34, 211, 238, 0.8) !important;
+}
+
+/* 4. En móviles, ocultar todo y dejar el cursor normal */
+@media (max-width: 900px) {
+  body {
+    cursor: auto !important;
+  }
+  .cursor-personalizado,
+  .cursor-punto,
+  .puntero-glow {
+    display: none !important;
   }
 }
