@@ -1380,7 +1380,8 @@ body.light-mode .project-links a:hover {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
-  filter: grayscale(100%) brightness(0.7);
+  /* filter: grayscale(100%) brightness(0.7);  <-- COMENTA O BORRA ESTA LÍNEA */
+  filter: grayscale(0%) brightness(1); /* <-- AÑADE ESTA PARA QUE SE VEAN A COLOR SIEMPRE */
 }
 .tarjeta:hover .tarjeta-imagen img {
   transform: scale(1.05);
