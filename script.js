@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================
-  // 1. PRELOADER CINEMATOGRÁFICO
+  // 1. PRELOADER
   // =========================================
   const preloader = document.getElementById("preloader");
   const contador = document.getElementById("preloader-contador");
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 2. CURSOR PERSONALIZADO
+  // 2. CURSOR PERSONALIZADO (Solo si lo tienes activo)
   // =========================================
   const cursorCirculo = document.querySelector(".cursor-personalizado");
   const cursorPunto = document.querySelector(".cursor-punto");
@@ -79,36 +79,23 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================
   const texto = "Frank Ezcurra Bendezu";
   const elemento = document.getElementById("texto-escribir");
-  let i = 0;
 
-  function escribir() {
-    if (elemento && i < texto.length) {
-      elemento.innerHTML += texto.charAt(i);
-      i++;
-      setTimeout(escribir, 150);
+  if (elemento) {
+    let i = 0;
+    elemento.innerHTML = "";
+
+    function escribir() {
+      if (i < texto.length) {
+        elemento.innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 150);
+      }
     }
+    setTimeout(escribir, 500);
   }
-  setTimeout(escribir, 500);
 
   // =========================================
-  // 4. SCROLL REVEAL
-  // =========================================
-  const elementosAnimar = document.querySelectorAll(".aparecer");
-  const observador = new IntersectionObserver(
-    (entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add("visible");
-          observador.unobserve(entrada.target);
-        }
-      });
-    },
-    { threshold: 0.15 },
-  );
-  elementosAnimar.forEach((elemento) => observador.observe(elemento));
-
-  // =========================================
-  // 5. FORMULARIO DE SUSCRIPCIÓN (FORMSPREE)
+  // 4. FORMULARIO DE SUSCRIPCIÓN (FORMSPREE)
   // =========================================
   const formulario = document.getElementById("formulario-suscripcion");
   const inputNombre = document.getElementById("input-nombre");
@@ -144,23 +131,37 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 6. BOTÓN DE TEMA (CLARO / OSCURO)
+  // 5. BOTÓN DE TEMA (CON PERSISTENCIA)
   // =========================================
   const botonTema = document.getElementById("boton-tema");
+
+  if (localStorage.getItem("tema") === "claro") {
+    document.body.classList.add("light-mode");
+  }
+
   if (botonTema) {
     const iconoBoton = botonTema.querySelector("i");
+
+    if (document.body.classList.contains("light-mode")) {
+      iconoBoton.classList.replace("fa-moon", "fa-sun");
+    }
+
     botonTema.addEventListener("click", () => {
       document.body.classList.toggle("light-mode");
-      if (document.body.classList.contains("light-mode")) {
+      const esClaro = document.body.classList.contains("light-mode");
+
+      if (esClaro) {
         iconoBoton.classList.replace("fa-moon", "fa-sun");
+        localStorage.setItem("tema", "claro");
       } else {
         iconoBoton.classList.replace("fa-sun", "fa-moon");
+        localStorage.setItem("tema", "oscuro");
       }
     });
   }
 
   // =========================================
-  // 7. RELOJ DE AYACUCHO
+  // 6. RELOJ DE AYACUCHO
   // =========================================
   const reloj = document.getElementById("reloj-ayacucho");
   function actualizarReloj() {
@@ -179,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarReloj();
 
   // =========================================
-  // 8. SISTEMA DE SONIDOS
+  // 7. SISTEMA DE SONIDOS
   // =========================================
   const sonidoHover = new Audio("hover.mp3");
   const sonidoClick = new Audio("click.mp3");
@@ -213,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================
-  // 9. BOTÓN DE SONIDO (ON / OFF)
+  // 8. BOTÓN DE SONIDO (ON / OFF)
   // =========================================
   const botonSonido = document.getElementById("boton-sonido");
   if (botonSonido) {
@@ -221,6 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sonidoOn = new Audio("sonido-on.mp3");
     const sonidoOff = new Audio("sonido-off.mp3");
     let sonidoActivado = localStorage.getItem("sonido") !== "off";
+
     const actualizarIconoSonido = () => {
       if (sonidoActivado) {
         iconoSonido.classList.replace("fa-volume-xmark", "fa-volume-high");
@@ -229,6 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
     actualizarIconoSonido();
+
     botonSonido.addEventListener("click", () => {
       sonidoActivado = !sonidoActivado;
       (sonidoActivado ? sonidoOn : sonidoOff).play().catch(() => {});
@@ -238,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 10. EFECTO CONSTELACIÓN
+  // 9. EFECTO CONSTELACIÓN (PARTÍCULAS)
   // =========================================
   function iniciarParticulas(canvasId) {
     const canvas = document.getElementById(canvasId);
@@ -269,7 +272,11 @@ document.addEventListener("DOMContentLoaded", () => {
       dibujar() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        if (document.body.classList.contains("light-mode")) {
+          ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+        } else {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        }
         ctx.fill();
       }
       actualizar() {
@@ -296,7 +303,11 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.beginPath();
             ctx.moveTo(particulas[i].x, particulas[i].y);
             ctx.lineTo(particulas[j].x, particulas[j].y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`;
+            if (document.body.classList.contains("light-mode")) {
+              ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.8})`;
+            } else {
+              ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`;
+            }
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -310,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarParticulas("canvas-footer");
 
   // =========================================
-  // 11. MENÚ HAMBURGUESA
+  // 10. MENÚ HAMBURGUESA
   // =========================================
   const botonHamburguesa = document.getElementById("menu-hamburguesa");
   const menuNav = document.getElementById("nav-menu");
@@ -330,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 12. EFECTO MOUSE GLOW
+  // 11. EFECTO MOUSE GLOW
   // =========================================
   const punteroGlow = document.getElementById("puntero-glow");
   if (punteroGlow) {
@@ -349,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 13. NAVBAR PREMIUM (ISLA Y SCROLL SPY)
+  // 12. NAVBAR PREMIUM (ISLA Y SCROLL SPY)
   // =========================================
   const navbar = document.querySelector(".navbar");
   const badgeUbicacion = document.querySelector(".badge-ubicacion");
@@ -388,91 +399,55 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // =========================================
+  // 13. ANIMACIONES CON FÍSICA (GSAP)
+  // =========================================
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animación para los proyectos
+    gsap.utils.toArray(".tarjeta").forEach((tarjeta) => {
+      gsap.from(tarjeta, {
+        scrollTrigger: {
+          trigger: tarjeta,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+        y: 80,
+        opacity: 0,
+        duration: 1,
+        ease: "power4.out",
+      });
+    });
+
+    // Animación para las tarjetas de formación y cursos
+    gsap.utils
+      .toArray(".formacion-card, .curso-card")
+      .forEach((card, index) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: "top 90%",
+            toggleActions: "play none none none",
+          },
+          y: 50,
+          opacity: 0,
+          duration: 0.8,
+          delay: index * 0.1,
+          ease: "back.out(1.7)",
+        });
+      });
+
+    // Parallax sutil en la foto de perfil
+    gsap.to(".hero-foto-wrapper", {
+      y: 50,
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+  }
 });
-
-// =========================================
-// 10. EFECTO CONSTELACIÓN (ADAPTADO A MODO CLARO)
-// =========================================
-function iniciarParticulas(canvasId) {
-  const canvas = document.getElementById(canvasId);
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let width,
-    height,
-    particulas = [];
-  const distanciaConexion = 120,
-    velocidad = 0.5,
-    cantidad = 60;
-
-  function resize() {
-    width = canvas.width = canvas.parentElement.offsetWidth;
-    height = canvas.height = canvas.parentElement.offsetHeight;
-  }
-  window.addEventListener("resize", resize);
-  resize();
-
-  class Particula {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * velocidad;
-      this.vy = (Math.random() - 0.5) * velocidad;
-      this.radio = Math.random() * 2 + 1;
-    }
-    dibujar() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);
-
-      // --- NUEVO: Cambiar color de partículas según el modo ---
-      if (document.body.classList.contains("light-mode")) {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.6)"; // Puntos gris oscuro en modo claro
-      } else {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)"; // Puntos blancos en modo oscuro
-      }
-      // -----------------------------------------------------
-
-      ctx.fill();
-    }
-    actualizar() {
-      this.x += this.vx;
-      this.y += this.vy;
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
-      this.dibujar();
-    }
-  }
-
-  for (let i = 0; i < cantidad; i++) particulas.push(new Particula());
-
-  function animar() {
-    ctx.clearRect(0, 0, width, height);
-    particulas.forEach((p) => p.actualizar());
-    for (let i = 0; i < particulas.length; i++) {
-      for (let j = i + 1; j < particulas.length; j++) {
-        const dx = particulas[i].x - particulas[j].x;
-        const dy = particulas[i].y - particulas[j].y;
-        const distancia = Math.sqrt(dx * dx + dy * dy);
-
-        if (distancia < distanciaConexion) {
-          const opacidad = 1 - distancia / distanciaConexion;
-          ctx.beginPath();
-          ctx.moveTo(particulas[i].x, particulas[i].y);
-          ctx.lineTo(particulas[j].x, particulas[j].y);
-
-          // --- NUEVO: Cambiar color de líneas según el modo ---
-          if (document.body.classList.contains("light-mode")) {
-            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.8})`; // Cian más fuerte en claro
-          } else {
-            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`; // Cian normal en oscuro
-          }
-          // ----------------------------------------------------
-
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(animar);
-  }
-  animar();
-}

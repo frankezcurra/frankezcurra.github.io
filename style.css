@@ -2378,3 +2378,10 @@ body.light-mode #canvas-footer {
     font-size: 1.6rem !important;
   }
 }
+/* =========================================
+   FIX: ANULAR ANIMACIÓN VIEJA PARA GSAP
+   ========================================= */
+.aparecer {
+  opacity: 1 !important;
+  transform: none !important;
+}
