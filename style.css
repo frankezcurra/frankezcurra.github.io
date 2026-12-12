@@ -2188,9 +2188,193 @@ body.light-mode #canvas-footer {
 }
 
 /* Toque técnico para etiquetas y números */
-.hero-etiqueta, 
-.seccion-etiqueta, 
+.hero-etiqueta,
+.seccion-etiqueta,
 .stat-numero,
 .badge-actual {
-  font-family: 'JetBrains Mono', monospace; /* O 'Courier New' si no quieres cargar otra fuente */
+  font-family:
+    "JetBrains Mono", monospace; /* O 'Courier New' si no quieres cargar otra fuente */
+}
+/* =========================================
+   FOOTER MÁS GRANDE Y ESTÉTICO
+   ========================================= */
+
+/* 1. Más espacio vertical para que respire */
+.footer {
+  padding: 120px 60px 40px 60px !important; /* Antes era 80px 50px 30px 50px */
+}
+
+.footer-container {
+  gap: 80px !important; /* Más separación entre columnas */
+}
+
+/* 2. Aumentar un poco el tamaño del Logo */
+.footer-logo {
+  font-size: 2rem !important; /* Antes 1.5rem */
+  margin-bottom: 25px !important;
+}
+
+/* 3. El texto de descripción un poco más grande y ancho */
+.footer-desc {
+  font-size: 1.05rem !important;
+  line-height: 1.7 !important;
+  max-width: 400px !important;
+  margin-bottom: 35px !important;
+}
+
+/* 4. Títulos de las columnas (Contacto, Mantente actualizado) */
+.footer-col h4 {
+  font-size: 0.95rem !important; /* Antes 0.85rem */
+  margin-bottom: 30px !important;
+  letter-spacing: 3px !important; /* Un poco más de espaciado entre letras */
+}
+
+/* 5. Enlaces de contacto y textos */
+.footer-col p,
+.footer-col ul li a {
+  font-size: 1.05rem !important; /* Letra un poco más grande */
+}
+
+.footer-col ul li {
+  margin-bottom: 18px !important; /* Más espacio entre el correo y el teléfono */
+}
+
+/* 6. Los iconos sociales un poco más grandes */
+.footer-socials a {
+  width: 48px !important; /* Antes 40px */
+  height: 48px !important;
+  font-size: 1.3rem !important;
+  margin-right: 5px;
+}
+
+/* 7. Inputs del formulario más grandes y cómodos */
+.footer-form {
+  margin-top: 30px !important;
+  gap: 20px !important;
+}
+
+.footer-form input {
+  padding: 18px 22px !important; /* Inputs más altos */
+  font-size: 1rem !important;
+}
+
+.boton-flecha {
+  width: 48px !important; /* Botón de la flecha más grande */
+  height: 48px !important;
+  right: 10px !important;
+}
+
+/* 8. El reloj más grande y llamativo */
+.reloj-hora {
+  font-size: 1.5rem !important; /* Antes 1.2rem */
+  margin-top: 5px;
+}
+
+.reloj-etiqueta {
+  font-size: 0.8rem !important;
+}
+
+/* 9. Dar un poco más de espacio a la parte de abajo (Copyright) */
+.footer-bottom {
+  margin-top: 80px !important;
+  padding-top: 40px !important;
+  font-size: 0.95rem !important;
+}
+
+/* =========================================
+   FOOTER MÁS GRANDE Y ESTÉTICO
+   ========================================= */
+
+/* 1. Más espacio vertical para que respire */
+.footer {
+  padding: 120px 60px 40px 60px !important; /* Antes era 80px 50px 30px 50px */
+}
+
+.footer-container {
+  gap: 80px !important; /* Más separación entre columnas */
+}
+
+/* 2. Aumentar un poco el tamaño del Logo */
+.footer-logo {
+  font-size: 2rem !important; /* Antes 1.5rem */
+  margin-bottom: 25px !important;
+}
+
+/* 3. El texto de descripción un poco más grande y ancho */
+.footer-desc {
+  font-size: 1.05rem !important;
+  line-height: 1.7 !important;
+  max-width: 400px !important;
+  margin-bottom: 35px !important;
+}
+
+/* 4. Títulos de las columnas (Contacto, Mantente actualizado) */
+.footer-col h4 {
+  font-size: 0.95rem !important; /* Antes 0.85rem */
+  margin-bottom: 30px !important;
+  letter-spacing: 3px !important; /* Un poco más de espaciado entre letras */
+}
+
+/* 5. Enlaces de contacto y textos */
+.footer-col p,
+.footer-col ul li a {
+  font-size: 1.05rem !important; /* Letra un poco más grande */
+}
+
+.footer-col ul li {
+  margin-bottom: 18px !important; /* Más espacio entre el correo y el teléfono */
+}
+
+/* 6. Los iconos sociales un poco más grandes */
+.footer-socials a {
+  width: 48px !important; /* Antes 40px */
+  height: 48px !important;
+  font-size: 1.3rem !important;
+  margin-right: 5px;
+}
+
+/* 7. Inputs del formulario más grandes y cómodos */
+.footer-form {
+  margin-top: 30px !important;
+  gap: 20px !important;
+}
+
+.footer-form input {
+  padding: 18px 22px !important; /* Inputs más altos */
+  font-size: 1rem !important;
+}
+
+.boton-flecha {
+  width: 48px !important; /* Botón de la flecha más grande */
+  height: 48px !important;
+  right: 10px !important;
+}
+
+/* 8. El reloj más grande y llamativo */
+.reloj-hora {
+  font-size: 1.5rem !important; /* Antes 1.2rem */
+  margin-top: 5px;
+}
+
+.reloj-etiqueta {
+  font-size: 0.8rem !important;
+}
+
+/* 9. Dar un poco más de espacio a la parte de abajo (Copyright) */
+.footer-bottom {
+  margin-top: 80px !important;
+  padding-top: 40px !important;
+  font-size: 0.95rem !important;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 80px 20px 30px 20px !important;
+  }
+  .footer-container {
+    gap: 50px !important;
+  }
+  .footer-logo {
+    font-size: 1.6rem !important;
+  }
 }
