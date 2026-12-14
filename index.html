@@ -1206,12 +1206,7 @@
           >
             Suscríbete para recibir novedades sobre mis proyectos.
           </p>
-          <form
-            class="footer-form"
-            id="formulario-suscripcion"
-            action="https://formspree.io/f/mjyrgdgb"
-            method="POST"
-          >
+          <form class="footer-form" id="formulario-suscripcion" action="https://formspree.io/f/mjyrgdgb" method="POST">
             <input
               type="text"
               id="input-nombre"
@@ -1231,10 +1226,10 @@
                 data-en-placeholder="Email address"
                 required
               />
-              <button type="submit" class="boton-flecha">
-                <i class="fa-solid fa-arrow-right"></i>
-              </button>
             </div>
+            <button type="submit" class="boton-enviar" data-es="Enviar mensaje" data-en="Send message">
+              Enviar mensaje
+            </button>
           </form>
           <p
             id="mensaje-gracias"
@@ -1270,6 +1265,10 @@
           © 2026 - Frank Ezcurra. Todos los derechos reservados.
         </p>
       </div>
+
+          <button class="boton-volver-arriba" id="boton-volver-arriba" title="Volver al inicio" aria-label="Volver al inicio">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
     </footer>
 
     <!-- SCRIPTS -->

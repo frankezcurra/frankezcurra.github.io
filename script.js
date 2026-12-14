@@ -552,3 +552,24 @@ if (rolElemento) {
 
   setTimeout(escribirRol, 2500); // Empieza después de que se escriba tu nombre
 }
+
+// =========================================
+// 16. BOTÓN VOLVER ARRIBA
+// =========================================
+const botonVolverArriba = document.getElementById("boton-volver-arriba");
+if (botonVolverArriba) {
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 600) {
+      botonVolverArriba.classList.add("visible");
+    } else {
+      botonVolverArriba.classList.remove("visible");
+    }
+  });
+
+  botonVolverArriba.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  });
+}

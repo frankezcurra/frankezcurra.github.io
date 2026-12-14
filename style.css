@@ -2559,3 +2559,94 @@ body.light-mode .idioma-opcion.activo {
 body.light-mode .idioma-switch {
   border-color: rgba(0, 0, 0, 0.2);
 }
+
+/* =========================================
+   BOTÓN VOLVER ARRIBA
+   ========================================= */
+.boton-volver-arriba {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-principal);
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.boton-volver-arriba.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.boton-volver-arriba:hover {
+  background-color: rgba(34, 211, 238, 0.15);
+  border-color: var(--color-principal);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+  transform: translateY(-3px);
+}
+
+/* En modo claro */
+body.light-mode .boton-volver-arriba {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #121212;
+}
+body.light-mode .boton-volver-arriba:hover {
+  background-color: #fff;
+  color: var(--color-principal);
+  border-color: var(--color-principal);
+}
+
+/* =========================================
+   BOTÓN ENVIAR FORMULARIO (SUTIL Y ELEGANTE)
+   ========================================= */
+.boton-enviar {
+  margin-top: 5px;
+  width: auto; /* Que no ocupe todo el ancho */
+  align-self: flex-start; /* Alineado a la izquierda del form */
+  padding: 10px 22px;
+  background: transparent;
+  color: var(--color-principal);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 50px; /* Bordes redondeados tipo píldora */
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+.boton-enviar:hover {
+  background-color: rgba(34, 211, 238, 0.1);
+  border-color: var(--color-principal);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.2);
+}
+
+/* Modo claro */
+body.light-mode .boton-enviar {
+  color: var(--color-principal);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+body.light-mode .boton-enviar:hover {
+  background-color: rgba(34, 211, 238, 0.1);
+  color: #000;
+}
