@@ -2386,3 +2386,12 @@ body.light-mode #canvas-footer {
   opacity: 1 !important;
   transform: none !important;
 }
+/* Color para el icono de LeetCode en el Hero */
+.hero-socials a[title="LeetCode"] i {
+  color: #ffa116; /* El naranja oficial de LeetCode */
+}
+
+.hero-socials a[title="LeetCode"]:hover {
+  background-color: rgba(255, 161, 22, 0.15);
+  border-color: #ffa116;
+}
