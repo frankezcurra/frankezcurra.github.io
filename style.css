@@ -2650,3 +2650,11 @@ body.light-mode .boton-enviar:hover {
   background-color: rgba(34, 211, 238, 0.1);
   color: #000;
 }
+
+/* =========================================
+   BOTÓN ENVIAR CENTRADO
+   ========================================= */
+.boton-enviar {
+  align-self: center !important; /* Centrado horizontalmente */
+  margin-top: 15px !important;
+}
