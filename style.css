@@ -2379,3 +2379,29 @@ body.light-mode #canvas-footer {
     font-size: 1.6rem !important;
   }
 }
+/* =========================================
+   SALVAVIDAS: FORZAR VISIBILIDAD DEL HERO
+   ========================================= */
+.hero,
+.hero-container,
+.hero-texto,
+.hero-foto {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+/* =========================================
+   SALVAVIDAS TOTAL: FORZAR TODO VISIBLE
+   ========================================= */
+.aparecer,
+.tarjeta,
+.formacion-card,
+.curso-card,
+.especialidad-card,
+section,
+footer,
+header {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
