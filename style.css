@@ -2541,3 +2541,21 @@ body.light-mode .idioma-opcion.activo {
   min-width: 240px; /* Para que la caja no cambie de tamaño al escribir */
   justify-content: center;
 }
+/* =========================================
+   ALINEACIÓN DEL INTERRUPTOR CON LOS BOTONES
+   ========================================= */
+.nav-botones {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacio uniforme entre los tres elementos */
+}
+
+.idioma-switch {
+  height: 40px; /* Misma altura que los botones .boton-tema */
+  margin-left: 0; /* Quitamos cualquier margen extra */
+}
+
+/* En modo claro */
+body.light-mode .idioma-switch {
+  border-color: rgba(0, 0, 0, 0.2);
+}
