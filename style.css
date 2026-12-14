@@ -2526,3 +2526,18 @@ body.light-mode .idioma-opcion.activo {
 .hero-socials a[title="LeetCode"]:hover svg {
   fill: var(--color-principal) !important;
 }
+
+/* =========================================
+   CURSOR PARA EL ROL (MÁQUINA DE ESCRIBIR)
+   ========================================= */
+.cursor-rol {
+  color: var(--color-principal);
+  font-weight: 100;
+  animation: parpadear 0.8s infinite;
+}
+
+/* Ajustamos el contenedor para que el texto no salte cuando se escribe */
+.hero-rol {
+  min-width: 240px; /* Para que la caja no cambie de tamaño al escribir */
+  justify-content: center;
+}

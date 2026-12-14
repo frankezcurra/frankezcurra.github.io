@@ -501,3 +501,54 @@ if (idiomaSwitch) {
     cambiarIdioma(idiomaActual === "es" ? "en" : "es");
   });
 }
+
+// =========================================
+// 15. EFECTO MÁQUINA DE ESCRIBIR PARA EL ROL
+// =========================================
+const rolElemento = document.getElementById("rol-escribir");
+const cursorRol = document.querySelector(".cursor-rol");
+
+if (rolElemento) {
+  const roles = [
+    "Desarrollador Full Stack",
+    "Backend Developer",
+    "Apasionado por la IA",
+    "Python & Laravel Lover",
+  ];
+
+  let rolIndice = 0;
+  let letraIndice = 0;
+  let borrando = false;
+
+  function escribirRol() {
+    const rolActual = roles[rolIndice];
+
+    if (!borrando) {
+      // Escribiendo
+      rolElemento.textContent = rolActual.substring(0, letraIndice + 1);
+      letraIndice++;
+
+      if (letraIndice === rolActual.length) {
+        // Terminó de escribir, espera 2 segundos y empieza a borrar
+        borrando = true;
+        setTimeout(escribirRol, 2000);
+      } else {
+        setTimeout(escribirRol, 100); // Velocidad de escritura
+      }
+    } else {
+      // Borrando
+      rolElemento.textContent = rolActual.substring(0, letraIndice - 1);
+      letraIndice--;
+
+      if (letraIndice === 0) {
+        borrando = false;
+        rolIndice = (rolIndice + 1) % roles.length; // Siguiente rol
+        setTimeout(escribirRol, 500); // Pausa antes de escribir el siguiente
+      } else {
+        setTimeout(escribirRol, 50); // Velocidad de borrado (más rápido)
+      }
+    }
+  }
+
+  setTimeout(escribirRol, 2500); // Empieza después de que se escriba tu nombre
+}
