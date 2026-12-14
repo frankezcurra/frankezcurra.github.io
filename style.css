@@ -2430,3 +2430,19 @@ header {
   transform: translateY(-5px) scale(1.1); /* Mismo efecto que los demás */
   box-shadow: 0 5px 15px rgba(255, 161, 22, 0.3);
 }
+/* =========================================
+   FIX: LEETCODE CON HOVER CIAN (IGUAL A LOS DEMÁS)
+   ========================================= */
+
+.hero-socials a[title="LeetCode"]:hover {
+  color: var(--color-principal) !important; /* Cian igual que los demás */
+  background-color: rgba(34, 211, 238, 0.15) !important; /* Fondo cian sutil */
+  border-color: rgba(34, 211, 238, 0.5) !important;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.3) !important;
+}
+
+/* Asegurar que el SVG interno también se ilumine en cian */
+.hero-socials a[title="LeetCode"]:hover svg {
+  fill: var(--color-principal) !important;
+}
