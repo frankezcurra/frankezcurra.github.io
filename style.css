@@ -2653,3 +2653,11 @@ body.light-mode .boton-enviar:hover {
   align-self: center !important; /* Centrado horizontalmente */
   margin-top: 15px !important;
 }
+
+/* =========================================
+   FIX: BAJAR LA HORA (COMO EN PAINT)
+   ========================================= */
+body .footer-col .reloj-local {
+  margin-top: 50px !important; /* Baja la hora sin mover el separador */
+  padding-top: 10px; /* Un poquito de aire interno */
+}
