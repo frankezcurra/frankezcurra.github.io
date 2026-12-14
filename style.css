@@ -2405,3 +2405,28 @@ header {
   visibility: visible !important;
   transform: none !important;
 }
+/* =========================================
+   FIX: ICONO DE LEETCODE EN EL HERO
+   ========================================= */
+
+/* Asegurar que el SVG se alinee y tenga el tamaño correcto */
+.hero-socials a svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor; /* Toma el color del enlace padre */
+  transition: all 0.3s ease;
+}
+
+/* Color normal del enlace (gris suave como los demás) */
+.hero-socials a[title="LeetCode"] {
+  color: #ccc;
+}
+
+/* Color al pasar el mouse: Naranja LeetCode + brillo */
+.hero-socials a[title="LeetCode"]:hover {
+  color: #ffa116; /* Naranja oficial de LeetCode */
+  background-color: rgba(255, 161, 22, 0.15);
+  border-color: rgba(255, 161, 22, 0.5);
+  transform: translateY(-5px) scale(1.1); /* Mismo efecto que los demás */
+  box-shadow: 0 5px 15px rgba(255, 161, 22, 0.3);
+}
