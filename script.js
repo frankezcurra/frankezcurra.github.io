@@ -476,7 +476,7 @@ function cambiarIdioma(idioma) {
 
   // 2. Cambiar todos los textos con data-es / data-en
   document.querySelectorAll("[data-es]").forEach((el) => {
-    el.textContent =
+    el.innerHTML =
       idioma === "es" ? el.getAttribute("data-es") : el.getAttribute("data-en");
   });
 
