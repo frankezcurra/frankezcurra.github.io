@@ -2561,12 +2561,18 @@ body.light-mode .idioma-switch {
 }
 
 /* =========================================
-   BOTÓN VOLVER ARRIBA
+   BOTÓN VOLVER ARRIBA (CENTRADO EN EL FOOTER)
    ========================================= */
+.contenedor-volver-arriba {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 10;
+}
+
 .boton-volver-arriba {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
   width: 45px;
   height: 45px;
   border-radius: 50%;
@@ -2579,17 +2585,7 @@ body.light-mode .idioma-switch {
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  z-index: 999;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(20px);
   transition: all 0.3s ease;
-}
-
-.boton-volver-arriba.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
 }
 
 .boton-volver-arriba:hover {
@@ -2599,7 +2595,7 @@ body.light-mode .idioma-switch {
   transform: translateY(-3px);
 }
 
-/* En modo claro */
+/* Modo claro */
 body.light-mode .boton-volver-arriba {
   background-color: rgba(255, 255, 255, 0.8);
   border-color: rgba(0, 0, 0, 0.1);
@@ -2610,8 +2606,7 @@ body.light-mode .boton-volver-arriba:hover {
   color: var(--color-principal);
   border-color: var(--color-principal);
 }
-
-/* =========================================
+/* ======================================
    BOTÓN ENVIAR FORMULARIO (SUTIL Y ELEGANTE)
    ========================================= */
 .boton-enviar {
