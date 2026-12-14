@@ -2431,18 +2431,83 @@ header {
   box-shadow: 0 5px 15px rgba(255, 161, 22, 0.3);
 }
 /* =========================================
-   FIX: LEETCODE CON HOVER CIAN (IGUAL A LOS DEMÁS)
+   INTERRUPTOR DE IDIOMA PRO
    ========================================= */
-
-.hero-socials a[title="LeetCode"]:hover {
-  color: var(--color-principal) !important; /* Cian igual que los demás */
-  background-color: rgba(34, 211, 238, 0.15) !important; /* Fondo cian sutil */
-  border-color: rgba(34, 211, 238, 0.5) !important;
-  transform: translateY(-5px) scale(1.1);
-  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.3) !important;
+.idioma-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  padding: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  height: 40px;
+  width: 82px;
+  justify-content: space-between;
 }
 
-/* Asegurar que el SVG interno también se ilumine en cian */
-.hero-socials a[title="LeetCode"]:hover svg {
-  fill: var(--color-principal) !important;
+.idioma-switch:hover {
+  border-color: var(--color-principal);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.15);
+}
+
+.idioma-opcion {
+  position: relative;
+  z-index: 2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: 50%;
+  text-align: center;
+  color: #888;
+  transition: color 0.3s ease;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.idioma-opcion.activo {
+  color: #121212; /* Texto oscuro sobre el deslizador cian */
+}
+
+/* El deslizador (la píldora cian que se mueve) */
+.idioma-deslizador {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background-color: var(--color-principal);
+  border-radius: 50px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+}
+
+/* Cuando se activa el inglés, el deslizador se mueve a la derecha */
+.idioma-switch.en .idioma-deslizador {
+  transform: translateX(100%);
+}
+
+/* Modo claro */
+body.light-mode .idioma-switch {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-mode .idioma-opcion {
+  color: #555;
+}
+
+body.light-mode .idioma-opcion.activo {
+  color: #121212; /* En modo claro, el texto sobre el deslizador sigue siendo oscuro */
+}
+
+/* En móviles, el switch se adapta un poco */
+@media (max-width: 900px) {
+  .idioma-switch {
+    height: 35px;
+    width: 72px;
+  }
 }

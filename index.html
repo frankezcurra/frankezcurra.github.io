@@ -18,20 +18,23 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <!-- 1. PRELOADER CINEMATOGRÁFICO -->
     <div id="preloader" class="preloader">
-      <!-- Luces de fondo (Aurora) -->
       <div class="luz-fondo luz-cian"></div>
       <div class="luz-fondo luz-oscura"></div>
-
       <div class="preloader-contenido">
         <h1 class="preloader-logo">frankezcurra<span>.dev</span></h1>
         <div class="preloader-info">
-          <div class="preloader-texto-dinamico" id="preloader-texto">
+          <div
+            class="preloader-texto-dinamico"
+            id="preloader-texto"
+            data-es="Iniciando sistemas..."
+            data-en="Starting systems..."
+          >
             Iniciando sistemas...
           </div>
           <div class="preloader-contador-contenedor">
@@ -57,13 +60,35 @@
 
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-links nav-menu-derecha">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#tecnologias">Tecnologías</a></li>
-          <li><a href="#experiencia">Experiencia</a></li>
-          <li><a href="#formacion">Formación</a></li>
-          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a></li>
+          <li>
+            <a href="#proyectos" data-es="Proyectos" data-en="Projects"
+              >Proyectos</a
+            >
+          </li>
+          <li>
+            <a href="#sobre-mi" data-es="Sobre mí" data-en="About me"
+              >Sobre mí</a
+            >
+          </li>
+          <li>
+            <a href="#tecnologias" data-es="Tecnologías" data-en="Technologies"
+              >Tecnologías</a
+            >
+          </li>
+          <li>
+            <a href="#experiencia" data-es="Experiencia" data-en="Experience"
+              >Experiencia</a
+            >
+          </li>
+          <li>
+            <a href="#formacion" data-es="Formación" data-en="Education"
+              >Formación</a
+            >
+          </li>
+          <li>
+            <a href="#cursos" data-es="Cursos" data-en="Courses">Cursos</a>
+          </li>
         </ul>
 
         <div class="nav-botones">
@@ -71,11 +96,25 @@
             id="boton-sonido"
             class="boton-tema"
             title="Activar/Desactivar sonido"
+            aria-label="Activar o desactivar sonido"
           >
-            <i class="fa-solid fa-volume-high"></i>
+            <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
           </button>
-          <button id="boton-tema" class="boton-tema" title="Cambiar tema">
-            <i class="fa-solid fa-moon"></i>
+
+          <!-- INTERRUPTOR DE IDIOMA PRO -->
+          <div class="idioma-switch" id="idioma-switch" title="Cambiar idioma">
+            <span class="idioma-opcion activo" data-lang="es">ES</span>
+            <span class="idioma-opcion" data-lang="en">EN</span>
+            <div class="idioma-deslizador"></div>
+          </div>
+
+          <button
+            id="boton-tema"
+            class="boton-tema"
+            title="Cambiar tema"
+            aria-label="Cambiar tema"
+          >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -83,7 +122,13 @@
 
     <!-- 3. BADGE DE UBICACIÓN -->
     <div class="badge-ubicacion">
-      <span class="badge-texto">Ubicado en<br />Ayacucho - Perú</span>
+      <span
+        class="badge-texto"
+        data-es="Ubicado en<br />Ayacucho - Perú"
+        data-en="Located in<br />Ayacucho - Peru"
+      >
+        Ubicado en<br />Ayacucho - Perú
+      </span>
       <div class="badge-icono">
         <svg
           viewBox="0 0 100 100"
@@ -106,17 +151,27 @@
       <canvas id="canvas-particulas"></canvas>
       <div class="hero-container">
         <div class="hero-texto">
-          <span class="hero-etiqueta">HOLA, SOY</span>
+          <span class="hero-etiqueta" data-es="HOLA, SOY" data-en="HELLO, I'M"
+            >HOLA, SOY</span
+          >
 
           <h1 class="hero-nombre">
             <span id="texto-escribir"></span><span class="cursor">|</span>
           </h1>
 
-          <div class="hero-rol">
+          <div
+            class="hero-rol"
+            data-es="Desarrollador Full Stack"
+            data-en="Full Stack Developer"
+          >
             <i class="fa-solid fa-code"></i> Desarrollador Full Stack
           </div>
 
-          <p class="hero-descripcion">
+          <p
+            class="hero-descripcion"
+            data-es="Construyo aplicaciones web y sistemas completos — desde APIs RESTful y bases de datos, hasta interfaces modernas. Trabajo con Python, Laravel, FastAPI y Tailwind CSS."
+            data-en="I build complete web applications and systems — from RESTful APIs and databases to modern interfaces. I work with Python, Laravel, FastAPI and Tailwind CSS."
+          >
             Construyo aplicaciones web y sistemas completos — desde APIs RESTful
             y bases de datos, hasta interfaces modernas. Trabajo con
             <strong>Python</strong>, <strong>Laravel</strong>,
@@ -128,13 +183,15 @@
               href="https://github.com/frankezcurra"
               target="_blank"
               title="GitHub"
-              ><i class="fa-brands fa-github"></i
+              aria-label="Ir a mi perfil de GitHub"
+              ><i class="fa-brands fa-github" aria-hidden="true"></i
             ></a>
             <a
               href="https://www.linkedin.com/in/frank-ezcurra-bendezu-7544a826b/"
               target="_blank"
               title="LinkedIn"
-              ><i class="fa-brands fa-linkedin"></i
+              aria-label="Ir a mi perfil de LinkedIn"
+              ><i class="fa-brands fa-linkedin" aria-hidden="true"></i
             ></a>
             <a
               href="https://leetcode.com/u/frankezcurra1/"
@@ -158,16 +215,22 @@
               href="https://www.facebook.com/virgo.pe.peru"
               target="_blank"
               title="Facebook"
-              ><i class="fa-brands fa-facebook"></i
+              aria-label="Ir a mi perfil de Facebook"
+              ><i class="fa-brands fa-facebook" aria-hidden="true"></i
             ></a>
             <a
               href="https://x.com/frank_ezcurra"
               target="_blank"
               title="Twitter"
-              ><i class="fa-brands fa-x-twitter"></i
+              aria-label="Ir a mi perfil de Twitter"
+              ><i class="fa-brands fa-x-twitter" aria-hidden="true"></i
             ></a>
-            <a href="https://wa.me/79631397844" target="_blank" title="WhatsApp"
-              ><i class="fa-brands fa-whatsapp"></i
+            <a
+              href="https://wa.me/79631397844"
+              target="_blank"
+              title="WhatsApp"
+              aria-label="Escríbeme por WhatsApp"
+              ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
             ></a>
           </div>
         </div>
@@ -177,7 +240,11 @@
             <img src="foto-perfil.jpg" alt="Foto de Frank Angel" />
           </div>
           <div class="hero-foto-info">
-            <span class="hero-disponible">
+            <span
+              class="hero-disponible"
+              data-es="Disponible"
+              data-en="Available"
+            >
               <span class="punto-verde"></span> Disponible
             </span>
           </div>
@@ -187,16 +254,31 @@
 
     <!-- 5. PROYECTOS -->
     <section id="proyectos">
-      <h2 class="aparecer">Mis Proyectos</h2>
+      <h2 class="aparecer" data-es="Mis Proyectos" data-en="My Projects">
+        Mis Proyectos
+      </h2>
 
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
-            <h3 class="project-title">
+            <h3
+              class="project-title"
+              data-es="Sistema de Garaje para el Arzobispado de Ayacucho"
+              data-en="Garage System for the Archbishopric of Ayacucho"
+            >
               Sistema de Garaje para el Arzobispado de Ayacucho
-              <span class="badge-lugar">Hecho en Perú</span>
+              <span
+                class="badge-lugar"
+                data-es="Hecho en Perú"
+                data-en="Made in Peru"
+                >Hecho en Perú</span
+              >
             </h3>
-            <p class="project-description">
+            <p
+              class="project-description"
+              data-es="Sistema de gestión de estacionamiento desarrollado en Python para el Arzobispado de Ayacucho. Controla el ingreso y retiro de carros y motos, calcula tarifas automáticamente, administra abonados mensuales, y genera tickets de pago en PDF con formato de impresión térmica. Cuenta con login de operadores, base de datos SQLite, reportes y una interfaz gráfica moderna en modo oscuro."
+              data-en="Parking management system developed in Python for the Archbishopric of Ayacucho. It controls the entry and exit of cars and motorcycles, automatically calculates rates, manages monthly subscribers, and generates PDF payment tickets with thermal printing format. It features operator login, SQLite database, reports, and a modern dark-mode graphical interface."
+            >
               Sistema de gestión de estacionamiento desarrollado en Python para
               el Arzobispado de Ayacucho. Controla el ingreso y retiro de carros
               y motos, calcula tarifas automáticamente, administra abonados
@@ -205,13 +287,16 @@
               SQLite, reportes y una interfaz gráfica moderna en modo oscuro.
             </p>
             <div class="project-tech">
-              <span>Python</span>
-              <span>Tkinter</span>
-              <span>SQLite</span>
-              <span>ReportLab</span>
+              <span>Python</span><span>Tkinter</span><span>SQLite</span
+              ><span>ReportLab</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/frankezcurra" target="_blank">
+              <a
+                href="https://github.com/frankezcurra"
+                target="_blank"
+                data-es="Ver Código"
+                data-en="View Code"
+              >
                 <i class="fa-brands fa-github"></i> Ver Código
               </a>
             </div>
@@ -228,22 +313,32 @@
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
-            <h3 class="project-title">Portafolio Web Personal</h3>
-            <p class="project-description">
+            <h3
+              class="project-title"
+              data-es="Portafolio Web Personal"
+              data-en="Personal Web Portfolio"
+            >
+              Portafolio Web Personal
+            </h3>
+            <p
+              class="project-description"
+              data-es="Diseño y desarrollo de este portafolio. Incluye animaciones al hacer scroll, efecto máquina de escribir, dinámico, formulario interactivo y un reloj en vivo con la hora de Ayacucho. Todo construido con HTML, CSS y JavaScript puro."
+              data-en="Design and development of this portfolio. It includes scroll animations, typewriter effect, dynamic, interactive form, and a live clock with Ayacucho time. All built with pure HTML, CSS, and JavaScript."
+            >
               Diseño y desarrollo de este portafolio. Incluye animaciones al
               hacer scroll, efecto máquina de escribir, dinámico, formulario
               interactivo y un reloj en vivo con la hora de Ayacucho. Todo
               construido con HTML, CSS y JavaScript puro.
             </p>
             <div class="project-tech">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
             </div>
             <div class="project-links">
               <a
                 href="https://github.com/frankezcurra/frankezcurra.github.io"
                 target="_blank"
+                data-es="Ver Código"
+                data-en="View Code"
               >
                 <i class="fa-brands fa-github"></i> Ver Código
               </a>
@@ -261,11 +356,24 @@
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
-            <h3 class="project-title">
+            <h3
+              class="project-title"
+              data-es="Sistema de Préstamos para la cooperativa Allus Peru"
+              data-en="Loan System for the Allus Peru Cooperative"
+            >
               Sistema de Préstamos para la cooperativa Allus Peru
-              <span class="badge-lugar">Hecho en Perú</span>
+              <span
+                class="badge-lugar"
+                data-es="Hecho en Perú"
+                data-en="Made in Peru"
+                >Hecho en Perú</span
+              >
             </h3>
-            <p class="project-description">
+            <p
+              class="project-description"
+              data-es="Desarrollo de una aplicación web para la administración y control de préstamos para la cooperativa Allus Peru, construida durante el año 2024. El sistema fue desarrollado utilizando el framework Laravel para el backend, garantizando seguridad y escalabilidad, y Tailwind CSS para una interfaz de usuario moderna, responsiva y personalizada. El proyecto incluye gestión de usuarios, control de registros y una arquitectura MVC optimizada."
+              data-en="Development of a web application for the administration and control of loans for the Allus Peru cooperative, built during 2024. The system was developed using the Laravel framework for the backend, ensuring security and scalability, and Tailwind CSS for a modern, responsive, and customized user interface. The project includes user management, record control, and an optimized MVC architecture."
+            >
               Desarrollo de una aplicación web para la administración y control
               de préstamos para la cooperativa Allus Peru, construida durante el
               año 2024. El sistema fue desarrollado utilizando el framework
@@ -275,14 +383,16 @@
               registros y una arquitectura MVC optimizada.
             </p>
             <div class="project-tech">
-              <span>Laravel</span>
-              <span>PHP</span>
-              <span>Tailwind CSS</span>
-              <span>MySQL</span>
-              <span>MVC</span>
+              <span>Laravel</span><span>PHP</span><span>Tailwind CSS</span
+              ><span>MySQL</span><span>MVC</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/frankezcurra" target="_blank">
+              <a
+                href="https://github.com/frankezcurra"
+                target="_blank"
+                data-es="Ver Código"
+                data-en="View Code"
+              >
                 <i class="fa-brands fa-github"></i> Ver Código
               </a>
             </div>
@@ -299,10 +409,18 @@
       <article class="tarjeta aparecer">
         <div class="tarjeta-contenido">
           <div class="tarjeta-texto">
-            <h3 class="project-title">
+            <h3
+              class="project-title"
+              data-es="Buscador de Imágenes con API de Pexels"
+              data-en="Image Search with Pexels API"
+            >
               Buscador de Imágenes con API de Pexels
             </h3>
-            <p class="project-description">
+            <p
+              class="project-description"
+              data-es="Aplicación web que consume la API REST de Pexels para buscar y mostrar imágenes de alta calidad. El proyecto incluye un buscador dinámico, filtros de búsqueda y renderizado en tiempo real de los resultados obtenidos del endpoint de Pexels. Desarrollado para practicar el consumo de APIs de terceros, manejo de asincronía y protección de credenciales."
+              data-en="Web application that consumes the Pexels REST API to search and display high-quality images. The project includes a dynamic search engine, search filters, and real-time rendering of results obtained from the Pexels endpoint. Developed to practice consuming third-party APIs, handling asynchrony, and protecting credentials."
+            >
               Aplicación web que consume la API REST de Pexels para buscar y
               mostrar imágenes de alta calidad. El proyecto incluye un buscador
               dinámico, filtros de búsqueda y renderizado en tiempo real de los
@@ -311,13 +429,16 @@
               protección de credenciales.
             </p>
             <div class="project-tech">
-              <span>API REST</span>
-              <span>Pexels API</span>
-              <span>JavaScript</span>
-              <span>HTML/CSS</span>
+              <span>API REST</span><span>Pexels API</span><span>JavaScript</span
+              ><span>HTML/CSS</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/frankezcurra" target="_blank">
+              <a
+                href="https://github.com/frankezcurra"
+                target="_blank"
+                data-es="Ver Código"
+                data-en="View Code"
+              >
                 <i class="fa-brands fa-github"></i> Ver Código
               </a>
             </div>
@@ -336,9 +457,19 @@
     <section id="sobre-mi" class="sobre-mi aparecer">
       <div class="sobre-mi-container">
         <div class="sobre-mi-texto">
-          <span class="seccion-etiqueta">// ACERCA DE</span>
-          <h2 class="sobre-mi-titulo">Acerca de mí</h2>
-          <p>
+          <span
+            class="seccion-etiqueta"
+            data-es="// ACERCA DE"
+            data-en="// ABOUT"
+            >// ACERCA DE</span
+          >
+          <h2 class="sobre-mi-titulo" data-es="Acerca de mí" data-en="About me">
+            Acerca de mí
+          </h2>
+          <p
+            data-es="Desarrollador de software centrado en Python, Laravel y desarrollo web. Actualmente trabajo creando APIs RESTful, modelando bases de datos y desarrollando aplicaciones completas, desde el backend hasta la interfaz de usuario."
+            data-en="Software developer focused on Python, Laravel, and web development. I currently work creating RESTful APIs, modeling databases, and developing complete applications, from backend to user interface."
+          >
             Desarrollador de software centrado en
             <span class="resaltado-texto">Python</span>,
             <span class="resaltado-texto">Laravel</span> y desarrollo web.
@@ -346,7 +477,10 @@
             desarrollando aplicaciones completas, desde el backend hasta la
             interfaz de usuario.
           </p>
-          <p>
+          <p
+            data-es="Cuento con una base sólida en estructuras de datos, algoritmos e ingeniería de software, conceptos que aplico diariamente en el diseño de sistemas reales. Mi enfoque está en escribir código limpio, mantenible y escalable."
+            data-en="I have a solid foundation in data structures, algorithms, and software engineering, concepts I apply daily in the design of real systems. My focus is on writing clean, maintainable, and scalable code."
+          >
             Cuento con una base sólida en estructuras de datos, algoritmos e
             ingeniería de software, conceptos que aplico diariamente en el
             diseño de sistemas reales. Mi enfoque está en escribir
@@ -354,7 +488,10 @@
               >código limpio, mantenible y escalable</span
             >.
           </p>
-          <p>
+          <p
+            data-es="Creo que un buen código es aquel que otro desarrollador puede entender, mantener y evolucionar sin sorpresas. Cuando el proyecto lo requiere, también aporto en el frontend con HTML, CSS, JavaScript o Tailwind."
+            data-en="I believe good code is one that another developer can understand, maintain, and evolve without surprises. When the project requires it, I also contribute to the frontend with HTML, CSS, JavaScript, or Tailwind."
+          >
             Creo que un buen código es aquel que otro desarrollador puede
             entender, mantener y evolucionar sin sorpresas. Cuando el proyecto
             lo requiere, también aporto en el frontend con HTML, CSS, JavaScript
@@ -367,8 +504,13 @@
             <div class="especialidad-icono">
               <i class="fa-solid fa-code"></i>
             </div>
-            <h3>Desarrollo Backend</h3>
-            <p>
+            <h3 data-es="Desarrollo Backend" data-en="Backend Development">
+              Desarrollo Backend
+            </h3>
+            <p
+              data-es="APIs RESTful con Python, Laravel y FastAPI — autenticación, autorización y documentación automática."
+              data-en="RESTful APIs with Python, Laravel, and FastAPI — authentication, authorization, and automatic documentation."
+            >
               APIs RESTful con Python, Laravel y FastAPI — autenticación,
               autorización y documentación automática.
             </p>
@@ -377,8 +519,11 @@
             <div class="especialidad-icono">
               <i class="fa-solid fa-database"></i>
             </div>
-            <h3>Bases de Datos</h3>
-            <p>
+            <h3 data-es="Bases de Datos" data-en="Databases">Bases de Datos</h3>
+            <p
+              data-es="Modelado relacional con SQLite, MySQL y PostgreSQL. Escritura de consultas eficientes y gestión de migraciones."
+              data-en="Relational modeling with SQLite, MySQL, and PostgreSQL. Writing efficient queries and managing migrations."
+            >
               Modelado relacional con SQLite, MySQL y PostgreSQL. Escritura de
               consultas eficientes y gestión de migraciones.
             </p>
@@ -387,8 +532,13 @@
             <div class="especialidad-icono">
               <i class="fa-solid fa-laptop-code"></i>
             </div>
-            <h3>Frontend y UI</h3>
-            <p>
+            <h3 data-es="Frontend y UI" data-en="Frontend & UI">
+              Frontend y UI
+            </h3>
+            <p
+              data-es="Interfaces modernas con HTML, CSS, JavaScript y Tailwind CSS. Enfoque en diseño responsive y experiencia de usuario."
+              data-en="Modern interfaces with HTML, CSS, JavaScript, and Tailwind CSS. Focus on responsive design and user experience."
+            >
               Interfaces modernas con HTML, CSS, JavaScript y Tailwind CSS.
               Enfoque en diseño responsive y experiencia de usuario.
             </p>
@@ -400,12 +550,23 @@
     <!-- 7. TECNOLOGÍAS -->
     <section id="tecnologias" class="tecnologias aparecer">
       <div class="tecnologias-container">
-        <span class="seccion-etiqueta">// PILA DE TECNOLOGÍA</span>
-        <h2 class="tecnologias-titulo">Tecnologías</h2>
+        <span
+          class="seccion-etiqueta"
+          data-es="// PILA DE TECNOLOGÍA"
+          data-en="// TECH STACK"
+          >// PILA DE TECNOLOGÍA</span
+        >
+        <h2
+          class="tecnologias-titulo"
+          data-es="Tecnologías"
+          data-en="Technologies"
+        >
+          Tecnologías
+        </h2>
 
         <div class="tech-grid">
           <div class="tech-categoria">
-            <h4>Backend</h4>
+            <h4 data-es="Backend" data-en="Backend">Backend</h4>
             <div class="tech-chips">
               <span class="tech-chip"
                 ><i class="fa-brands fa-python"></i> Python</span
@@ -425,7 +586,7 @@
             </div>
           </div>
           <div class="tech-categoria">
-            <h4>Frontend</h4>
+            <h4 data-es="Frontend" data-en="Frontend">Frontend</h4>
             <div class="tech-chips">
               <span class="tech-chip"
                 ><i class="fa-brands fa-html5"></i> HTML5</span
@@ -445,7 +606,7 @@
             </div>
           </div>
           <div class="tech-categoria">
-            <h4>Bases de Datos</h4>
+            <h4 data-es="Bases de Datos" data-en="Databases">Bases de Datos</h4>
             <div class="tech-chips">
               <span class="tech-chip"
                 ><i class="fa-solid fa-database"></i> MySQL</span
@@ -459,7 +620,9 @@
             </div>
           </div>
           <div class="tech-categoria">
-            <h4>DevOps y Herramientas</h4>
+            <h4 data-es="DevOps y Herramientas" data-en="DevOps & Tools">
+              DevOps y Herramientas
+            </h4>
             <div class="tech-chips">
               <span class="tech-chip"
                 ><i class="fa-brands fa-docker"></i> Docker</span
@@ -482,8 +645,19 @@
     <!-- 8. EXPERIENCIA -->
     <section id="experiencia" class="experiencia aparecer">
       <div class="experiencia-container">
-        <span class="seccion-etiqueta">// EXPERIENCIA</span>
-        <h2 class="experiencia-titulo">Experiencia</h2>
+        <span
+          class="seccion-etiqueta"
+          data-es="// EXPERIENCIA"
+          data-en="// EXPERIENCE"
+          >// EXPERIENCIA</span
+        >
+        <h2
+          class="experiencia-titulo"
+          data-es="Experiencia"
+          data-en="Experience"
+        >
+          Experiencia
+        </h2>
 
         <div class="timeline">
           <div class="timeline-item">
@@ -491,8 +665,18 @@
             <div class="timeline-content">
               <div class="timeline-header">
                 <div>
-                  <h3 class="timeline-puesto">Desarrollador de Software</h3>
-                  <p class="timeline-empresa">
+                  <h3
+                    class="timeline-puesto"
+                    data-es="Desarrollador de Software"
+                    data-en="Software Developer"
+                  >
+                    Desarrollador de Software
+                  </h3>
+                  <p
+                    class="timeline-empresa"
+                    data-es="Sistema de Garaje — Arzobispado de Ayacucho"
+                    data-en="Garage System — Archbishopric of Ayacucho"
+                  >
                     Sistema de Garaje — Arzobispado de Ayacucho
                   </p>
                 </div>
@@ -502,22 +686,37 @@
                 </div>
               </div>
               <ul class="timeline-tareas">
-                <li>
+                <li
+                  data-es="Desarrollo de sistema de gestión de estacionamiento en Python para controlar el ingreso y retiro de vehículos."
+                  data-en="Development of a parking management system in Python to control vehicle entry and exit."
+                >
                   Desarrollo de sistema de gestión de estacionamiento en Python
                   para controlar el ingreso y retiro de vehículos.
                 </li>
-                <li>
+                <li
+                  data-es="Implementación de login de operadores, base de datos SQLite y cálculo automático de tarifas."
+                  data-en="Implementation of operator login, SQLite database, and automatic rate calculation."
+                >
                   Implementación de login de operadores, base de datos SQLite y
                   cálculo automático de tarifas.
                 </li>
-                <li>
+                <li
+                  data-es="Generación de tickets de pago en PDF con formato de impresión térmica de 80mm usando ReportLab."
+                  data-en="Generation of PDF payment tickets with 80mm thermal printing format using ReportLab."
+                >
                   Generación de tickets de pago en PDF con formato de impresión
                   térmica de 80mm usando ReportLab.
                 </li>
-                <li>
+                <li
+                  data-es="Diseño de interfaz gráfica moderna en modo oscuro con Tkinter."
+                  data-en="Design of a modern dark-mode graphical interface with Tkinter."
+                >
                   Diseño de interfaz gráfica moderna en modo oscuro con Tkinter.
                 </li>
-                <li>
+                <li
+                  data-es="Creación de reportes diarios, semanales y mensuales para la administración."
+                  data-en="Creation of daily, weekly, and monthly reports for management."
+                >
                   Creación de reportes diarios, semanales y mensuales para la
                   administración.
                 </li>
@@ -534,8 +733,18 @@
             <div class="timeline-content">
               <div class="timeline-header">
                 <div>
-                  <h3 class="timeline-puesto">Desarrollador Web</h3>
-                  <p class="timeline-empresa">
+                  <h3
+                    class="timeline-puesto"
+                    data-es="Desarrollador Web"
+                    data-en="Web Developer"
+                  >
+                    Desarrollador Web
+                  </h3>
+                  <p
+                    class="timeline-empresa"
+                    data-es="Sistema de Préstamos — Cooperativa Allus Perú"
+                    data-en="Loan System — Allus Peru Cooperative"
+                  >
                     Sistema de Préstamos — Cooperativa Allus Perú
                   </p>
                 </div>
@@ -545,16 +754,30 @@
                 </div>
               </div>
               <ul class="timeline-tareas">
-                <li>
+                <li
+                  data-es="Desarrollo de una aplicación web robusta para la administración y control de préstamos."
+                  data-en="Development of a robust web application for the administration and control of loans."
+                >
                   Desarrollo de una aplicación web robusta para la
                   administración y control de préstamos.
                 </li>
-                <li>
+                <li
+                  data-es="Backend construido con Laravel (PHP) garantizando seguridad y escalabilidad."
+                  data-en="Backend built with Laravel (PHP), ensuring security and scalability."
+                >
                   Backend construido con Laravel (PHP) garantizando seguridad y
                   escalabilidad.
                 </li>
-                <li>Frontend moderno y responsivo con Tailwind CSS.</li>
-                <li>
+                <li
+                  data-es="Frontend moderno y responsivo con Tailwind CSS."
+                  data-en="Modern and responsive frontend with Tailwind CSS."
+                >
+                  Frontend moderno y responsivo con Tailwind CSS.
+                </li>
+                <li
+                  data-es="Arquitectura MVC optimizada con gestión de usuarios y control de registros."
+                  data-en="Optimized MVC architecture with user management and record control."
+                >
                   Arquitectura MVC optimizada con gestión de usuarios y control
                   de registros.
                 </li>
@@ -571,30 +794,57 @@
             <div class="timeline-content">
               <div class="timeline-header">
                 <div>
-                  <h3 class="timeline-puesto">Integración de API de Pexels</h3>
-                  <p class="timeline-empresa">
+                  <h3
+                    class="timeline-puesto"
+                    data-es="Integración de API de Pexels"
+                    data-en="Pexels API Integration"
+                  >
+                    Integración de API de Pexels
+                  </h3>
+                  <p
+                    class="timeline-empresa"
+                    data-es="Proyecto Personal — Consumo de API REST"
+                    data-en="Personal Project — REST API Consumption"
+                  >
                     Proyecto Personal — Consumo de API REST
                   </p>
                 </div>
                 <div class="timeline-fecha">
                   <span>2024</span>
-                  <span class="badge-actual">Proyecto</span>
+                  <span
+                    class="badge-actual"
+                    data-es="Proyecto"
+                    data-en="Project"
+                    >Proyecto</span
+                  >
                 </div>
               </div>
               <ul class="timeline-tareas">
-                <li>
+                <li
+                  data-es="Desarrollo de un sistema de búsqueda y consumo de imágenes utilizando la API oficial de Pexels."
+                  data-en="Development of an image search and consumption system using the official Pexels API."
+                >
                   Desarrollo de un sistema de búsqueda y consumo de imágenes
                   utilizando la API oficial de Pexels.
                 </li>
-                <li>
+                <li
+                  data-es="Implementación de peticiones HTTP (GET) para filtrar imágenes por palabras clave, orientación y color."
+                  data-en="Implementation of HTTP requests (GET) to filter images by keywords, orientation, and color."
+                >
                   Implementación de peticiones HTTP (GET) para filtrar imágenes
                   por palabras clave, orientación y color.
                 </li>
-                <li>
+                <li
+                  data-es="Manejo de respuestas JSON y renderizado dinámico de las imágenes en el frontend."
+                  data-en="Handling JSON responses and dynamic rendering of images on the frontend."
+                >
                   Manejo de respuestas JSON y renderizado dinámico de las
                   imágenes en el frontend.
                 </li>
-                <li>
+                <li
+                  data-es="Configuración de variables de entorno para proteger las claves de API (API Keys)."
+                  data-en="Configuration of environment variables to protect API keys."
+                >
                   Configuración de variables de entorno para proteger las claves
                   de API (API Keys).
                 </li>
@@ -611,28 +861,55 @@
             <div class="timeline-content">
               <div class="timeline-header">
                 <div>
-                  <h3 class="timeline-puesto">
+                  <h3
+                    class="timeline-puesto"
+                    data-es="Formación en Desarrollo de Software"
+                    data-en="Software Development Training"
+                  >
                     Formación en Desarrollo de Software
                   </h3>
-                  <p class="timeline-empresa">
+                  <p
+                    class="timeline-empresa"
+                    data-es="Aprendizaje autodidacta y proyectos personales"
+                    data-en="Self-taught learning and personal projects"
+                  >
                     Aprendizaje autodidacta y proyectos personales
                   </p>
                 </div>
                 <div class="timeline-fecha">
-                  <span>2023 — Presente</span>
-                  <span class="badge-actual">En curso</span>
+                  <span
+                    >2023 —
+                    <span data-es="Presente" data-en="Present"
+                      >Presente</span
+                    ></span
+                  >
+                  <span
+                    class="badge-actual"
+                    data-es="En curso"
+                    data-en="Ongoing"
+                    >En curso</span
+                  >
                 </div>
               </div>
               <ul class="timeline-tareas">
-                <li>
+                <li
+                  data-es="Formación continua en Python, Laravel, desarrollo web y bases de datos."
+                  data-en="Continuous training in Python, Laravel, web development, and databases."
+                >
                   Formación continua en Python, Laravel, desarrollo web y bases
                   de datos.
                 </li>
-                <li>
+                <li
+                  data-es="Desarrollo de proyectos reales aplicando buenas prácticas y arquitecturas modernas."
+                  data-en="Development of real projects applying best practices and modern architectures."
+                >
                   Desarrollo de proyectos reales aplicando buenas prácticas y
                   arquitecturas modernas.
                 </li>
-                <li>
+                <li
+                  data-es="Estudio de estructuras de datos, algoritmos e ingeniería de software."
+                  data-en="Study of data structures, algorithms, and software engineering."
+                >
                   Estudio de estructuras de datos, algoritmos e ingeniería de
                   software.
                 </li>
@@ -649,21 +926,44 @@
     <!-- 9. CURSOS -->
     <section id="cursos" class="cursos aparecer">
       <div class="cursos-container">
-        <span class="seccion-etiqueta">// ENSEÑANZA</span>
-        <h2 class="cursos-titulo">Cursos para Niños</h2>
+        <span
+          class="seccion-etiqueta"
+          data-es="// ENSEÑANZA"
+          data-en="// TEACHING"
+          >// ENSEÑANZA</span
+        >
+        <h2
+          class="cursos-titulo"
+          data-es="Cursos para Niños"
+          data-en="Courses for Kids"
+        >
+          Cursos para Niños
+        </h2>
 
         <div class="cursos-grid">
           <div class="curso-card">
             <div class="curso-icono"><i class="fa-solid fa-rocket"></i></div>
             <div class="curso-info">
-              <h3>Desarrollo Web Creativo</h3>
-              <p class="curso-desc">
+              <h3
+                data-es="Desarrollo Web Creativo"
+                data-en="Creative Web Development"
+              >
+                Desarrollo Web Creativo
+              </h3>
+              <p
+                class="curso-desc"
+                data-es="Introducción al mundo de la web. Los niños aprenden a crear sus propias páginas estáticas, darles color y estructura usando HTML y CSS."
+                data-en="Introduction to the world of the web. Children learn to create their own static pages, give them color and structure using HTML and CSS."
+              >
                 Introducción al mundo de la web. Los niños aprenden a crear sus
                 propias páginas estáticas, darles color y estructura usando HTML
                 y CSS.
               </p>
               <div class="curso-tags">
-                <span>HTML5</span><span>CSS3</span><span>Creatividad</span>
+                <span>HTML5</span><span>CSS3</span
+                ><span data-es="Creatividad" data-en="Creativity"
+                  >Creatividad</span
+                >
               </div>
             </div>
           </div>
@@ -671,14 +971,25 @@
           <div class="curso-card">
             <div class="curso-icono"><i class="fa-solid fa-gamepad"></i></div>
             <div class="curso-info">
-              <h3>Lógica y Juegos con JavaScript</h3>
-              <p class="curso-desc">
+              <h3
+                data-es="Lógica y Juegos con JavaScript"
+                data-en="Logic and Games with JavaScript"
+              >
+                Lógica y Juegos con JavaScript
+              </h3>
+              <p
+                class="curso-desc"
+                data-es="A través de pequeños juegos interactivos, los niños aprenden lógica de programación, variables y funciones con JavaScript puro."
+                data-en="Through small interactive games, children learn programming logic, variables, and functions with pure JavaScript."
+              >
                 A través de pequeños juegos interactivos, los niños aprenden
                 lógica de programación, variables y funciones con JavaScript
                 puro.
               </p>
               <div class="curso-tags">
-                <span>JavaScript</span><span>Lógica</span><span>Juegos</span>
+                <span>JavaScript</span
+                ><span data-es="Lógica" data-en="Logic">Lógica</span
+                ><span data-es="Juegos" data-en="Games">Juegos</span>
               </div>
             </div>
           </div>
@@ -689,8 +1000,15 @@
     <!-- 10. FORMACIÓN -->
     <section id="formacion" class="formacion aparecer">
       <div class="formacion-container">
-        <span class="seccion-etiqueta">// ENTRENAMIENTO</span>
-        <h2 class="formacion-titulo">Formación</h2>
+        <span
+          class="seccion-etiqueta"
+          data-es="// ENTRENAMIENTO"
+          data-en="// TRAINING"
+          >// ENTRENAMIENTO</span
+        >
+        <h2 class="formacion-titulo" data-es="Formación" data-en="Education">
+          Formación
+        </h2>
 
         <div class="formacion-grid">
           <div class="formacion-card">
@@ -698,13 +1016,26 @@
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <div class="formacion-info">
-              <h3>Ingeniería de Sistemas</h3>
+              <h3
+                data-es="Ingeniería de Sistemas"
+                data-en="Systems Engineering"
+              >
+                Ingeniería de Sistemas
+              </h3>
               <p class="formacion-institucion">
                 UPC — Universidad Peruana de Ciencias Aplicadas
               </p>
-              <p class="formacion-fecha">2026 — Presente</p>
+              <p class="formacion-fecha">
+                2026 —
+                <span data-es="Presente" data-en="Present">Presente</span>
+              </p>
             </div>
-            <span class="formacion-badge badge-en-curso">En curso</span>
+            <span
+              class="formacion-badge badge-en-curso"
+              data-es="En curso"
+              data-en="Ongoing"
+              >En curso</span
+            >
           </div>
 
           <div class="formacion-card">
@@ -712,14 +1043,24 @@
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <div class="formacion-info">
-              <h3>Ingeniería de Software con IA</h3>
+              <h3
+                data-es="Ingeniería de Software con IA"
+                data-en="Software Engineering with AI"
+              >
+                Ingeniería de Software con IA
+              </h3>
               <p class="formacion-institucion">
                 SENATI — Servicio Nacional de Adiestramiento en Trabajo
                 Industrial
               </p>
               <p class="formacion-fecha">2022 — 2025</p>
             </div>
-            <span class="formacion-badge badge-completado">Completado</span>
+            <span
+              class="formacion-badge badge-completado"
+              data-es="Completado"
+              data-en="Completed"
+              >Completado</span
+            >
           </div>
 
           <div class="formacion-card">
@@ -727,13 +1068,23 @@
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <div class="formacion-info">
-              <h3>Ingeniería de Sistemas</h3>
+              <h3
+                data-es="Ingeniería de Sistemas"
+                data-en="Systems Engineering"
+              >
+                Ingeniería de Sistemas
+              </h3>
               <p class="formacion-institucion">
                 UTEL — Universidad Tecnológica Latinoamericana en Línea
               </p>
               <p class="formacion-fecha">2021 — 2023</p>
             </div>
-            <span class="formacion-badge badge-completado">Completado</span>
+            <span
+              class="formacion-badge badge-completado"
+              data-es="Completado"
+              data-en="Completed"
+              >Completado</span
+            >
           </div>
 
           <div class="formacion-card">
@@ -741,13 +1092,21 @@
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <div class="formacion-info">
-              <h3>Ingeniería de Sistemas</h3>
+              <h3
+                data-es="Ingeniería de Sistemas"
+                data-en="Systems Engineering"
+              >
+                Ingeniería de Sistemas
+              </h3>
               <p class="formacion-institucion">
                 UNSCH — Universidad Nacional de San Cristóbal de Huamanga
               </p>
               <p class="formacion-fecha">2018 — 2021</p>
             </div>
-            <span class="formacion-badge badge-no-completado"
+            <span
+              class="formacion-badge badge-no-completado"
+              data-es="No completado"
+              data-en="Not completed"
               >No completado</span
             >
           </div>
@@ -762,7 +1121,11 @@
       <div class="footer-container">
         <div class="footer-col">
           <h3 class="footer-logo">frankezcurra<span>.dev</span></h3>
-          <p class="footer-desc">
+          <p
+            class="footer-desc"
+            data-es="Desarrollador Web enfocado en Ingeniería de Sistemas. Creando soluciones digitales de alto impacto."
+            data-en="Web Developer focused on Systems Engineering. Creating high-impact digital solutions."
+          >
             Desarrollador Web enfocado en Ingeniería de Sistemas. Creando
             soluciones digitales de alto impacto.
           </p>
@@ -771,40 +1134,49 @@
               href="https://github.com/frankezcurra"
               target="_blank"
               title="GitHub"
-              ><i class="fa-brands fa-github"></i
+              aria-label="GitHub"
+              ><i class="fa-brands fa-github" aria-hidden="true"></i
             ></a>
             <a
               href="https://instagram.com/zcurra_20/"
               target="_blank"
               title="Instagram"
-              ><i class="fa-brands fa-instagram"></i
+              aria-label="Instagram"
+              ><i class="fa-brands fa-instagram" aria-hidden="true"></i
             ></a>
             <a
               href="https://www.facebook.com/virgo.pe.peru"
               target="_blank"
               title="Facebook"
-              ><i class="fa-brands fa-facebook"></i
+              aria-label="Facebook"
+              ><i class="fa-brands fa-facebook" aria-hidden="true"></i
             ></a>
             <a
               href="https://www.linkedin.com/in/frank-ezcurra-bendezu-7544a826b/"
               target="_blank"
               title="LinkedIn"
-              ><i class="fa-brands fa-linkedin"></i
+              aria-label="LinkedIn"
+              ><i class="fa-brands fa-linkedin" aria-hidden="true"></i
             ></a>
             <a
               href="https://x.com/frank_ezcurra"
               target="_blank"
               title="Twitter"
-              ><i class="fa-brands fa-x-twitter"></i
+              aria-label="Twitter"
+              ><i class="fa-brands fa-x-twitter" aria-hidden="true"></i
             ></a>
-            <a href="https://wa.me/79631397844" target="_blank" title="WhatsApp"
-              ><i class="fa-brands fa-whatsapp"></i
+            <a
+              href="https://wa.me/79631397844"
+              target="_blank"
+              title="WhatsApp"
+              aria-label="WhatsApp"
+              ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
             ></a>
           </div>
         </div>
 
         <div class="footer-col">
-          <h4>Contacto</h4>
+          <h4 data-es="Contacto" data-en="Contact">Contacto</h4>
           <ul>
             <li>
               <a href="mailto:frankezcurra771@gmail.com"
@@ -814,20 +1186,35 @@
             </li>
             <li>
               <a href="tel:+51971462235"
-                ><i class="fa-solid fa-phone"></i> Lláma a Frank</a
+                ><i class="fa-solid fa-phone"></i>
+                <span data-es="Lláma a Frank" data-en="Call Frank"
+                  >Lláma a Frank</span
+                ></a
               >
             </li>
           </ul>
           <div class="separador-footer"></div>
           <div class="reloj-local">
-            <span class="reloj-etiqueta">Hora local en Peru</span>
+            <span
+              class="reloj-etiqueta"
+              data-es="Hora local en Peru"
+              data-en="Local time in Peru"
+              >Hora local en Peru</span
+            >
             <span class="reloj-hora" id="reloj-ayacucho">--:-- --</span>
           </div>
         </div>
 
         <div class="footer-col">
-          <h4>Mantente actualizado</h4>
-          <p>Suscríbete para recibir novedades sobre mis proyectos.</p>
+          <h4 data-es="Mantente actualizado" data-en="Stay updated">
+            Mantente actualizado
+          </h4>
+          <p
+            data-es="Suscríbete para recibir novedades sobre mis proyectos."
+            data-en="Subscribe to receive news about my projects."
+          >
+            Suscríbete para recibir novedades sobre mis proyectos.
+          </p>
           <form
             class="footer-form"
             id="formulario-suscripcion"
@@ -839,6 +1226,8 @@
               id="input-nombre"
               name="nombre"
               placeholder="Nombre"
+              data-es-placeholder="Nombre"
+              data-en-placeholder="Name"
               required
             />
             <div class="input-con-flecha">
@@ -847,6 +1236,8 @@
                 id="input-correo"
                 name="email"
                 placeholder="Correo electrónico"
+                data-es-placeholder="Correo electrónico"
+                data-en-placeholder="Email address"
                 required
               />
               <button type="submit" class="boton-flecha">
@@ -863,26 +1254,38 @@
               font-weight: 600;
             "
           >
-            ¡Gracias por suscribirte, <span id="nombre-usuario"></span>! ✨
+            <span
+              data-es="¡Gracias por suscribirte,"
+              data-en="Thank you for subscribing,"
+              >¡Gracias por suscribirte,</span
+            >
+            <span id="nombre-usuario"></span>! ✨
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-desarrollado">
+        <p
+          class="footer-desarrollado"
+          data-es="Desarrollado con ❤️ en Ayacucho, Perú"
+          data-en="Developed with ❤️ in Ayacucho, Peru"
+        >
           Desarrollado con <span class="corazon">❤️</span> en Ayacucho,Perú
         </p>
-        <p>© 2026 - Frank Ezcurra. Todos los derechos reservados.</p>
+        <p
+          data-es="© 2026 - Frank Ezcurra. Todos los derechos reservados."
+          data-en="© 2026 - Frank Ezcurra. All rights reserved."
+        >
+          © 2026 - Frank Ezcurra. Todos los derechos reservados.
+        </p>
       </div>
     </footer>
 
     <!-- SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
     <script src="script.js"></script>
 
-    <!-- ELEMENTOS DEL CURSOR Y EL GLOW -->
     <div class="puntero-glow" id="puntero-glow"></div>
   </body>
 </html>

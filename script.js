@@ -451,3 +451,53 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// =========================================
+// 14. SISTEMA DE IDIOMA (ES / EN) PRO
+// =========================================
+const idiomaSwitch = document.getElementById("idioma-switch");
+const opcionesIdioma = document.querySelectorAll(".idioma-opcion");
+
+let idiomaActual = localStorage.getItem("idioma") || "es";
+
+function cambiarIdioma(idioma) {
+  // 1. Actualizar el switch visual
+  if (idiomaSwitch) {
+    if (idioma === "en") {
+      idiomaSwitch.classList.add("en");
+      if (opcionesIdioma[0]) opcionesIdioma[0].classList.remove("activo");
+      if (opcionesIdioma[1]) opcionesIdioma[1].classList.add("activo");
+    } else {
+      idiomaSwitch.classList.remove("en");
+      if (opcionesIdioma[0]) opcionesIdioma[0].classList.add("activo");
+      if (opcionesIdioma[1]) opcionesIdioma[1].classList.remove("activo");
+    }
+  }
+
+  // 2. Cambiar todos los textos con data-es / data-en
+  document.querySelectorAll("[data-es]").forEach((el) => {
+    el.textContent =
+      idioma === "es" ? el.getAttribute("data-es") : el.getAttribute("data-en");
+  });
+
+  // 3. Cambiar los placeholders de los inputs
+  document.querySelectorAll("[data-es-placeholder]").forEach((el) => {
+    el.placeholder =
+      idioma === "es"
+        ? el.getAttribute("data-es-placeholder")
+        : el.getAttribute("data-en-placeholder");
+  });
+
+  // 4. Guardar preferencia
+  localStorage.setItem("idioma", idioma);
+  idiomaActual = idioma;
+}
+
+// Aplicar idioma guardado al cargar
+if (idiomaSwitch) {
+  cambiarIdioma(idiomaActual);
+
+  idiomaSwitch.addEventListener("click", () => {
+    cambiarIdioma(idiomaActual === "es" ? "en" : "es");
+  });
+}
