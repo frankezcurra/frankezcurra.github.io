@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 2. CURSOR PERSONALIZADO (Solo si lo tienes activo)
+  // 2. CURSOR PERSONALIZADO
   // =========================================
   const cursorCirculo = document.querySelector(".cursor-personalizado");
   const cursorPunto = document.querySelector(".cursor-punto");
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // 3. EFECTO MÁQUINA DE ESCRIBIR
+  // 3. EFECTO MÁQUINA DE ESCRIBIR (NOMBRE)
   // =========================================
   const texto = "Frank Ezcurra Bendezu";
   const elemento = document.getElementById("texto-escribir");
@@ -438,17 +438,6 @@ document.addEventListener("DOMContentLoaded", () => {
           ease: "back.out(1.7)",
         });
       });
-
-    // Parallax sutil en la foto de perfil
-    gsap.to(".hero-foto-wrapper", {
-      y: 50,
-      scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
   }
 });
 
@@ -461,7 +450,6 @@ const opcionesIdioma = document.querySelectorAll(".idioma-opcion");
 let idiomaActual = localStorage.getItem("idioma") || "es";
 
 function cambiarIdioma(idioma) {
-  // 1. Actualizar el switch visual
   if (idiomaSwitch) {
     if (idioma === "en") {
       idiomaSwitch.classList.add("en");
@@ -474,13 +462,11 @@ function cambiarIdioma(idioma) {
     }
   }
 
-  // 2. Cambiar todos los textos con data-es / data-en
   document.querySelectorAll("[data-es]").forEach((el) => {
     el.innerHTML =
       idioma === "es" ? el.getAttribute("data-es") : el.getAttribute("data-en");
   });
 
-  // 3. Cambiar los placeholders de los inputs
   document.querySelectorAll("[data-es-placeholder]").forEach((el) => {
     el.placeholder =
       idioma === "es"
@@ -488,15 +474,12 @@ function cambiarIdioma(idioma) {
         : el.getAttribute("data-en-placeholder");
   });
 
-  // 4. Guardar preferencia
   localStorage.setItem("idioma", idioma);
   idiomaActual = idioma;
 }
 
-// Aplicar idioma guardado al cargar
 if (idiomaSwitch) {
   cambiarIdioma(idiomaActual);
-
   idiomaSwitch.addEventListener("click", () => {
     cambiarIdioma(idiomaActual === "es" ? "en" : "es");
   });
@@ -524,33 +507,30 @@ if (rolElemento) {
     const rolActual = roles[rolIndice];
 
     if (!borrando) {
-      // Escribiendo
       rolElemento.textContent = rolActual.substring(0, letraIndice + 1);
       letraIndice++;
 
       if (letraIndice === rolActual.length) {
-        // Terminó de escribir, espera 2 segundos y empieza a borrar
         borrando = true;
         setTimeout(escribirRol, 2000);
       } else {
-        setTimeout(escribirRol, 100); // Velocidad de escritura
+        setTimeout(escribirRol, 100);
       }
     } else {
-      // Borrando
       rolElemento.textContent = rolActual.substring(0, letraIndice - 1);
       letraIndice--;
 
       if (letraIndice === 0) {
         borrando = false;
-        rolIndice = (rolIndice + 1) % roles.length; // Siguiente rol
-        setTimeout(escribirRol, 500); // Pausa antes de escribir el siguiente
+        rolIndice = (rolIndice + 1) % roles.length;
+        setTimeout(escribirRol, 500);
       } else {
-        setTimeout(escribirRol, 50); // Velocidad de borrado (más rápido)
+        setTimeout(escribirRol, 50);
       }
     }
   }
 
-  setTimeout(escribirRol, 2500); // Empieza después de que se escriba tu nombre
+  setTimeout(escribirRol, 2500);
 }
 
 // =========================================
