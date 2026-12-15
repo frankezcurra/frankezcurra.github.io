@@ -2712,3 +2712,95 @@ body.light-mode .boton-cv:hover {
   color: #fff;
   border-color: var(--color-principal);
 }
+
+/* =========================================
+   HERO SOCIALS + BOTÓN CV (ALINEADO IZQUIERDA)
+   ========================================= */
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-top: 25px;
+}
+
+.hero-socials a:not(.boton-cv) {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.03);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #ccc;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-socials a:not(.boton-cv):hover {
+  background-color: rgba(34, 211, 238, 0.1);
+  color: var(--color-principal);
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.2);
+}
+
+.boton-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: rgba(34, 211, 238, 0.1);
+  color: var(--color-principal);
+  border: 1px solid var(--color-principal);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.15);
+}
+
+.boton-cv:hover {
+  background-color: var(--color-principal);
+  color: #121212;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 25px rgba(34, 211, 238, 0.4);
+}
+
+.boton-cv i {
+  font-size: 0.9rem;
+}
+
+/* Rol sin cortes */
+.hero-rol {
+  min-width: 280px;
+  width: fit-content;
+  margin-bottom: 25px;
+}
+
+/* Modo claro */
+body.light-mode .hero-socials a:not(.boton-cv) {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  color: #121212;
+}
+
+body.light-mode .hero-socials a:not(.boton-cv):hover {
+  border-color: var(--color-principal);
+  color: var(--color-principal);
+}
+
+body.light-mode .boton-cv {
+  background-color: rgba(34, 211, 238, 0.1);
+  color: #121212;
+  border-color: #121212;
+}
+
+body.light-mode .boton-cv:hover {
+  background-color: var(--color-principal);
+  color: #fff;
+  border-color: var(--color-principal);
+}
