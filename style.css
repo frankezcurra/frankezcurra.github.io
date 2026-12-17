@@ -3008,3 +3008,83 @@ body.light-mode .cert-nombre {
 body.light-mode .cert-nivel {
   color: #666;
 }
+
+/* =========================================
+   FIX: NAVBAR EN MODO CLARO Y ENLACES ALINEADOS
+   ========================================= */
+
+/* 1. Que los enlaces no se partan en dos líneas */
+.nav-links a {
+  white-space: nowrap;
+}
+
+/* 2. Ajustar el gap y tamaño para que quepan todos */
+.nav-links {
+  gap: 20px !important; /* Reducimos el espacio entre enlaces */
+}
+
+.nav-links a {
+  font-size: 0.85rem !important; /* Un poco más pequeño para que quepan */
+}
+
+/* 3. Navbar en modo claro: fondo blanco, borde sutil */
+body.light-mode .navbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode .navbar.navbar-scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 4. Ajustar el logo y botones en modo claro */
+body.light-mode .logo {
+  color: #121212 !important;
+}
+
+body.light-mode .nav-links a {
+  color: #121212 !important;
+}
+
+body.light-mode .nav-links a:hover,
+body.light-mode .nav-links a.activo {
+  color: var(--color-principal) !important;
+}
+
+/* 5. Botones del navbar en modo claro */
+body.light-mode .boton-tema {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  color: #121212 !important;
+}
+
+body.light-mode .boton-tema:hover {
+  border-color: var(--color-principal) !important;
+  color: var(--color-principal) !important;
+}
+
+/* 6. Interruptor de idioma en modo claro */
+body.light-mode .idioma-switch {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .idioma-opcion {
+  color: #555 !important;
+}
+
+body.light-mode .idioma-opcion.activo {
+  color: #121212 !important;
+}
+
+/* 7. Responsive: en tablets, reducir aún más el gap */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 15px !important;
+  }
+  .nav-links a {
+    font-size: 0.8rem !important;
+  }
+}
