@@ -3349,3 +3349,64 @@ body.light-mode .cert-link {
     font-size: 2rem;
   }
 }
+
+/* =========================================
+   FIX: CERTIFICACIONES - COLORES Y CENTRADO
+   ========================================= */
+
+/* 1. Centrar las tarjetas para que no quede una huérfana */
+.certificaciones-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 25px !important;
+}
+
+/* 2. Badge de categoría (MongoDB, Cisco, etc.) - más sutil */
+.cert-badge {
+  background-color: rgba(34, 211, 238, 0.08) !important;
+  color: #94a3b8 !important; /* Un gris azulado más suave */
+  border: 1px solid rgba(34, 211, 238, 0.2) !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* 3. Enlace "Ver credencial" - diferente del badge */
+.cert-link {
+  color: var(--color-principal) !important;
+  font-weight: 600 !important;
+}
+
+.cert-link:hover {
+  color: #ffffff !important; /* Al pasar el mouse, se vuelve blanco puro */
+}
+
+/* 4. Asegurar que las tarjetas tengan un ancho fijo para que se vean bien en la fila */
+.cert-card {
+  width: 100%;
+  max-width: 320px; /* Ancho máximo para que no se estiren demasiado */
+  flex: 0 1 320px; /* Base de 320px, permite crecer/decrecer */
+}
+
+/* 5. Modo claro */
+body.light-mode .cert-badge {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #555 !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .cert-link {
+  color: var(--color-principal) !important;
+}
+
+body.light-mode .cert-link:hover {
+  color: #121212 !important;
+}
+
+/* 6. Responsive: en móviles, las tarjetas ocupan todo el ancho */
+@media (max-width: 768px) {
+  .cert-card {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+  }
+}
