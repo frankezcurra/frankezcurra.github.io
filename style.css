@@ -3687,3 +3687,25 @@ body.light-mode .hero-nombre {
     min-width: 260px !important;
   }
 }
+
+/* =========================================
+   FIX: PUNTO VERDE DE DISPONIBLE
+   ========================================= */
+.hero-disponible {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.punto-verde {
+  width: 8px !important;
+  height: 8px !important;
+  background-color: #22c55e !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 10px #22c55e !important;
+  animation: pulsoVerde 2s ease-in-out infinite !important;
+  display: inline-block !important;
+  flex-shrink: 0;
+}
