@@ -3598,3 +3598,92 @@ body.light-mode .hero-nombre {
   -webkit-text-fill-color: transparent !important;
   filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.4)) !important;
 }
+
+/* =========================================
+   FIX: FOTO CIRCULAR MÁS GRANDE Y MEJOR UBICADA
+   ========================================= */
+
+/* 1. Agrandar el contenedor de la foto */
+.hero-foto-wrapper {
+  width: 420px !important;
+  height: 420px !important;
+  max-width: 420px !important;
+}
+
+/* 2. Centrar verticalmente la foto respecto al texto */
+.hero-container {
+  align-items: center !important;
+}
+
+/* 3. Ajustar el bloque de la foto para que quede más equilibrado */
+.hero-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* 4. Responsive: en tablets y móviles, reducir un poco */
+@media (max-width: 1100px) {
+  .hero-foto-wrapper {
+    width: 360px !important;
+    height: 360px !important;
+    max-width: 360px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-foto-wrapper {
+    width: 280px !important;
+    height: 280px !important;
+    max-width: 280px !important;
+  }
+}
+
+/* =========================================
+   FIX: FOTO CIRCULAR PERFECTA Y TAMAÑO IDEAL
+   ========================================= */
+
+.hero-foto-wrapper {
+  width: 380px !important;
+  height: 380px !important;
+  max-width: 380px !important;
+  min-width: 380px !important; /* Para que no se encoja por el flex */
+  aspect-ratio: 1 / 1 !important; /* Forza a que sea cuadrado (y por ende, círculo) */
+  border-radius: 50% !important;
+  overflow: hidden;
+  border: 4px solid var(--color-principal) !important;
+  box-shadow:
+    0 0 30px rgba(34, 211, 238, 0.3),
+    inset 0 0 20px rgba(34, 211, 238, 0.1) !important;
+  transition: all 0.5s ease;
+  position: relative;
+  display: block; /* Asegura que no se comporte como inline */
+}
+
+.hero-foto-wrapper img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* Responsive: en pantallas más pequeñas */
+@media (max-width: 1100px) {
+  .hero-foto-wrapper {
+    width: 320px !important;
+    height: 320px !important;
+    max-width: 320px !important;
+    min-width: 320px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-foto-wrapper {
+    width: 260px !important;
+    height: 260px !important;
+    max-width: 260px !important;
+    min-width: 260px !important;
+  }
+}
