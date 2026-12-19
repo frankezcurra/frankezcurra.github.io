@@ -3709,3 +3709,47 @@ body.light-mode .hero-nombre {
   display: inline-block !important;
   flex-shrink: 0;
 }
+
+/* =========================================
+   FIX: PUNTO VERDE Y BADGE DISPONIBLE (POSICIÓN FORZADA)
+   ========================================= */
+
+/* Contenedor de la foto: posición relativa para contener el badge */
+.hero-foto {
+  position: relative !important;
+}
+
+/* Badge "Disponible" posicionado debajo de la foto */
+.hero-foto-info {
+  position: relative;
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  z-index: 10;
+}
+
+.hero-disponible {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(34, 197, 94, 0.1);
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22c55e !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+}
+
+.punto-verde {
+  width: 10px !important;
+  height: 10px !important;
+  background-color: #22c55e !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 12px #22c55e !important;
+  animation: pulsoVerde 2s ease-in-out infinite !important;
+  display: inline-block !important;
+  flex-shrink: 0;
+}
