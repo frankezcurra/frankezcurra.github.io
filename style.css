@@ -3753,3 +3753,32 @@ body.light-mode .hero-nombre {
   display: inline-block !important;
   flex-shrink: 0;
 }
+/* =========================================
+   FIX: NOMBRE LIMPIO EN MODO CLARO
+   ========================================= */
+body.light-mode .hero-nombre {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #121212 !important; /* Texto negro sólido */
+  color: #121212 !important;
+  filter: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* Y el cursor de la máquina de escribir también debe verse limpio */
+body.light-mode .cursor {
+  color: #121212 !important;
+  -webkit-text-fill-color: #121212 !important;
+  background: none !important;
+  filter: none !important;
+}
+
+/* Asegurar que el h1 no herede el brillo en modo claro */
+body.light-mode .hero-nombre span {
+  color: #121212 !important;
+  -webkit-text-fill-color: #121212 !important;
+}
