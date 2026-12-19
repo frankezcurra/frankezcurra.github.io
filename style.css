@@ -3981,3 +3981,42 @@ body.light-mode .texto-ubicacion {
     align-self: center !important;
   }
 }
+
+/* =========================================
+   AIRE EN EL HERO (ESPACIADO ELEGANTE)
+   ========================================= */
+
+/* 1. Espacio entre el chip de ubicación y "HOLA, SOY" */
+.hero-ubicacion {
+  margin-bottom: 22px !important;
+}
+
+/* 2. Espacio entre "HOLA, SOY" y el nombre */
+.hero-etiqueta {
+  margin-bottom: 12px !important;
+}
+
+/* 3. Espacio entre el nombre y el rol */
+.hero-nombre {
+  margin-bottom: 20px !important;
+}
+
+/* 4. Espacio entre el rol y la descripción */
+.hero-rol {
+  margin-bottom: 30px !important;
+}
+
+/* 5. Espacio entre la descripción y los iconos sociales */
+.hero-descripcion {
+  margin-bottom: 35px !important;
+}
+
+/* 6. Espacio entre los iconos sociales y el botón CV */
+.hero-socials {
+  gap: 12px !important;
+}
+
+/* 7. Un poco más de espacio arriba del bloque completo */
+.hero-texto {
+  padding-top: 10px !important;
+}
