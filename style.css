@@ -3782,3 +3782,10 @@ body.light-mode .hero-nombre span {
   color: #121212 !important;
   -webkit-text-fill-color: #121212 !important;
 }
+
+/* =========================================
+   BADGE DE UBICACIÓN ELIMINADO
+   ========================================= */
+.badge-ubicacion {
+  display: none !important;
+}
