@@ -3938,3 +3938,46 @@ body.light-mode .texto-ubicacion {
     text-align: center;
   }
 }
+
+/* =========================================
+   FIX: ALINEACIÓN DEL CHIP DE UBICACIÓN
+   ========================================= */
+
+/* 1. El contenedor de texto debe alinear todo a la izquierda */
+.hero-texto {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* 2. El chip de ubicación no debe tener márgenes laterales */
+.hero-ubicacion {
+  margin-left: 0 !important;
+  padding-left: 14px !important; /* Solo el padding interno del chip */
+  align-self: flex-start !important; /* Asegura que se alinee al inicio */
+}
+
+/* 3. Asegurar que "HOLA, SOY" y el nombre también estén alineados */
+.hero-etiqueta,
+.hero-nombre,
+.hero-rol,
+.hero-descripcion,
+.hero-socials {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  align-self: flex-start !important;
+}
+
+/* 4. En móviles, centrar todo */
+@media (max-width: 900px) {
+  .hero-texto {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .hero-ubicacion {
+    align-self: center !important;
+  }
+}
