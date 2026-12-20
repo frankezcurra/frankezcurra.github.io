@@ -4020,3 +4020,67 @@ body.light-mode .texto-ubicacion {
 .hero-texto {
   padding-top: 10px !important;
 }
+
+/* =========================================
+   NOMBRE: DEGRADADO BLANCO/CIAN (MODO OSCURO)
+   ========================================= */
+.hero-nombre {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 45%,
+    #22d3ee 45%,
+    #22d3ee 100%
+  ) !important;
+  background-size: 100% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.6))
+    drop-shadow(0 0 20px rgba(34, 211, 238, 0.3)) !important;
+  animation: pulsoNeon 3s ease-in-out infinite alternate !important;
+}
+
+@keyframes pulsoNeon {
+  0% {
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.4))
+      drop-shadow(0 0 15px rgba(34, 211, 238, 0.2));
+  }
+  100% {
+    filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.8))
+      drop-shadow(0 0 30px rgba(34, 211, 238, 0.5));
+  }
+}
+
+/* Cursor en modo oscuro */
+.cursor {
+  color: var(--color-principal) !important;
+  -webkit-text-fill-color: var(--color-principal) !important;
+}
+
+/* =========================================
+   NOMBRE: DEGRADADO NEGRO/CIAN (MODO CLARO)
+   ========================================= */
+body.light-mode .hero-nombre {
+  background: linear-gradient(
+    180deg,
+    #121212 0%,
+    #121212 45%,
+    #0891b2 45%,
+    #0891b2 100%
+  ) !important;
+  background-size: 100% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* Cursor en modo claro */
+body.light-mode .cursor {
+  color: #121212 !important;
+  -webkit-text-fill-color: #121212 !important;
+}
