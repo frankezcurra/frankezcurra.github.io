@@ -339,24 +339,19 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-
   // =========================================
   // 11. EFECTO MOUSE GLOW
   // =========================================
   const punteroGlow = document.getElementById("puntero-glow");
   if (punteroGlow) {
-    document.addEventListener("mouseenter", () => {
-      punteroGlow.style.opacity = "1";
-    });
-    document.addEventListener("mouseleave", () => {
-      punteroGlow.style.opacity = "0";
-    });
     document.addEventListener("mousemove", (e) => {
       window.requestAnimationFrame(() => {
         punteroGlow.style.left = e.clientX + "px";
         punteroGlow.style.top = e.clientY + "px";
       });
     });
+    // Forzar visibilidad desde el inicio
+    punteroGlow.style.opacity = "1";
   }
 
   // =========================================
