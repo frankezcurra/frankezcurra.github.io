@@ -339,8 +339,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
   // =========================================
-  // 11. EFECTO MOUSE GLOW
+  // 11. EFECTO MOUSE GLOW (FORZADO)
   // =========================================
   const punteroGlow = document.getElementById("puntero-glow");
   if (punteroGlow) {
@@ -352,6 +353,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     // Forzar visibilidad desde el inicio
     punteroGlow.style.opacity = "1";
+    punteroGlow.style.display = "block";
+    punteroGlow.style.visibility = "visible";
   }
 
   // =========================================
@@ -547,4 +550,16 @@ if (botonVolverArriba) {
       behavior: "smooth",
     });
   });
+}
+// =========================================
+// SPOTLIGHT QUE SIGUE AL MOUSE (FORZADO)
+// =========================================
+const spotlight = document.getElementById("puntero-glow");
+if (spotlight) {
+  document.addEventListener("mousemove", (e) => {
+    spotlight.style.left = e.clientX + "px";
+    spotlight.style.top = e.clientY + "px";
+  });
+  // Forzar visibilidad
+  spotlight.style.opacity = "1";
 }
