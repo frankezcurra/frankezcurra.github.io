@@ -4084,3 +4084,65 @@ body.light-mode .cursor {
   color: #121212 !important;
   -webkit-text-fill-color: #121212 !important;
 }
+
+/* =========================================
+   NAVBAR MINIMALISTA (ESTILO ELIÁN KENT)
+   ========================================= */
+
+/* 1. Fondo negro puro, sin blur ni borde */
+.navbar {
+  background: rgba(10, 10, 10, 0.95) !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  padding: 18px 50px !important;
+}
+
+/* 2. Enlaces en mayúsculas, con más espaciado */
+.nav-links a {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  color: #aaa !important;
+}
+
+.nav-links a:hover,
+.nav-links a.activo {
+  color: var(--color-principal) !important;
+}
+
+/* 3. Logo más fino y elegante */
+.logo {
+  font-size: 1.3rem !important;
+  letter-spacing: -0.5px !important;
+  font-weight: 700 !important;
+}
+
+/* 4. Botones de la derecha más pequeños y sutiles */
+.boton-tema {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 0.85rem !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 5. Interruptor de idioma más compacto */
+.idioma-switch {
+  height: 36px !important;
+  width: 74px !important;
+}
+
+/* 6. Modo claro */
+body.light-mode .navbar {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode .nav-links a {
+  color: #666 !important;
+}
+
+body.light-mode .nav-links a:hover,
+body.light-mode .nav-links a.activo {
+  color: var(--color-principal) !important;
+}
