@@ -4282,3 +4282,36 @@ body.light-mode .hero {
     padding-top: 100px !important;
   }
 }
+
+/* =========================================
+   FIX: ACERCAR ENLACES A LOS BOTONES
+   ========================================= */
+
+/* 1. Reducir el gap del navbar */
+.navbar {
+  gap: 10px !important; /* Antes era 20px, ahora 10px */
+}
+
+/* 2. Asegurar que los enlaces y los botones estén más cerca */
+.nav-links {
+  gap: 20px !important; /* Reducimos el espacio entre enlaces */
+}
+
+/* 3. Los botones se acercan más al bloque de enlaces */
+.nav-botones {
+  margin-left: 0 !important; /* Quitamos cualquier margen extra */
+  gap: 8px !important; /* Reducimos el espacio entre botones */
+}
+
+/* 4. Si el bloque de enlaces tiene un margin auto, quitarlo para que no empuje */
+.nav-links {
+  margin: 0 auto !important; /* Esto lo centra, pero si quieres que se acerque más a los botones, lo ajustamos */
+}
+
+/* 5. Alternativa: si quieres que los enlaces estén más a la derecha (cerca de los botones), cambiar el margin auto por margin-left */
+@media (min-width: 1101px) {
+  .nav-links {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+  }
+}
