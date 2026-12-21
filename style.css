@@ -4193,3 +4193,50 @@ body.light-mode .nav-links a.activo {
     gap: 15px !important;
   }
 }
+
+/* =========================================
+   NAVBAR DEFINITIVO: 3 BLOQUES SEPARADOS
+   ========================================= */
+
+.navbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 18px 50px !important;
+  gap: 20px !important;
+  position: relative !important;
+}
+
+/* Logo a la izquierda */
+.logo {
+  flex-shrink: 0;
+}
+
+/* Enlaces centrados */
+.nav-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 25px !important;
+  list-style: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  position: static !important;
+  transform: none !important;
+}
+
+/* Botones a la derecha */
+.nav-botones {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0;
+  margin-left: 0 !important;
+}
+
+/* Responsive: en móviles, ocultar enlaces y mostrar menú hamburguesa */
+@media (max-width: 1100px) {
+  .nav-links {
+    display: none !important; /* Se oculta en móvil, se maneja con menú hamburguesa */
+  }
+}
