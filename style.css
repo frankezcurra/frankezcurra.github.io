@@ -4240,3 +4240,45 @@ body.light-mode .nav-links a.activo {
     display: none !important; /* Se oculta en móvil, se maneja con menú hamburguesa */
   }
 }
+
+/* =========================================
+   FIX: SUBIR EL CONTENIDO DEL HERO MÁS CERCA DEL NAVBAR
+   ========================================= */
+
+/* 1. Reducir el padding superior del Hero */
+.hero {
+  padding-top: 80px !important; /* Antes era 150px, ahora 80px */
+  padding-bottom: 40px !important;
+  min-height: 90vh !important; /* Reducimos un poco la altura para que no sea tan gigante */
+}
+
+/* 2. Alinear el contenido del Hero al inicio (arriba) en lugar de centrado */
+.hero-container {
+  align-items: start !important;
+  padding-top: 0 !important;
+}
+
+/* 3. Asegurar que el bloque de texto y la foto empiecen desde arriba */
+.hero-texto,
+.hero-foto {
+  align-self: start !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* 4. Ajustar el espacio entre el chip y "HOLA, SOY" para que no quede muy pegado */
+.hero-ubicacion {
+  margin-bottom: 15px !important;
+}
+
+/* 5. En modo claro, lo mismo */
+body.light-mode .hero {
+  padding-top: 80px !important;
+}
+
+/* 6. Responsive: en móviles, mantener un padding razonable */
+@media (max-width: 900px) {
+  .hero {
+    padding-top: 100px !important;
+  }
+}
