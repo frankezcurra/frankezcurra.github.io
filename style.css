@@ -3024,3 +3024,14 @@ body.light-mode #proyectos > * {
   margin-left: auto !important;
   margin-right: auto !important;
 }
+
+/* =========================================
+   GITLAB: HOVER CON BRILLO CIAN (IGUAL A LOS DEMÁS)
+   ========================================= */
+.hero-socials a[title="GitLab"]:hover {
+  color: var(--color-principal) !important;
+  background-color: rgba(34, 211, 238, 0.15) !important;
+  border-color: rgba(34, 211, 238, 0.5) !important;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.3) !important;
+}
