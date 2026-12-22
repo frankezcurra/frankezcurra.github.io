@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================
-  // 1. PRELOADER
+  // 1. PRELOADER (SINCRONIZADO CON UNICORN STUDIO)
   // =========================================
   const preloader = document.getElementById("preloader");
   const contador = document.getElementById("preloader-contador");
@@ -17,7 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let progreso = 0;
     let indiceTexto = 0;
+    let escenaLista = false;
+    let preloaderCerrado = false;
 
+    // Textos dinámicos
     const intervalTexto = setInterval(() => {
       indiceTexto++;
       if (indiceTexto >= textosCarga.length) {
@@ -27,53 +30,75 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, 800);
 
+    // Función para cerrar el preloader
+    function cerrarPreloader() {
+      if (preloaderCerrado) return;
+      preloaderCerrado = true;
+
+      clearInterval(intervalo);
+      clearInterval(intervalTexto);
+      contador.textContent = 100;
+
+      setTimeout(() => {
+        preloader.classList.add("oculto");
+        setTimeout(() => {
+          preloader.style.display = "none";
+        }, 1000);
+      }, 400);
+    }
+
+    // Contador que sube más lento si la escena no está lista
     const intervalo = setInterval(() => {
-      progreso += Math.floor(Math.random() * 8) + 2;
+      if (escenaLista) {
+        // Si la escena está lista, sube rápido
+        progreso += Math.floor(Math.random() * 8) + 2;
+      } else {
+        // Si no, sube lento (para dar tiempo a que cargue)
+        progreso += 1;
+      }
 
       if (progreso >= 100) {
         progreso = 100;
-        contador.textContent = progreso;
-        clearInterval(intervalo);
-        clearInterval(intervalTexto);
+        contador.textContent = 100;
 
-        setTimeout(() => {
-          preloader.classList.add("oculto");
-          setTimeout(() => {
-            preloader.style.display = "none";
-          }, 1000);
-        }, 400);
+        if (escenaLista) {
+          cerrarPreloader();
+        }
       } else {
         contador.textContent = progreso;
       }
     }, 40);
-  }
 
-  // Generar los puntos del Whirlpool Loader
-  const whirlpoolGrupo = document.querySelector(".whirlpool-grupo");
-  if (whirlpoolGrupo) {
-    const segments = 60;
-    const rotations = 6;
+    // Inicializar Unicorn Studio y esperar a que esté listo
+    if (typeof UnicornStudio !== "undefined") {
+      UnicornStudio.init()
+        .then(() => {
+          escenaLista = true;
+          // Añadir clase "ready" al bloom para fade-in
+          const bloom = document.querySelector(".preloader-bloom");
+          if (bloom) bloom.classList.add("ready");
 
-    for (let i = 0; i < segments; i++) {
-      const angle = (i / segments) * Math.PI * 2 * rotations;
-      const radius = 5 + (90 * i) / segments;
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius;
-      const r = 2 + (i / segments) * 3;
-
-      const circle = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "circle",
-      );
-      circle.setAttribute("cx", String(x));
-      circle.setAttribute("cy", String(y));
-      circle.setAttribute("r", String(r));
-      circle.style.animationDelay = ((i / segments) * 2).toFixed(2) + "s";
-
-      whirlpoolGrupo.appendChild(circle);
+          // Si el contador ya llegó a 100, cerrar
+          if (progreso >= 100) {
+            cerrarPreloader();
+          }
+        })
+        .catch(() => {
+          escenaLista = true;
+          if (progreso >= 100) cerrarPreloader();
+        });
+    } else {
+      // Si no hay Unicorn Studio, cerrar de todas formas
+      escenaLista = true;
     }
-  }
 
+    // Timeout de seguridad: cerrar a los 5 segundos máximo
+    setTimeout(() => {
+      if (!preloaderCerrado) {
+        cerrarPreloader();
+      }
+    }, 5000);
+  }
   // =========================================
   // 2. CURSOR PERSONALIZADO
   // =========================================
@@ -583,3 +608,12 @@ if (spotlight) {
   // Forzar visibilidad
   spotlight.style.opacity = "1";
 }
+
+// =========================================
+// UNICORN STUDIO (FONDO DEL PRELOADER)
+// =========================================
+window.addEventListener("load", () => {
+  if (typeof UnicornStudio !== "undefined") {
+    UnicornStudio.init();
+  }
+});

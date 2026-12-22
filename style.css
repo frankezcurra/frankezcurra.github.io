@@ -3076,3 +3076,53 @@ body.light-mode #proyectos > * {
 body.light-mode .whirlpool-loader {
   filter: drop-shadow(0 0 10px rgba(8, 145, 178, 0.5));
 }
+
+/* =========================================
+   PRELOADER: FONDO BLOOM (UNICORN STUDIO)
+   ========================================= */
+.preloader-bloom {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(640px, 120vw, 1700px);
+  aspect-ratio: 1 / 1;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  filter: blur(2px);
+  will-change: transform, opacity;
+  contain: layout style paint;
+}
+
+.preloader-bloom canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  mask-image: radial-gradient(circle, #000 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 80%);
+}
+
+.preloader-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-bloom {
+    filter: none;
+    opacity: 0.65;
+  }
+}
+/* =========================================
+   PRELOADER: FADE-IN DEL BLOOM
+   ========================================= */
+.preloader-bloom {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.preloader-bloom.ready {
+  opacity: 0.9;
+}

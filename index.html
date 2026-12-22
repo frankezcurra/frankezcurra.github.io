@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es">
+  
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,38 +19,32 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    
+    <!-- Unicorn Studio (escena 3D/WebGL) -->
+    <script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.6.1/dist/unicornStudio.umd.js"></script>
+    
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-        <!-- 1. PRELOADER CINEMATOGRÁFICO -->
+           <!-- 1. PRELOADER CINEMATOGRÁFICO -->
     <div id="preloader" class="preloader">
+      <!-- Escena de fondo (Unicorn Studio) -->
+      <div class="preloader-bloom" data-us-project="9tVO0xGS8DIar1DF4Sqc"></div>
+
       <div class="luz-fondo luz-cian"></div>
       <div class="luz-fondo luz-oscura"></div>
       <div class="preloader-contenido">
         <h1 class="preloader-logo">frankezcurra<span>.dev</span></h1>
         <div class="preloader-info">
-          <div
-            class="preloader-texto-dinamico"
-            id="preloader-texto"
-            data-es="Iniciando sistemas..."
-            data-en="Starting systems..."
-          >
+          <div class="preloader-texto-dinamico" id="preloader-texto" data-es="Iniciando sistemas..." data-en="Starting systems...">
             Iniciando sistemas...
           </div>
           <div class="preloader-contador-contenedor">
             <span id="preloader-contador">0</span><span>%</span>
           </div>
         </div>
-        <!-- WHIRLPOOL LOADER (espiral de puntos girando) -->
-        <svg class="whirlpool-loader" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid meet">
-          <g class="whirlpool-grupo">
-            <!-- Los puntos se generan con JavaScript -->
-          </g>
-        </svg>
       </div>
     </div>
-
     <!-- 2. BARRA DE NAVEGACIÓN -->
          <nav class="navbar">
       <div class="logo">frankezcurra<span>.dev</span></div>
@@ -1317,12 +1312,20 @@
       </div>
     </footer>
 
-    <!-- SCRIPTS -->
+       <!-- SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
 
-    
+    <!-- Inicializar Unicorn Studio -->
+    <script>
+      window.addEventListener("load", () => {
+        if (typeof UnicornStudio !== "undefined") {
+          UnicornStudio.init();
+        }
+      });
+    </script>
+
     <div class="puntero-glow" id="puntero-glow"></div>
 
   </body>
