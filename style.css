@@ -3126,3 +3126,227 @@ body.light-mode .whirlpool-loader {
 .preloader-bloom.ready {
   opacity: 0.9;
 }
+
+/* =========================================
+   NUEVA PALETA: ADAPTADA A LA BURBUJA AZUL/VIOLETA
+   ========================================= */
+:root {
+  --color-principal: #a78bfa; /* Violeta luminoso (burbuja) */
+  --color-principal-alt: #22d3ee; /* Cian como acento */
+  --color-fondo: #0a0f1c; /* Fondo azul muy oscuro */
+  --color-fondo-alt: #111827; /* Fondo alternativo */
+  --color-texto: #ffffff;
+  --color-texto-secundario: #888;
+  --color-cursor: #ffffff;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* El nombre con degradado blanco → violeta → cian */
+.hero-nombre {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 40%,
+    #a78bfa 40%,
+    #22d3ee 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.6))
+    drop-shadow(0 0 25px rgba(34, 211, 238, 0.3)) !important;
+}
+
+/* En modo claro, mantenemos el nombre legible */
+body.light-mode .hero-nombre {
+  background: linear-gradient(
+    180deg,
+    #121212 0%,
+    #121212 40%,
+    #7c3aed 40%,
+    #0891b2 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+}
+
+/* Acentos clave que cambian a violeta */
+.hero-etiqueta,
+.seccion-etiqueta,
+.hero-rol i,
+.hero-ubicacion .punto-ubicacion,
+.timeline-empresa,
+.cert-link,
+.project-links a:hover,
+.nav-links a:hover,
+.nav-links a.activo,
+.boton-cv {
+  color: var(--color-principal) !important;
+}
+
+/* Botones y bordes con el nuevo color */
+.boton-cv {
+  border-color: var(--color-principal) !important;
+  background-color: rgba(167, 139, 250, 0.1) !important;
+  color: var(--color-principal) !important;
+}
+.boton-cv:hover {
+  background-color: var(--color-principal) !important;
+  color: #0a0f1c !important;
+}
+
+/* Tarjetas con borde violeta al hover */
+.cert-card:hover,
+.formacion-card:hover,
+.curso-card:hover,
+.especialidad-card:hover,
+.tarjeta:hover .tarjeta-imagen {
+  border-color: var(--color-principal) !important;
+  box-shadow: 0 10px 30px rgba(167, 139, 250, 0.2) !important;
+}
+
+/* El punto verde de disponible se mantiene (es de estado) */
+.punto-verde {
+  background-color: #22c55e !important;
+  box-shadow: 0 0 10px #22c55e !important;
+}
+
+/* El spotlight del cursor también se tiñe de violeta/cian */
+.puntero-glow {
+  background: radial-gradient(
+    circle,
+    rgba(167, 139, 250, 0.35) 0%,
+    rgba(34, 211, 238, 0.12) 35%,
+    rgba(34, 211, 238, 0) 70%
+  ) !important;
+}
+
+/* Las partículas del canvas (si son cian, las dejamos, ya combinan) */
+/* =========================================
+   PROPUESTA 1: CIAN ELÉCTRICO (PALETA DEFINITIVA)
+   ========================================= */
+:root {
+  --color-principal: #22d3ee;
+  --color-fondo: #0a0b10;
+  --color-fondo-alt: #12141c;
+  --color-texto: #e6e8ee;
+  --color-texto-secundario: #9ba3b4;
+  --color-cursor: #ffffff;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* --- Nombre con degradado blanco → cian --- */
+.hero-nombre {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 45%,
+    #22d3ee 45%,
+    #22d3ee 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5))
+    drop-shadow(0 0 25px rgba(34, 211, 238, 0.2)) !important;
+}
+
+body.light-mode .hero-nombre {
+  background: linear-gradient(
+    180deg,
+    #121212 0%,
+    #121212 45%,
+    #0891b2 45%,
+    #0891b2 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+}
+
+/* --- Acentos en cian --- */
+.hero-etiqueta,
+.seccion-etiqueta,
+.timeline-empresa,
+.cert-link,
+.nav-links a:hover,
+.nav-links a.activo,
+.hero-rol i {
+  color: var(--color-principal) !important;
+}
+
+/* --- Tarjetas con el nuevo fondo alt --- */
+.cert-card,
+.formacion-card,
+.curso-card,
+.especialidad-card {
+  background: var(--color-fondo-alt) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.cert-card:hover,
+.formacion-card:hover,
+.curso-card:hover,
+.especialidad-card:hover {
+  border-color: rgba(34, 211, 238, 0.4) !important;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.15) !important;
+}
+
+/* --- Botón CV y enlaces --- */
+.boton-cv {
+  background-color: rgba(34, 211, 238, 0.1) !important;
+  border-color: var(--color-principal) !important;
+  color: var(--color-principal) !important;
+}
+.boton-cv:hover {
+  background-color: var(--color-principal) !important;
+  color: #0a0b10 !important;
+}
+
+/* --- Spotlight del cursor en cian --- */
+.puntero-glow {
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.35) 0%,
+    rgba(34, 211, 238, 0.12) 35%,
+    rgba(34, 211, 238, 0) 70%
+  ) !important;
+}
+
+/* --- Partículas en cian --- */
+#canvas-particulas,
+#canvas-footer {
+  filter: hue-rotate(0deg) !important; /* Se mantienen en cian */
+}
+
+/* --- El punto verde de disponible se mantiene (estado) --- */
+.punto-verde {
+  background-color: #22c55e !important;
+  box-shadow: 0 0 10px #22c55e !important;
+}
+
+/* --- Modo claro: adaptar fondos --- */
+body.light-mode {
+  --color-fondo: #f5f5f7;
+  --color-fondo-alt: #ffffff;
+  --color-texto: #121212;
+  --color-texto-secundario: #555;
+}
+body.light-mode .cert-card,
+body.light-mode .formacion-card,
+body.light-mode .curso-card,
+body.light-mode .especialidad-card {
+  background: #ffffff !important;
+  border-color: #e5e5e5 !important;
+}
