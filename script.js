@@ -48,6 +48,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 40);
   }
 
+  // Generar los puntos del Whirlpool Loader
+  const whirlpoolGrupo = document.querySelector(".whirlpool-grupo");
+  if (whirlpoolGrupo) {
+    const segments = 60;
+    const rotations = 6;
+
+    for (let i = 0; i < segments; i++) {
+      const angle = (i / segments) * Math.PI * 2 * rotations;
+      const radius = 5 + (90 * i) / segments;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      const r = 2 + (i / segments) * 3;
+
+      const circle = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "circle",
+      );
+      circle.setAttribute("cx", String(x));
+      circle.setAttribute("cy", String(y));
+      circle.setAttribute("r", String(r));
+      circle.style.animationDelay = ((i / segments) * 2).toFixed(2) + "s";
+
+      whirlpoolGrupo.appendChild(circle);
+    }
+  }
+
   // =========================================
   // 2. CURSOR PERSONALIZADO
   // =========================================

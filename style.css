@@ -3035,3 +3035,44 @@ body.light-mode #proyectos > * {
   transform: translateY(-5px) scale(1.1);
   box-shadow: 0 5px 15px rgba(34, 211, 238, 0.3) !important;
 }
+
+/* =========================================
+   WHIRLPOOL LOADER (PRELOADER)
+   ========================================= */
+.whirlpool-loader {
+  width: 200px;
+  height: 200px;
+  margin-top: 20px;
+  animation: girarWhirlpool 20s linear infinite;
+}
+
+.whirlpool-grupo circle {
+  fill: var(--color-principal);
+  opacity: 0;
+  animation: aparecerPunto 2s ease-in-out infinite alternate;
+}
+
+@keyframes girarWhirlpool {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aparecerPunto {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Modo claro */
+body.light-mode .whirlpool-loader {
+  filter: drop-shadow(0 0 10px rgba(8, 145, 178, 0.5));
+}
