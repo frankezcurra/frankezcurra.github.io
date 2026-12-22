@@ -555,9 +555,9 @@ if (rolElemento) {
 
       if (letraIndice === rolActual.length) {
         borrando = true;
-        setTimeout(escribirRol, 2000);
+        setTimeout(escribirRol, 1500); // Pausa más corta al terminar (antes 2000ms)
       } else {
-        setTimeout(escribirRol, 100);
+        setTimeout(escribirRol, 60); // Escribe más rápido (antes 100ms)
       }
     } else {
       rolElemento.textContent = rolActual.substring(0, letraIndice - 1);
@@ -566,16 +566,15 @@ if (rolElemento) {
       if (letraIndice === 0) {
         borrando = false;
         rolIndice = (rolIndice + 1) % roles.length;
-        setTimeout(escribirRol, 500);
+        setTimeout(escribirRol, 300); // Pausa más corta antes del siguiente (antes 500ms)
       } else {
-        setTimeout(escribirRol, 50);
+        setTimeout(escribirRol, 30); // Borra más rápido (antes 50ms)
       }
     }
   }
 
-  setTimeout(escribirRol, 2500);
+  setTimeout(escribirRol, 1500); // Empieza antes (antes 2500ms)
 }
-
 // =========================================
 // 16. BOTÓN VOLVER ARRIBA
 // =========================================
