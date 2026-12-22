@@ -3283,3 +3283,17 @@ body.light-mode .especialidad-card {
   font-size: 3rem !important; /* Antes 3.5rem */
   text-shadow: 0 0 15px rgba(34, 211, 238, 0.5) !important;
 }
+/* =========================================
+   SPOTLIGHT MÁS PEQUEÑO Y CONCENTRADO
+   ========================================= */
+.puntero-glow {
+  width: 180px !important; /* Antes 450px-600px */
+  height: 180px !important;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.35) 0%,
+    rgba(34, 211, 238, 0.1) 40%,
+    rgba(34, 211, 238, 0) 70%
+  ) !important;
+  opacity: 2 !important;
+}
