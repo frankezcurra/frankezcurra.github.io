@@ -26,15 +26,16 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-           <!-- 1. PRELOADER CINEMATOGRÁFICO -->
+    <!-- 1. PRELOADER CINEMATOGRÁFICO -->
     <div id="preloader" class="preloader">
-      <!-- Escena de fondo (Unicorn Studio) -->
       <div class="preloader-bloom" data-us-project="9tVO0xGS8DIar1DF4Sqc"></div>
-
       <div class="luz-fondo luz-cian"></div>
       <div class="luz-fondo luz-oscura"></div>
       <div class="preloader-contenido">
-        <h1 class="preloader-logo">frankezcurra<span>.dev</span></h1>
+        
+        <!-- NUEVO: Logo como imagen -->
+        <img src="logo.png" alt="frankezcurra.dev" class="preloader-logo-img" />
+
         <div class="preloader-info">
           <div class="preloader-texto-dinamico" id="preloader-texto" data-es="Iniciando sistemas..." data-en="Starting systems...">
             Iniciando sistemas...
@@ -45,9 +46,14 @@
         </div>
       </div>
     </div>
+
     <!-- 2. BARRA DE NAVEGACIÓN -->
-         <nav class="navbar">
-      <div class="logo">frankezcurra<span>.dev</span></div>
+
+    <nav class="navbar">
+      
+      <a href="#inicio" class="logo-img-link">
+        <img src="logo.png" alt="frankezcurra.dev" class="logo-img" />
+      </a>
 
       <button
         class="menu-hamburguesa"
@@ -116,8 +122,7 @@
         </svg>
       </div>
     </div>
-
-    <!-- 4. HERO / HEADER -->
+    
        <!-- 4. HERO / HEADER -->
     <header id="inicio" class="hero aparecer">
       <canvas id="canvas-particulas"></canvas>
@@ -1142,20 +1147,24 @@
     </section>
 
     <!-- 11. FOOTER / CONTACTO -->
-    <footer id="contacto" class="footer aparecer">
-      <canvas id="canvas-footer"></canvas>
+ <footer id="contacto" class="footer aparecer">
+  <canvas id="canvas-footer"></canvas>
 
-      <div class="footer-container">
-        <div class="footer-col">
-          <h3 class="footer-logo">frankezcurra<span>.dev</span></h3>
-          <p
-            class="footer-desc"
-            data-es="Desarrollador Web enfocado en Ingeniería de Sistemas. Creando soluciones digitales de alto impacto."
-            data-en="Web Developer focused on Systems Engineering. Creating high-impact digital solutions."
-          >
-            Desarrollador Web enfocado en Ingeniería de Sistemas. Creando
-            soluciones digitales de alto impacto.
-          </p>
+  <div class="footer-container">
+    <div class="footer-col">
+      <img
+        src="logo.png"
+        alt="frankezcurra.dev"
+        class="footer-logo-img"/>
+      <p
+        class="footer-desc"
+        data-es="Desarrollador Web enfocado en Ingeniería de Sistemas. Creando soluciones digitales de alto impacto."
+        data-en="Web Developer focused on Systems Engineering. Creating high-impact digital solutions."
+      >
+        Desarrollador Web enfocado en Ingeniería de Sistemas. Creando
+        soluciones digitales de alto impacto.
+      </p>
+      
           <div class="footer-socials">
             <a
               href="https://github.com/frankezcurra"

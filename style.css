@@ -3291,9 +3291,46 @@ body.light-mode .especialidad-card {
   height: 180px !important;
   background: radial-gradient(
     circle,
-    rgba(34, 211, 238, 0.40) 0%,
+    rgba(34, 211, 238, 0.4) 0%,
     rgba(34, 211, 238, 0.1) 40%,
     rgba(34, 211, 238, 0) 70%
   ) !important;
   opacity: 1 !important;
+}
+/* =========================================
+   PRELOADER: LOGO COMO IMAGEN
+   ========================================= */
+.preloader-logo-img {
+  width: 250px; /* Ajusta este tamaño si quieres que se vea más grande o pequeño */
+  height: auto;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.4)); /* Brillo sutil */
+}
+
+/* =========================================
+   NAVBAR: LOGO COMO IMAGEN
+   ========================================= */
+.logo-img-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 35px; /* Ajusta la altura según cómo se vea mejor en el navbar */
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05); /* El logo crece un poco al pasar el mouse */
+}
+
+/* =========================================
+   FOOTER: LOGO COMO IMAGEN
+   ========================================= */
+.footer-logo-img {
+  width: 180px; /* Ajusta el ancho para que se vea bien en el footer */
+  height: auto;
+  margin-bottom: 20px;
+  display: block;
 }
