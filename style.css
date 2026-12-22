@@ -3355,7 +3355,7 @@ body.light-mode .especialidad-card {
    PRELOADER: CONTENIDO MÁS PEQUEÑO PARA EL HUECO
    ========================================= */
 .preloader-contenido {
-  gap: 12px !important; /* Menos espacio entre logo, texto y contador */
+  gap: 18px !important; /* Menos espacio entre logo, texto y contador */
   transform: scale(0.85); /* Escala todo un poco hacia abajo */
 }
 
