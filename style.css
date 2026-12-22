@@ -3297,39 +3297,30 @@ body.light-mode .especialidad-card {
   ) !important;
   opacity: 1 !important;
 }
-/* =========================================
-   PRELOADER: LOGO COMO IMAGEN
-   ========================================= */
+
 .preloader-logo-img {
-  width: 250px; /* Ajusta este tamaño si quieres que se vea más grande o pequeño */
+  width: 260px;
   height: auto;
   margin-bottom: 10px;
-  filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.4)); /* Brillo sutil */
+  transform: translateY(8px); /* Baja el logo 8 píxeles */
+  filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.4));
 }
-
-/* =========================================
-   NAVBAR: LOGO COMO IMAGEN
-   ========================================= */
-.logo-img-link {
-  display: inline-block;
-  text-decoration: none;
-}
-
 .logo-img {
-  height: 35px; /* Ajusta la altura según cómo se vea mejor en el navbar */
+  height: 90px;
   width: auto;
+  transform: translateY(8px);
   transition: transform 0.3s ease;
 }
 
 .logo-img:hover {
-  transform: scale(1.05); /* El logo crece un poco al pasar el mouse */
+  transform: translateY(8px) scale(1.05);
 }
 
 /* =========================================
    FOOTER: LOGO COMO IMAGEN
    ========================================= */
 .footer-logo-img {
-  width: 180px; /* Ajusta el ancho para que se vea bien en el footer */
+  width: 300px; /* Ajusta el ancho para que se vea bien en el footer */
   height: auto;
   margin-bottom: 20px;
   display: block;
