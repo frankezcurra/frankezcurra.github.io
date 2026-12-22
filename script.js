@@ -339,24 +339,18 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-
   // =========================================
   // 11. EFECTO MOUSE GLOW (FORZADO)
   // =========================================
   const punteroGlow = document.getElementById("puntero-glow");
   if (punteroGlow) {
     document.addEventListener("mousemove", (e) => {
-      window.requestAnimationFrame(() => {
-        punteroGlow.style.left = e.clientX + "px";
-        punteroGlow.style.top = e.clientY + "px";
-      });
+      punteroGlow.style.left = e.clientX + "px";
+      punteroGlow.style.top = e.clientY + "px";
     });
-    // Forzar visibilidad desde el inicio
+    // Forzar visibilidad
     punteroGlow.style.opacity = "1";
-    punteroGlow.style.display = "block";
-    punteroGlow.style.visibility = "visible";
   }
-
   // =========================================
   // 12. NAVBAR PREMIUM (ISLA Y SCROLL SPY)
   // =========================================
