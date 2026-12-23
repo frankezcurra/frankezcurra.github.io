@@ -3325,3 +3325,9 @@ body.light-mode .especialidad-card {
   margin-bottom: 20px;
   display: block;
 }
+/* =========================================
+   PUNTERO GLOW ELIMINADO
+   ========================================= */
+.puntero-glow {
+  display: none !important;
+}
