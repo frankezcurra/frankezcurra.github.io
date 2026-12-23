@@ -301,9 +301,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let width,
       height,
       particulas = [];
-    const distanciaConexion = 120,
-      velocidad = 0.5,
-      cantidad = 60;
+
+    // TUS VALORES EXACTOS
+    const distanciaConexion = 110;
+    const velocidad = 0.5;
+    const cantidad = 50;
 
     function resize() {
       width = canvas.width = canvas.parentElement.offsetWidth;
@@ -344,22 +346,22 @@ document.addEventListener("DOMContentLoaded", () => {
     function animar() {
       ctx.clearRect(0, 0, width, height);
       particulas.forEach((p) => p.actualizar());
+
       for (let i = 0; i < particulas.length; i++) {
         for (let j = i + 1; j < particulas.length; j++) {
           const dx = particulas[i].x - particulas[j].x;
           const dy = particulas[i].y - particulas[j].y;
           const distancia = Math.sqrt(dx * dx + dy * dy);
+
           if (distancia < distanciaConexion) {
             const opacidad = 1 - distancia / distanciaConexion;
             ctx.beginPath();
             ctx.moveTo(particulas[i].x, particulas[i].y);
             ctx.lineTo(particulas[j].x, particulas[j].y);
-            if (document.body.classList.contains("light-mode")) {
-              ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.8})`;
-            } else {
-              ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.6})`;
-            }
-            ctx.lineWidth = 1;
+
+            // TUS VALORES: opacidad 0.7, grosor 1.1
+            ctx.strokeStyle = `rgba(34, 211, 238, ${opacidad * 0.7})`;
+            ctx.lineWidth = 1.1;
             ctx.stroke();
           }
         }
@@ -370,7 +372,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   iniciarParticulas("canvas-particulas");
   iniciarParticulas("canvas-footer");
-
   // =========================================
   // 10. MENÚ HAMBURGUESA
   // =========================================
