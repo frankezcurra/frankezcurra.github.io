@@ -3399,3 +3399,26 @@ body.light-mode .especialidad-card {
     height: 30px;
   }
 }
+/* =========================================
+   ICONOS SOCIALES DEBAJO DE LA FOTO
+   ========================================= */
+.hero-foto .hero-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+/* =========================================
+   FIX: SEPARAR ICONOS DE LA FOTO
+   ========================================= */
+.hero-foto {
+  gap: 30px !important; /* Antes 20px, ahora 25px */
+}
+
+.hero-foto .hero-socials {
+  margin-top: 25px !important; /* Antes 15px */
+  gap: 18px!important; /* Un poco más de espacio entre iconos */
+}
