@@ -3420,5 +3420,25 @@ body.light-mode .especialidad-card {
 
 .hero-foto .hero-socials {
   margin-top: 25px !important; /* Antes 15px */
-  gap: 18px!important; /* Un poco más de espacio entre iconos */
+  gap: 18px !important; /* Un poco más de espacio entre iconos */
+}
+
+/* =========================================
+   FIX: IGUALAR FONDO DEL HERO AL DEL FOOTER
+   ========================================= */
+
+/* El Hero usa el mismo fondo que el Footer */
+.hero {
+  background: var(--color-fondo) !important;
+}
+
+/* Y el footer se mantiene igual */
+.footer {
+  background-color: var(--color-fondo) !important;
+}
+
+/* Modo claro: ambos deben ser del mismo color claro */
+body.light-mode .hero,
+body.light-mode .footer {
+  background: var(--color-fondo) !important;
 }
