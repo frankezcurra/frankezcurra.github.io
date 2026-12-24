@@ -3495,3 +3495,54 @@ body.light-mode .footer {
     margin-bottom: 30px !important;
   }
 }
+
+/* =========================================
+   FIX: NAVBAR EN MODO CLARO (SIN TRANSPARENCIA FEA)
+   ========================================= */
+body.light-mode .navbar {
+  background: #ffffff !important; /* Blanco sólido, sin transparencia */
+  border-bottom: 1px solid #e5e5e5 !important;
+  backdrop-filter: none !important; /* Quitamos el blur que oscurece */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode .navbar.navbar-scrolled {
+  background: #ffffff !important;
+  border: 1px solid #e5e5e5 !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* El logo en modo claro debe verse bien (sin fondo oscuro) */
+body.light-mode .logo-img {
+  filter: none !important; /* Si tiene algún filtro, quitarlo */
+}
+
+/* Los enlaces del navbar en modo claro */
+body.light-mode .nav-links a {
+  color: #121212 !important;
+}
+
+body.light-mode .nav-links a:hover,
+body.light-mode .nav-links a.activo {
+  color: var(--color-principal) !important;
+}
+
+/* Los botones del navbar en modo claro */
+body.light-mode .boton-tema {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  color: #121212 !important;
+}
+
+/* El interruptor de idioma en modo claro */
+body.light-mode .idioma-switch {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+body.light-mode .idioma-opcion {
+  color: #555 !important;
+}
+
+body.light-mode .idioma-opcion.activo {
+  color: #121212 !important;
+}
