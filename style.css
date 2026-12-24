@@ -3566,3 +3566,43 @@ body.light-mode .idioma-opcion.activo {
 .hero-foto-wrapper:hover {
   transform: none !important;
 }
+
+/* =========================================
+   PRELOADER EN MODO CLARO (FONDO OSCURO PARA LA BURBUJA)
+   ========================================= */
+
+/* 1. Fondo oscuro en modo claro (para que la burbuja se vea bien) */
+body.light-mode .preloader {
+  background-color: #0a0b10 !important; /* Fondo oscuro, como en modo oscuro */
+}
+
+/* 2. Logo en modo claro: blanco/cian (como en modo oscuro) */
+body.light-mode .preloader-logo {
+  color: #ffffff !important;
+}
+
+body.light-mode .preloader-logo span {
+  color: #22d3ee !important;
+}
+
+/* 3. Texto dinámico en modo claro: gris claro */
+body.light-mode .preloader-texto-dinamico {
+  color: #888 !important;
+}
+
+/* 4. Contador en modo claro: blanco y cian */
+body.light-mode #preloader-contador {
+  color: #ffffff !important;
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.5) !important;
+}
+
+/* 5. El bloom (burbuja) en modo claro: opacidad normal */
+body.light-mode .preloader-bloom {
+  opacity: 0.9 !important;
+}
+
+/* 6. Las luces de fondo (aurora) en modo claro: mantenerlas */
+body.light-mode .luz-cian,
+body.light-mode .luz-oscura {
+  opacity: 1 !important;
+}
