@@ -3606,3 +3606,37 @@ body.light-mode .luz-cian,
 body.light-mode .luz-oscura {
   opacity: 1 !important;
 }
+
+/* =========================================
+   MODO CLARO: FRANK EZCURRA OSCURO, BENDEZU CIAN
+   ========================================= */
+
+/* 1. Forzar que el h1 no tenga degradado en modo claro */
+body.light-mode .hero-nombre {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: initial !important;
+  color: initial !important;
+  filter: none !important;
+  animation: none !important;
+  text-shadow: none !important;
+}
+
+/* 2. El primer renglón (Frank Ezcurra) en oscuro */
+body.light-mode .hero-nombre .nombre-superior {
+  color: #121212 !important;
+  -webkit-text-fill-color: #121212 !important;
+}
+
+/* 3. El resto del h1 (Bendezu) en cian oscuro */
+body.light-mode .hero-nombre {
+  color: #0891b2 !important;
+  -webkit-text-fill-color: #0891b2 !important;
+}
+
+/* 4. Pero el span interior (Frank Ezcurra) debe ser oscuro (sobrescribe el cian) */
+body.light-mode .hero-nombre .nombre-superior {
+  color: #121212 !important;
+  -webkit-text-fill-color: #121212 !important;
+}
