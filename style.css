@@ -3546,3 +3546,23 @@ body.light-mode .idioma-opcion {
 body.light-mode .idioma-opcion.activo {
   color: #121212 !important;
 }
+/* =========================================
+   FOTO: CAMBIO INSTANTÁNEO (SIN TRANSICIÓN)
+   ========================================= */
+.hero-foto-wrapper img {
+  transition: none !important; /* Quitamos la transición de 0.4s */
+}
+
+.hero-foto-wrapper:hover .foto-hover {
+  opacity: 1 !important;
+  transform: none !important; /* Quitamos el zoom lento */
+}
+
+.hero-foto-wrapper:hover .foto-normal {
+  opacity: 0 !important;
+}
+
+/* Quitamos también el efecto de escala lenta del contenedor */
+.hero-foto-wrapper:hover {
+  transform: none !important;
+}
