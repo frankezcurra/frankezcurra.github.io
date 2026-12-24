@@ -518,17 +518,16 @@ if (idiomaSwitch) {
 }
 
 // =========================================
-// 15. EFECTO MÁQUINA DE ESCRIBIR PARA EL ROL
+// 15. EFECTO MÁQUINA DE ESCRIBIR PARA EL ROL (TURBO)
 // =========================================
 const rolElemento = document.getElementById("rol-escribir");
-const cursorRol = document.querySelector(".cursor-rol");
 
 if (rolElemento) {
   const roles = [
-    "Desarrollador Full Stack",
     "Backend Developer",
-    "Apasionado por la IA",
-    "Python & Laravel Lover",
+    "Python & Laravel Developer",
+    "Construyendo APIs escalables",
+    "Integración de soluciones con IA",
   ];
 
   let rolIndice = 0;
@@ -544,9 +543,9 @@ if (rolElemento) {
 
       if (letraIndice === rolActual.length) {
         borrando = true;
-        setTimeout(escribirRol, 1500); // Pausa más corta al terminar (antes 2000ms)
+        setTimeout(escribirRol, 800); // Pausa al terminar (antes 1000ms)
       } else {
-        setTimeout(escribirRol, 60); // Escribe más rápido (antes 100ms)
+        setTimeout(escribirRol, 20); // Escribe a toda velocidad (antes 35ms)
       }
     } else {
       rolElemento.textContent = rolActual.substring(0, letraIndice - 1);
@@ -555,14 +554,14 @@ if (rolElemento) {
       if (letraIndice === 0) {
         borrando = false;
         rolIndice = (rolIndice + 1) % roles.length;
-        setTimeout(escribirRol, 300); // Pausa más corta antes del siguiente (antes 500ms)
+        setTimeout(escribirRol, 150); // Pausa antes del siguiente (antes 200ms)
       } else {
-        setTimeout(escribirRol, 30); // Borra más rápido (antes 50ms)
+        setTimeout(escribirRol, 10); // Borra a toda velocidad (antes 20ms)
       }
     }
   }
 
-  setTimeout(escribirRol, 1500); // Empieza antes (antes 2500ms)
+  setTimeout(escribirRol, 800); // Empieza casi de inmediato (antes 1000ms)
 }
 // =========================================
 // 16. BOTÓN VOLVER ARRIBA
