@@ -3640,3 +3640,44 @@ body.light-mode .hero-nombre .nombre-superior {
   color: #121212 !important;
   -webkit-text-fill-color: #121212 !important;
 }
+
+/* =========================================
+   HERO: REPLICAR EXACTAMENTE EL PAINT
+   ========================================= */
+
+/* 1. Foto más a la derecha y centrada verticalmente */
+.hero-foto {
+  align-self: center !important; /* Centrada verticalmente */
+  margin-top: 0 !important;
+  margin-left: 100px !important; /* La empuja hacia la derecha */
+  gap: 25px !important; /* Espacio entre foto e iconos */
+}
+
+/* 2. Iconos alineados a la izquierda debajo de la foto */
+.hero-foto .hero-socials {
+  justify-content: flex-start !important; /* Alineados a la izquierda */
+  margin-top: 0 !important;
+  gap: 15px !important;
+}
+
+/* 3. Foto más grande (como en el Paint) */
+.hero-foto-wrapper {
+  width: 380px !important; /* Más grande */
+  height: 380px !important;
+  max-width: 3800px !important;
+  min-width: 380px !important;
+}
+
+/* 4. En móviles, mantener proporciones */
+@media (max-width: 900px) {
+  .hero-foto {
+    margin-left: 0 !important;
+  }
+  .hero-foto-wrapper {
+    width: 280px !important;
+    height: 280px !important;
+    max-width: 280px !important;
+    min-width: 280px !important;
+  }
+}
+
