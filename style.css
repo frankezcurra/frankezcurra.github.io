@@ -3415,7 +3415,7 @@ body.light-mode .especialidad-card {
    FIX: SEPARAR ICONOS DE LA FOTO
    ========================================= */
 .hero-foto {
-  gap: 30px !important; /* Antes 20px, ahora 25px */
+  gap: 38px !important; /* Antes 20px, ahora 25px */
 }
 
 .hero-foto .hero-socials {
@@ -3441,4 +3441,57 @@ body.light-mode .especialidad-card {
 body.light-mode .hero,
 body.light-mode .footer {
   background: var(--color-fondo) !important;
+}
+
+/* =========================================
+   HERO: MÁS ESPACIO VERTICAL ENTRE ELEMENTOS
+   ========================================= */
+
+/* 1. El chip de ubicación respira más antes de "HOLA, SOY" */
+.hero-ubicacion {
+  margin-bottom: 32px !important;
+}
+
+/* 2. "HOLA, SOY" se separa del nombre */
+.hero-etiqueta {
+  margin-bottom: 20px !important;
+}
+
+/* 3. El nombre respira antes del rol */
+.hero-nombre {
+  margin-bottom: 32px !important;
+}
+
+/* 4. El rol se separa de la descripción */
+.hero-rol {
+  margin-bottom: 38px !important;
+}
+
+/* 5. La descripción tiene más aire antes de los iconos */
+.hero-descripcion {
+  margin-bottom: 45px !important;
+}
+
+/* 6. Un poco más de espacio general en el bloque de texto */
+.hero-texto {
+  padding-top: 10px !important;
+}
+
+/* Responsive: en móviles, reducir un poco para no hacerlo eterno */
+@media (max-width: 900px) {
+  .hero-ubicacion {
+    margin-bottom: 20px !important;
+  }
+  .hero-etiqueta {
+    margin-bottom: 12px !important;
+  }
+  .hero-nombre {
+    margin-bottom: 20px !important;
+  }
+  .hero-rol {
+    margin-bottom: 28px !important;
+  }
+  .hero-descripcion {
+    margin-bottom: 30px !important;
+  }
 }
