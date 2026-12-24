@@ -545,7 +545,7 @@ if (rolElemento) {
         borrando = true;
         setTimeout(escribirRol, 800); // Pausa al terminar (antes 1000ms)
       } else {
-        setTimeout(escribirRol, 20); // Escribe a toda velocidad (antes 35ms)
+        setTimeout(escribirRol, 15); // Escribe a toda velocidad (antes 35ms)
       }
     } else {
       rolElemento.textContent = rolActual.substring(0, letraIndice - 1);
