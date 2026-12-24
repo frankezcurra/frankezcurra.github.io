@@ -3681,3 +3681,13 @@ body.light-mode .hero-nombre .nombre-superior {
   }
 }
 
+/* =========================================
+   FIX: ALEJAR ICONOS DE LA FOTO
+   ========================================= */
+.hero-foto {
+  gap: 54px !important;
+}
+
+.hero-foto .hero-socials {
+  margin-top: 0 !important; /* Sin margen extra, solo el gap */
+}
