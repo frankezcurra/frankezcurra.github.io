@@ -3449,7 +3449,7 @@ body.light-mode .footer {
 
 /* 1. El chip de ubicación respira más antes de "HOLA, SOY" */
 .hero-ubicacion {
-  margin-bottom: 32px !important;
+  margin-bottom: 35px !important;
 }
 
 /* 2. "HOLA, SOY" se separa del nombre */
@@ -3459,7 +3459,7 @@ body.light-mode .footer {
 
 /* 3. El nombre respira antes del rol */
 .hero-nombre {
-  margin-bottom: 32px !important;
+  margin-bottom: 35px !important;
 }
 
 /* 4. El rol se separa de la descripción */
@@ -3469,12 +3469,12 @@ body.light-mode .footer {
 
 /* 5. La descripción tiene más aire antes de los iconos */
 .hero-descripcion {
-  margin-bottom: 45px !important;
+  margin-bottom: 50px !important;
 }
 
 /* 6. Un poco más de espacio general en el bloque de texto */
 .hero-texto {
-  padding-top: 10px !important;
+  padding-top: 12px !important;
 }
 
 /* Responsive: en móviles, reducir un poco para no hacerlo eterno */
@@ -3641,10 +3641,6 @@ body.light-mode .hero-nombre .nombre-superior {
   -webkit-text-fill-color: #121212 !important;
 }
 
-/* =========================================
-   HERO: REPLICAR EXACTAMENTE EL PAINT
-   ========================================= */
-
 /* 1. Foto más a la derecha y centrada verticalmente */
 .hero-foto {
   align-self: center !important; /* Centrada verticalmente */
@@ -3685,7 +3681,7 @@ body.light-mode .hero-nombre .nombre-superior {
    FIX: ALEJAR ICONOS DE LA FOTO
    ========================================= */
 .hero-foto {
-  gap: 54px !important;
+  gap: 56px !important;
 }
 
 .hero-foto .hero-socials {
