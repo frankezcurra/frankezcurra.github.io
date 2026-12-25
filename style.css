@@ -3804,3 +3804,6 @@ footer input::placeholder {
 .copyright {
   color: #9ca3af;
 } /* ajusta a tu clase */
+#formacion {
+  display: none !important;
+}
