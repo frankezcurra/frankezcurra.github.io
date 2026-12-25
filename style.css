@@ -3807,3 +3807,208 @@ footer input::placeholder {
 #formacion {
   display: none !important;
 }
+
+/* =========================================
+   TECNOLOGÍAS: CAPAS DEL STACK
+   ========================================= */
+.tecnologias-desc {
+  color: #aaa;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 700px;
+  margin-bottom: 50px;
+}
+
+.stack-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Columna de Arquitectura */
+.stack-arquitectura {
+  background: linear-gradient(135deg, #1a1c24, #12141c);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+  border-radius: 16px;
+  padding: 30px;
+  position: sticky;
+  top: 100px;
+}
+
+.stack-arquitectura h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.stack-transversal {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-principal);
+  margin-bottom: 20px;
+}
+
+.stack-arquitectura ul {
+  list-style: none;
+  padding: 0;
+}
+
+.stack-arquitectura li {
+  position: relative;
+  padding-left: 18px;
+  color: #aaa;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.stack-arquitectura li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: #555;
+  font-weight: bold;
+}
+
+/* Columna de Capas */
+.stack-capas {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stack-capa {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: rgba(26, 26, 26, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 18px 25px;
+  transition: all 0.3s ease;
+}
+
+.stack-capa:hover {
+  border-color: rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.03);
+  transform: translateX(5px);
+}
+
+.stack-capa-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.capa-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-principal);
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 6px;
+  padding: 3px 8px;
+  letter-spacing: 1px;
+}
+
+.capa-nombre {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.stack-capa-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #ccc;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+}
+
+.stack-item img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.stack-item:hover {
+  border-color: var(--color-principal);
+  color: #fff;
+  background: rgba(34, 211, 238, 0.08);
+}
+
+/* Modo claro */
+body.light-mode .tecnologias-desc {
+  color: #555;
+}
+body.light-mode .stack-arquitectura {
+  background: #ffffff;
+  border-color: #e5e5e5;
+}
+body.light-mode .stack-arquitectura h3 {
+  color: #121212;
+}
+body.light-mode .stack-arquitectura li {
+  color: #555;
+}
+body.light-mode .stack-capa {
+  background: #ffffff;
+  border-color: #e5e5e5;
+}
+body.light-mode .stack-capa:hover {
+  border-color: var(--color-principal);
+  background: #f8f9fa;
+}
+body.light-mode .capa-nombre {
+  color: #121212;
+}
+body.light-mode .stack-item {
+  background: #f8f9fa;
+  border-color: #e5e5e5;
+  color: #333;
+}
+body.light-mode .stack-item:hover {
+  border-color: var(--color-principal);
+  color: #121212;
+  background: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .stack-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .stack-arquitectura {
+    position: static;
+  }
+  .stack-capa {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .stack-capa-label {
+    min-width: auto;
+  }
+}

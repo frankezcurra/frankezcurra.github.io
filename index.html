@@ -484,96 +484,124 @@
       </div>
     </section>
 
-    <!-- 7. TECNOLOGÍAS -->
+      <!-- 7. TECNOLOGÍAS (CAPAS DEL STACK) -->
     <section id="tecnologias" class="tecnologias aparecer">
       <div class="tecnologias-container">
-        <span
-          class="seccion-etiqueta"
-          data-es="// PILA DE TECNOLOGÍA"
-          data-en="// TECH STACK"
-          >// PILA DE TECNOLOGÍA</span
-        >
-        <h2
-          class="tecnologias-titulo"
-          data-es="Tecnologías"
-          data-en="Technologies"
-        >
-          Tecnologías
-        </h2>
+        <span class="seccion-etiqueta" data-es="// STACK" data-en="// STACK">// STACK</span>
+        <h2 class="tecnologias-titulo" data-es="Capas del stack" data-en="Stack layers">Capas del stack</h2>
+        <p class="tecnologias-desc" data-es="Las tecnologías con las que trabajo, ordenadas como lo que son: capas de un sistema. La arquitectura las atraviesa todas." data-en="The technologies I work with, ordered as what they are: layers of a system. Architecture crosses them all.">
+          Las tecnologías con las que trabajo, ordenadas como lo que son: capas de un sistema. La arquitectura las atraviesa todas.
+        </p>
 
-        <div class="tech-grid">
-          <div class="tech-categoria">
-            <h4 data-es="Backend" data-en="Backend">Backend</h4>
-            <div class="tech-chips">
-              <span class="tech-chip"
-                ><i class="fa-brands fa-python"></i> Python</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-laravel"></i> Laravel</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-php"></i> PHP</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-solid fa-bolt"></i> FastAPI</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-java"></i> Java</span
-              >
-            </div>
+        <div class="stack-layout">
+          <!-- Columna izquierda: Arquitectura (transversal) -->
+          <div class="stack-arquitectura">
+            <h3 data-es="Arquitectura" data-en="Architecture">Arquitectura</h3>
+            <span class="stack-transversal" data-es="TRANSVERSAL" data-en="CROSS-CUTTING">TRANSVERSAL</span>
+            <ul>
+              <li data-es="Microservicios" data-en="Microservices">Microservicios</li>
+              <li>DDD</li>
+              <li data-es="Event-driven" data-en="Event-driven">Event-driven</li>
+              <li>ADR</li>
+              <li data-es="System design" data-en="System design">System design</li>
+              <li>API First · OpenAPI</li>
+              <li data-es="Patrones de diseño" data-en="Design patterns">Patrones de diseño</li>
+              <li>Clean Architecture</li>
+              <li data-es="Seguridad de aplicaciones" data-en="Application security">Seguridad de aplicaciones</li>
+              <li data-es="Migración de legacy" data-en="Legacy migration">Migración de legacy</li>
+            </ul>
           </div>
-          <div class="tech-categoria">
-            <h4 data-es="Frontend" data-en="Frontend">Frontend</h4>
-            <div class="tech-chips">
-              <span class="tech-chip"
-                ><i class="fa-brands fa-html5"></i> HTML5</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-css3-alt"></i> CSS3</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-js"></i> JavaScript</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-solid fa-wind"></i> Tailwind</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-vuejs"></i> Vue.js</span
-              >
+
+          <!-- Columna derecha: Capas -->
+          <div class="stack-capas">
+            
+            <div class="stack-capa">
+              <div class="stack-capa-label">
+                <span class="capa-num">L1</span>
+                <span class="capa-nombre">IA</span>
+              </div>
+              <div class="stack-capa-items">
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/anthropic/white" alt="Claude" /> Claude</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="Gemini" /> Gemini</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="Azure AI" /> Azure AI Foundry</span>
+                <span class="stack-item">LLMs</span>
+                <span class="stack-item">RAG</span>
+                <span class="stack-item">Agentes</span>
+                <span class="stack-item">MCP</span>
+              </div>
             </div>
-          </div>
-          <div class="tech-categoria">
-            <h4 data-es="Bases de Datos" data-en="Databases">Bases de Datos</h4>
-            <div class="tech-chips">
-              <span class="tech-chip"
-                ><i class="fa-solid fa-database"></i> MySQL</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-solid fa-database"></i> PostgreSQL</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-solid fa-database"></i> SQLite</span
-              >
+
+            <div class="stack-capa">
+              <div class="stack-capa-label">
+                <span class="capa-num">L2</span>
+                <span class="capa-nombre">FRONTEND</span>
+              </div>
+              <div class="stack-capa-items">
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" /> TypeScript</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" /> React</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/nextdotjs/white" alt="Next.js" /> Next.js</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/vuedotjs/4FC08D" alt="Vue" /> Vue</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/angular/DD0031" alt="Angular" /> Angular</span>
+              </div>
             </div>
-          </div>
-          <div class="tech-categoria">
-            <h4 data-es="DevOps y Herramientas" data-en="DevOps & Tools">
-              DevOps y Herramientas
-            </h4>
-            <div class="tech-chips">
-              <span class="tech-chip"
-                ><i class="fa-brands fa-docker"></i> Docker</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-git-alt"></i> Git</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-brands fa-github"></i> GitHub</span
-              >
-              <span class="tech-chip"
-                ><i class="fa-solid fa-code"></i> VS Code</span
-              >
+
+            <div class="stack-capa">
+              <div class="stack-capa-label">
+                <span class="capa-num">L3</span>
+                <span class="capa-nombre">BACKEND</span>
+              </div>
+              <div class="stack-capa-items">
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" /> Python</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/fastapi/009688" alt="FastAPI" /> FastAPI</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/laravel/FF2D20" alt="Laravel" /> Laravel</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/php/777BB4" alt="PHP" /> PHP</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="Node.js" /> Node.js</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/java/F89820" alt="Java" /> Java</span>
+              </div>
             </div>
+
+            <div class="stack-capa">
+              <div class="stack-capa-label">
+                <span class="capa-num">L4</span>
+                <span class="capa-nombre">DATOS</span>
+              </div>
+              <div class="stack-capa-items">
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL" /> PostgreSQL</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/mysql/4479A1" alt="MySQL" /> MySQL</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/mongodb/47A248" alt="MongoDB" /> MongoDB</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/sqlite/003B57" alt="SQLite" /> SQLite</span>
+                <span class="stack-item">Solr</span>
+                <span class="stack-item">Supabase</span>
+              </div>
+            </div>
+
+            <div class="stack-capa">
+              <div class="stack-capa-label">
+                <span class="capa-num">L5</span>
+                <span class="capa-nombre">PLATAFORMA</span>
+              </div>
+              <div class="stack-capa-items">
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" /> Docker</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="Kubernetes" /> Kubernetes</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="GitHub Actions" /> GitHub Actions</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git" /> Git</span>
+                <span class="stack-item">Helm</span>
+                <span class="stack-item">Terraform</span>
+              </div>
+            </div>
+
+            <div class="stack-capa">
+              <div class="stack-capa-label">
+                <span class="capa-num">L6</span>
+                <span class="capa-nombre">CLOUD</span>
+              </div>
+              <div class="stack-capa-items">
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="AWS" /> AWS</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="Azure" /> Azure</span>
+                <span class="stack-item"><img src="https://cdn.simpleicons.org/googlecloud/4285F4" alt="Google Cloud" /> Google Cloud</span>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
