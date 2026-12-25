@@ -3786,3 +3786,21 @@ button {
     background-color 0.1s ease,
     transform 0.1s ease !important;
 }
+
+footer {
+  position: relative;
+}
+footer canvas {
+  opacity: 0.4;
+  pointer-events: none;
+} /* si las partículas son un canvas */
+footer input {
+  background: #14161b;
+  position: relative;
+}
+footer input::placeholder {
+  color: #9ca3af;
+}
+.copyright {
+  color: #9ca3af;
+} /* ajusta a tu clase */
