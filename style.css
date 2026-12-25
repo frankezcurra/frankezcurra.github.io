@@ -4012,3 +4012,33 @@ body.light-mode .stack-item:hover {
     min-width: auto;
   }
 }
+
+/* =========================================
+   STACK: TRANSICIONES RÁPIDAS (REACTIVAS)
+   ========================================= */
+
+/* 1. Filas de capas */
+.stack-capa {
+  transition: all 0.08s ease !important;
+}
+
+/* 2. Chips/iconos dentro de las capas */
+.stack-item {
+  transition: all 0.08s ease !important;
+}
+
+/* 3. La columna de arquitectura */
+.stack-arquitectura {
+  transition: all 0.08s ease !important;
+}
+
+/* 4. Los ítems de arquitectura */
+.stack-arquitectura li {
+  transition: color 0.08s ease !important;
+}
+
+/* 5. Si hay algún hover en los enlaces internos, que también sea rápido */
+.stack-capa:hover,
+.stack-item:hover {
+  transition: all 0.1s ease !important; /* Aún más rápido al hacer hover */
+}
