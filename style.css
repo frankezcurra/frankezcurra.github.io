@@ -3687,3 +3687,102 @@ body.light-mode .hero-nombre .nombre-superior {
 .hero-foto .hero-socials {
   margin-top: 0 !important; /* Sin margen extra, solo el gap */
 }
+
+/* =========================================
+   NAVBAR: TRANSICIONES RÁPIDAS Y REACTIVAS
+   ========================================= */
+
+/* 1. Enlaces del navbar: transición más rápida */
+.nav-links a {
+  transition: color 0.15s ease !important; /* Antes 0.3s */
+}
+
+.nav-links a::after {
+  transition: width 0.15s ease !important; /* La línea también más rápida */
+}
+
+/* 2. Botones de sonido y tema: transición más rápida */
+.boton-tema {
+  transition: all 0.15s ease !important; /* Antes 0.3s */
+}
+
+/* 3. Interruptor de idioma: transición más rápida */
+.idioma-switch {
+  transition: all 0.15s ease !important;
+}
+
+.idioma-deslizador {
+  transition: transform 0.15s ease !important; /* El deslizador se mueve más rápido */
+}
+
+/* 4. Iconos sociales del Hero y Footer: transición más rápida */
+.hero-socials a,
+.footer-socials a {
+  transition: all 0.15s ease !important; /* Antes 0.3s */
+}
+
+/* 5. Botón CV: transición más rápida */
+.boton-cv {
+  transition: all 0.15s ease !important;
+}
+
+/* 6. Cursor de los enlaces: sin delay */
+a,
+button {
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease !important;
+}
+
+/* =========================================
+   FOOTER: TRANSICIONES RÁPIDAS Y REACTIVAS
+   ========================================= */
+
+/* 1. Enlaces de contacto y listas del footer */
+.footer-col ul li a {
+  transition:
+    color 0.15s ease,
+    padding-left 0.15s ease,
+    text-shadow 0.15s ease !important;
+}
+
+/* 2. Iconos sociales del footer */
+.footer-socials a {
+  transition: all 0.15s ease !important;
+}
+
+/* 3. Botón de enviar del formulario */
+.boton-enviar {
+  transition: all 0.15s ease !important;
+}
+
+/* 4. Inputs del formulario */
+.footer-form input {
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease !important;
+}
+
+/* 5. Botón de volver arriba */
+.boton-volver-arriba {
+  transition: all 0.15s ease !important;
+}
+
+/* 6. El logo del footer (si es imagen o texto) */
+.footer-logo,
+.footer-logo-img {
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease !important;
+}
+
+/* 7. Cualquier otro enlace dentro del footer */
+.footer a {
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s ease !important;
+}
