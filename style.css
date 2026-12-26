@@ -4056,3 +4056,141 @@ body.light-mode .stack-item:hover {
 *::after {
   transition-duration: 0.12s !important;
 }
+/* =========================================
+   FOOTER MÁS GRANDE Y CON MÁS PRESENCIA
+   ========================================= */
+
+/* 1. Más padding general */
+.footer {
+  padding: 140px 60px 50px 60px !important; /* Antes 120px 60px 40px 60px */
+}
+
+/* 2. Más separación entre columnas */
+.footer-container {
+  gap: 100px !important; /* Antes 80px */
+}
+
+/* 3. Logo más grande */
+.footer-logo {
+  font-size: 2rem !important; /* Antes 2rem */
+  margin-bottom: 30px !important;
+}
+
+/* 4. Descripción más grande y con más ancho */
+.footer-desc {
+  font-size: 1.05rem !important; /* Antes 1.05rem */
+  line-height: 1.8 !important;
+  max-width: 420px !important;
+  margin-bottom: 40px !important;
+}
+
+/* 5. Títulos de columna más grandes y con más aire */
+.footer-col h4 {
+  font-size: 0.95rem !important; /* Antes 0.95rem */
+  margin-bottom: 35px !important;
+  letter-spacing: 3.5px !important;
+}
+
+/* 6. Enlaces y textos más grandes */
+.footer-col p,
+.footer-col ul li a {
+  font-size: 1.05rem !important; /* Antes 1.05rem */
+}
+
+.footer-col ul li {
+  margin-bottom: 20px !important; /* Antes 18px */
+}
+
+/* 7. Iconos sociales más grandes */
+.footer-socials a {
+  width: 48px !important; /* Antes 48px */
+  height: 48px !important;
+  font-size: 1.5rem !important;
+  gap: 15px !important;
+}
+
+.footer-socials {
+  gap: 15px !important;
+}
+
+/* 8. Inputs del formulario más grandes */
+.footer-form {
+  margin-top: 35px !important;
+  gap: 22px !important;
+}
+
+.footer-form input {
+  padding: 18px 22px !important; /* Antes 18px 22px */
+  font-size: 1.05rem !important;
+}
+
+/* 9. Botón de enviar más grande */
+.boton-enviar {
+  padding: 14px 32px !important;
+  font-size: 0.95rem !important;
+  margin-top: 15px !important;
+}
+
+/* 10. Reloj más grande */
+.reloj-hora {
+  font-size: 1.5rem !important; /* Antes 1.5rem */
+}
+
+.reloj-etiqueta {
+  font-size: 0.85rem !important;
+}
+
+/* 11. Más espacio en el footer-bottom */
+.footer-bottom {
+  margin-top: 90px !important; /* Antes 80px */
+  padding-top: 50px !important;
+  font-size: 1rem !important;
+}
+
+/* 12. Botón de volver arriba más grande */
+.boton-volver-arriba {
+  width: 55px !important;
+  height: 55px !important;
+  font-size: 1.2rem !important;
+}
+
+.contenedor-volver-arriba {
+  margin-top: 50px !important;
+  margin-bottom: 25px !important;
+}
+
+/* 13. Responsive: en móviles, reducir un poco para no hacerlo eterno */
+@media (max-width: 900px) {
+  .footer {
+    padding: 100px 25px 40px 25px !important;
+  }
+  .footer-container {
+    gap: 60px !important;
+  }
+  .footer-logo {
+    font-size: 1.8rem !important;
+  }
+  .footer-desc {
+    font-size: 1rem !important;
+  }
+  .footer-socials a {
+    width: 45px !important;
+    height: 45px !important;
+    font-size: 1.2rem !important;
+  }
+  .footer-form input {
+    padding: 16px 20px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 80px 20px 30px 20px !important;
+  }
+  .footer-container {
+    gap: 50px !important;
+  }
+  .footer-logo {
+    font-size: 1.6rem !important;
+  }
+}
