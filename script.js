@@ -1,5 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================
+  // LENIS: SCROLL SUAVE
+  // =========================================
+  if (typeof Lenis !== "undefined") {
+    const lenis = new Lenis({
+      duration: 1.2, // Duración del scroll (menor = más rápido)
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Curva de suavidad
+      smoothWheel: true,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  // =========================================
   // 1. PRELOADER (SINCRONIZADO CON UNICORN STUDIO)
   // =========================================
   const preloader = document.getElementById("preloader");

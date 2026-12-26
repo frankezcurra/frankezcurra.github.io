@@ -15,7 +15,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important; /* Lenis lo controla */
 }
 
 body {
@@ -50,11 +50,7 @@ body {
 }
 
 .luz-fondo {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  z-index: 0;
-  animation: moverLuz 10s infinite alternate ease-in-out;
+  display: none !important;
 }
 
 .luz-cian {
@@ -4041,4 +4037,22 @@ body.light-mode .stack-item:hover {
 .stack-capa:hover,
 .stack-item:hover {
   transition: all 0.1s ease !important; /* Aún más rápido al hacer hover */
+}
+/* En tu style.css, al final */
+.stack-capa,
+.cert-card,
+.formacion-card,
+.curso-card,
+.especialidad-card,
+.navbar {
+  backdrop-filter: none !important;
+}
+
+/* =========================================
+   TRANSICIONES RÁPIDAS GLOBALES
+   ========================================= */
+*,
+*::before,
+*::after {
+  transition-duration: 0.12s !important;
 }
