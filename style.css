@@ -4194,3 +4194,10 @@ body.light-mode .stack-item:hover {
     font-size: 1.6rem !important;
   }
 }
+
+/* =========================================
+   OCULTAR ETIQUETAS DE SECCIÓN
+   ========================================= */
+.seccion-etiqueta {
+  display: none !important;
+}
